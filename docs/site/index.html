@@ -646,7 +646,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
     <li><span><code>skill points … add</code> gives (or, negative, takes) extra points; <code>set</code> makes the <em>available</em> points exactly that number. Command points stay between −1,000,000 and 1,000,000. Both refuse a tree paid in XP levels. Example: <code>/btm skill points @s btm:pyromancer add 20</code>.</span></li>
     <li><span><code>skill unlock</code> gives a node for free, ignoring what it needs and costs. A free node uses no points and a reset refunds nothing for it.</span></li>
     <li><span><code>skill reset</code> works like the Reset tree button (also in combat). <code>skill info</code> prints mastery, XP, available points and owned nodes.</span></li>
-    <li><span><code>check</code> lists the mistakes in packs' files: broken JSON, misspelled fields, ids that don't exist and, when a player runs it, missing names and textures. Run it after editing and before restarting: a broken file still stops the world loading. Just added the pack? <code>/reload</code> first.</span></li>
+    <li><span><code>check</code> lists the mistakes in packs' files: broken JSON, misspelled fields, ids that don't exist and, when a player runs it, missing names and textures. Run it after editing and before restarting: a broken file still stops the world loading (a quest or tree that isn't valid JSON at all is only skipped, with an ERROR in the log). File names must be lowercase without spaces; the game skips others and only the log says so. Just added the pack? <code>/reload</code> first.</span></li>
     <li><span><code>mastery set</code> is capped at the tree's highest level. Both mastery commands need a tree with <code>mastery</code>.</span></li>
   </ul>
 </section>
@@ -905,7 +905,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
 
   <h3 class="mt">Rules worth knowing</h3>
   <ul class="ticks" id="tree-rules"></ul>
-  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken tree stops the world loading, and the log names the file and node. Every upgrade node applied at once must still be in range, so a bad number is caught at load, not in play. Unlike powers, trees reload with <code>/reload</code>; a broken tree makes <code>/reload</code> fail and the old trees stay.</p></div>
+  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken tree stops the world loading, and the log names the file and node. Every upgrade node applied at once must still be in range, so a bad number is caught at load, not in play. Unlike powers, trees reload with <code>/reload</code>; a broken tree makes <code>/reload</code> fail and the old trees stay. A file that isn't valid JSON at all is skipped with an ERROR.</p></div>
 </section>
 
 <section class="sec" id="abilities" data-name="Ability reference">

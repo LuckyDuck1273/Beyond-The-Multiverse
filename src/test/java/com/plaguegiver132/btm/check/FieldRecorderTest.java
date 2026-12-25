@@ -15,6 +15,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.plaguegiver132.btm.check.FieldRecorder.Unknown;
 import com.plaguegiver132.btm.power.SkillTree;
 
+import net.minecraft.resources.ResourceLocation;
+
 class FieldRecorderTest {
     private static List<Unknown> unknown(Codec<?> codec, String json) {
         FieldRecorder fields = new FieldRecorder();
@@ -69,6 +71,8 @@ class FieldRecorderTest {
                 "No key name in MapLike[{\"a\":{\"b\":\"}\\\"\"}}]; Input does not contain a key [type]: MapLike[{}]"));
         assertEquals("Not a string: {...}", PackChecker.readable("Not a string: {\"a\":[1,2]}"));
         assertEquals("unknown btm:ability_type \"btm:firebal\"", PackChecker.readable("Unknown registry key in ResourceKey[minecraft:root / btm:ability_type]: btm:firebal"));
-        assertEquals(200, PackChecker.readable("x".repeat(500)).length());
+        assertEquals("unexpected text at line 2 column 3 path $", PackChecker.readable("Use JsonReader.setLenient(true) to accept malformed JSON at line 2 column 3 path $"));
+        for (boolean error : new boolean[] {true, false})
+            assertEquals(200, new PackChecker.Problem(error, ResourceLocation.parse("a:b"), "x".repeat(500)).message().length());
     }
 }

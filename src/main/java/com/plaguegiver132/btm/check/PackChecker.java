@@ -22,6 +22,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.Lifecycle;
 import com.plaguegiver132.btm.power.Power;
 import com.plaguegiver132.btm.power.Quest;
 import com.plaguegiver132.btm.power.Quests;
@@ -34,13 +35,21 @@ import com.plaguegiver132.btm.universe.UniverseIndex;
 import com.plaguegiver132.btm.universe.UniverseIndexHolder;
 
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.conditions.ConditionalOps;
@@ -53,6 +62,10 @@ public final class PackChecker {
 
     /** {@code file} is a path inside data/, such as {@code mypack:btm/power/my_power.json}. */
     public record Problem(boolean error, ResourceLocation file, String message) {
+        public Problem {
+            if (message.length() > MAX_MESSAGE) message = message.substring(0, MAX_MESSAGE - 3) + "...";
+        }
+
         public String text() {
             return "data/" + file.getNamespace() + "/" + file.getPath() + ": " + message;
         }
@@ -172,7 +185,7 @@ public final class PackChecker {
     private void checkQuests() {
         files("quest").forEach((id, json) -> guarded(file("quest", id), file -> {
             FieldRecorder fields = new FieldRecorder();
-            Quests.Loaded loaded = Quests.load(Map.of(id, json), this::powerExists, registryOps(fields));
+            Quests.Loaded loaded = Quests.load(Map.of(id, json), this::powerExists, registryOps(fields, file));
             report(file, loaded.warnings(), loaded.errors(), fields, json);
             Quest quest = loaded.quests().get(id);
             if (quest != null) assets(file, quest.steps().stream().map(s -> Optional.of(s.text())), Stream.empty());
@@ -200,13 +213,13 @@ public final class PackChecker {
         Map<ResourceLocation, T> decoded = new TreeMap<>();
         files(folder).forEach((id, json) -> guarded(file(folder, id), file -> {
             JsonElement body = json;
-            if (json instanceof JsonObject object && object.has(ConditionalOps.DEFAULT_CONDITIONS_KEY)) {
-                List<ICondition> conditions = ICondition.LIST_CODEC.parse(registryOps(JsonOps.INSTANCE), object.get(ConditionalOps.DEFAULT_CONDITIONS_KEY)).getOrThrow();
+            if (json instanceof JsonObject object && isSet(object.get(ConditionalOps.DEFAULT_CONDITIONS_KEY))) {
+                List<ICondition> conditions = ICondition.LIST_CODEC.parse(registryOps(JsonOps.INSTANCE, file), object.get(ConditionalOps.DEFAULT_CONDITIONS_KEY)).getOrThrow();
                 if (!conditions.stream().allMatch(c -> c.test(ICondition.IContext.TAGS_INVALID))) return;
-                if (object.has(ConditionalOps.CONDITIONAL_VALUE_KEY)) body = object.get(ConditionalOps.CONDITIONAL_VALUE_KEY);
+                if (isSet(object.get(ConditionalOps.CONDITIONAL_VALUE_KEY))) body = object.get(ConditionalOps.CONDITIONAL_VALUE_KEY);
             }
             FieldRecorder fields = new FieldRecorder();
-            DataResult<T> result = codec.parse(registryOps(fields), body);
+            DataResult<T> result = codec.parse(registryOps(fields, file), body);
             report(file, List.of(), result.error().map(DataResult.Error::message).stream().toList(), fields, body);
             result.ifSuccess(value -> decoded.put(id, value));
         }));
@@ -228,6 +241,8 @@ public final class PackChecker {
             check.accept(file);
         } catch (RuntimeException e) {
             error(file, readable(String.valueOf(e.getMessage())));
+        } catch (StackOverflowError e) {
+            error(file, "nested too deeply");
         }
     }
 
@@ -238,6 +253,11 @@ public final class PackChecker {
 
     private void warn(ResourceLocation file, String message) {
         problems.add(new Problem(false, file, message));
+    }
+
+    /** Codecs may look the same thing up more than once. */
+    private void warnOnce(ResourceLocation file, String message) {
+        if (!problems.contains(new Problem(false, file, message))) warn(file, message);
     }
 
     /** Only what looks like a translation key counts: plain text such as "My Power" is shown as it is. */
@@ -254,8 +274,50 @@ public final class PackChecker {
         return id.withPath(path -> "btm/" + folder + "/" + path + ".json");
     }
 
-    private DynamicOps<JsonElement> registryOps(DynamicOps<JsonElement> ops) {
-        return server.registryAccess().createSerializationContext(ops);
+    /** An explicit null counts as absent, as in the game. */
+    private static boolean isSet(JsonElement field) {
+        return field != null && !field.isJsonNull();
+    }
+
+    /** The loaded registries, except that what is missing from them but would not fail in the game gives a warning on {@code file}. */
+    private DynamicOps<JsonElement> registryOps(DynamicOps<JsonElement> ops, ResourceLocation file) {
+        return RegistryOps.create(ops, new RegistryOps.RegistryInfoLookup() {
+            @Override
+            public <T> Optional<RegistryOps.RegistryInfo<T>> lookup(ResourceKey<? extends Registry<? extends T>> registry) {
+                return server.registryAccess().<T>lookup(registry).map(loaded ->
+                        new RegistryOps.RegistryInfo<>(loaded, new OrOnDisk<>(loaded, file), loaded.registryLifecycle()));
+            }
+        });
+    }
+
+    private final class OrOnDisk<T> implements HolderGetter<T> {
+        private final HolderLookup.RegistryLookup<T> loaded;
+        private final ResourceLocation file;
+
+        private OrOnDisk(HolderLookup.RegistryLookup<T> loaded, ResourceLocation file) {
+            this.loaded = loaded;
+            this.file = file;
+        }
+
+        @Override
+        public Optional<Holder.Reference<T>> get(ResourceKey<T> key) {
+            return loaded.get(key).or(() -> {
+                String folder = Registries.elementsDirPath(key.registryKey());
+                if (!hasFile(folder, key.location())) return Optional.empty();
+                warnOnce(file, folder + " " + key.location() + " is not loaded yet; restart the world to load it");
+                return Optional.of(Holder.Reference.createStandAlone(loaded, key));
+            });
+        }
+
+        @Override
+        public Optional<HolderSet.Named<T>> get(TagKey<T> tag) {
+            return loaded.get(tag).or(() -> {
+                if (!hasFile(Registries.tagsDirPath(tag.registry()), tag.location()))
+                    warnOnce(file, "tag #" + tag.location() + " (" + Registries.elementsDirPath(tag.registry()) + ") does not exist, so it matches nothing");
+                // An empty tag of a throwaway registry: asking the live one would add the tag to it, and HolderSet.emptyNamed throws when read.
+                return Optional.of(new MappedRegistry<T>(tag.registry(), Lifecycle.stable()).getOrCreateTag(tag));
+            });
+        }
     }
 
     private boolean powerExists(ResourceLocation id) {
@@ -267,24 +329,28 @@ public final class PackChecker {
     }
 
     private boolean hasFile(ResourceKey<Level> dimension) {
-        return resources.getResource(dimension.location().withPath(path -> "dimension/" + path + ".json")).isPresent();
+        return hasFile("dimension", dimension.location());
+    }
+
+    private boolean hasFile(String folder, ResourceLocation id) {
+        return resources.getResource(id.withPath(path -> folder + "/" + path + ".json")).isPresent();
     }
 
     private boolean advancementExists(ResourceLocation id) {
-        return server.getAdvancements().get(id) != null || resources.getResource(id.withPath(path -> "advancement/" + path + ".json")).isPresent();
+        return server.getAdvancements().get(id) != null || hasFile("advancement", id);
     }
 
     private static String didYouMean(Optional<String> meant) {
         return meant.map(m -> ", did you mean \"" + m + "\"?").orElse("");
     }
 
-    /** A codec's message in a creator's words: no JSON dumps, and short. */
+    /** A codec's or Gson's message in a creator's words, without JSON dumps. */
     static String readable(String message) {
-        String text = withoutObjects(message).replace(" missed input: {...}", "")
+        return withoutObjects(message).replace(" missed input: {...}", "")
                 .replaceAll("No key (\\S+) in MapLike\\[\\{\\.\\.\\.}]", "missing field \"$1\"")
                 .replaceAll("Input does not contain a key \\[(\\S+)]: MapLike\\[\\{\\.\\.\\.}]", "missing field \"$1\"")
-                .replaceAll("Unknown registry key in ResourceKey\\[\\S+ / (\\S+)]: ([a-z0-9_.:/-]+)", "unknown $1 \"$2\"");
-        return text.length() <= MAX_MESSAGE ? text : text.substring(0, MAX_MESSAGE - 3) + "...";
+                .replaceAll("Unknown registry key in ResourceKey\\[\\S+ / (\\S+)]: ([a-z0-9_.:/-]+)", "unknown $1 \"$2\"")
+                .replace("Use JsonReader.setLenient(true) to accept malformed JSON", "unexpected text");
     }
 
     /** Replaces each outermost JSON object in {@code message} with {...}. */

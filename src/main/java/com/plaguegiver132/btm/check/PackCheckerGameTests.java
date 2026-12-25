@@ -32,6 +32,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -94,8 +95,34 @@ public class PackCheckerGameTests {
 
     @GameTest(template = "empty")
     public static void invalidJson(GameTestHelper helper) {
-        assertProblems(helper, Map.of("btm/power/p.json", "{\"name\": ", "btm/quest/p.json", "{\"steps\": [}"),
-                "✖btm/power/p.json: not valid JSON: ", "✖btm/quest/p.json: not valid JSON: ");
+        assertProblems(helper, Map.of("btm/power/p.json", "{\"name\": ", "btm/quest/p.json", "{\"steps\":\n [x]}"),
+                "✖btm/power/p.json: not valid JSON: ", "✖btm/quest/p.json: not valid JSON: unexpected text at line 2 ");
+        helper.succeed();
+    }
+
+    /** 50000 brackets overflow the stack in a codec's error message; the check has to survive that. */
+    @GameTest(template = "empty")
+    public static void deeplyNestedJson(GameTestHelper helper) {
+        String deep = "[".repeat(50_000) + "]".repeat(50_000);
+        assertProblems(helper, Map.of("btm/power/p.json", "{\"name\":" + deep + "}", "btm/quest/p.json", "{\"steps\":" + deep + "}",
+                        "btm/skill_tree/p.json", "{\"nodes\":" + deep + "}"),
+                "✖btm/power/p.json: nested too deeply", "✖btm/quest/p.json: nested too deeply", "✖btm/skill_tree/p.json: nested too deeply");
+        helper.succeed();
+    }
+
+    /** As in the game a missing tag is empty, not an error; an entry added while the world is open only needs a restart. */
+    @GameTest(template = "empty")
+    public static void tagsAndEntriesNotLoadedYet(GameTestHelper helper) {
+        String quest = "{\"steps\":[{\"text\":\"a\",\"criterion\":{\"trigger\":\"minecraft:location\",\"conditions\":{\"player\":{\"location\":{\"biomes\":\"%s\"}}}}}]}";
+        Map<String, String> files = Map.of("btm/power/p.json", POWER, "worldgen/biome/made.json", "{}", "tags/worldgen/biome/cold.json", "{\"values\":[]}");
+        assertProblems(helper, with(files, "btm/quest/p.json", quest.formatted("#broken:cold")));
+        assertProblems(helper, with(files, "btm/quest/p.json", quest.formatted("#broken:hot")),
+                "⚠btm/quest/p.json: tag #broken:hot (worldgen/biome) does not exist, so it matches nothing");
+        assertProblems(helper, with(files, "btm/quest/p.json", quest.formatted("broken:made")),
+                "⚠btm/quest/p.json: worldgen/biome broken:made is not loaded yet; restart the world to load it");
+        assertProblems(helper, with(files, "btm/quest/p.json", quest.formatted("broken:nope")), "✖btm/quest/p.json: Quest broken:p step 1: ");
+        helper.assertTrue(helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getTagNames().noneMatch(t -> t.location().getNamespace().equals("broken")),
+                "the check added a tag to the live registry");
         helper.succeed();
     }
 
@@ -189,6 +216,7 @@ public class PackCheckerGameTests {
         assertProblems(helper, Map.of("btm/planet/p.json", conditional.formatted("true"), "dimension/p.json", "{}"),
                 "⚠btm/planet/p.json: unknown field \"nmae\", did you mean \"name\"?", "⚠btm/planet/p.json: dimension broken:p is not loaded yet");
         assertProblems(helper, Map.of("btm/planet/p.json", conditional.formatted("nope")), "✖btm/planet/p.json: ");
+        assertProblems(helper, Map.of("btm/planet/p.json", "{\"neoforge:conditions\":null}", "dimension/p.json", "{}"), "⚠btm/planet/p.json: dimension broken:p is not loaded yet");
         helper.succeed();
     }
 
@@ -252,8 +280,9 @@ public class PackCheckerGameTests {
         helper.assertTrue(payloads(other).isEmpty(), "sent to another player");
         helper.assertTrue(chat.stream().noneMatch(l -> l.getString().startsWith("Names and textures")), "chat: " + chat);
         List<Component> none = new ArrayList<>();
-        helper.assertTrue(run(player.createCommandSourceStack().withPermission(2), "btm check nobody", none) == 0
-                && none.getFirst().getString().equals("Checked 0 files: no problems found"), "nobody: " + none);
+        helper.assertTrue(run(player.createCommandSourceStack().withPermission(2), "btm check mypak", none) == 0 && none.size() == 1
+                && none.getFirst().getString().startsWith("No btm files in namespace mypak."), "mypak: " + none);
+        helper.assertTrue(payloads(player).size() == 1, "names and textures sent for an empty namespace");
         try {
             run(player.createCommandSourceStack().withPermission(1), "btm check", chat);
             helper.fail("ran with permission level 1");
@@ -301,6 +330,12 @@ public class PackCheckerGameTests {
         // Stable, so the problems of one file stay in the order they were found.
         assertLines(helper, result.problems().stream().sorted(Comparator.comparing(p -> p.file().getPath())).map(PackCheckerGameTests::line).toList(), expected);
         return result;
+    }
+
+    private static Map<String, String> with(Map<String, String> files, String path, String text) {
+        Map<String, String> all = new TreeMap<>(files);
+        all.put(path, text);
+        return all;
     }
 
     private static void assertLines(GameTestHelper helper, List<String> lines, String... expected) {

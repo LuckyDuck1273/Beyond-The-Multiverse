@@ -231,7 +231,9 @@ Checked 14 files: 1 error, 1 warning
 - It finds broken files, misspelled fields and folders, and powers, dimensions and advancements that don't exist. When a player runs
   it, it also finds names without text and missing textures in that player's resource packs.
 - It reads the files as they are now, so **edit, check, then restart**: a broken universe, planet, power, quest or tree
-  still stops the world loading. It changes nothing itself.
+  still stops the world loading. (A quest or tree that isn't valid JSON at all is only skipped, with an ERROR in the log.) It
+  changes nothing itself.
+- File names must be lowercase without spaces (`a-z`, `0-9`, `_`, `-`, `.`). The game skips any other file and only the log says so.
 - Run `/reload` first if you just added the pack or a new namespace folder.
 - Chat shows the first 20 problems, the log all of them.
 
@@ -639,7 +641,8 @@ Steps), in a "Beyond The Multiverse" advancement tab.
 - A broken tree (a missing or wrongly typed field, a value out of range, unknown `requires`, a cycle, a duplicate id, a
   bad `set` or `ability` index, a setting the ability doesn't have or that isn't a number, a node `mastery` with no
   tree `mastery` or above `max_level`, an active ability in a `passive` node, or upgrade nodes that together push a
-  setting out of its range) stops the world loading, and the log names the file and node. Unknown fields are ignored.
+  setting out of its range) stops the world loading, and the log names the file and node. A file that is not
+  valid JSON at all is skipped with an ERROR. Unknown fields are ignored.
 - Trees, unlike powers, reload with `/reload`. A broken tree makes `/reload` fail and the old trees stay.
 - Player progress is kept per power, also when the power is revoked: if a tree or its pack goes away, the saved nodes
   stay untouched and come back with it. A saved node that is no longer in its tree is dropped once and refunded.

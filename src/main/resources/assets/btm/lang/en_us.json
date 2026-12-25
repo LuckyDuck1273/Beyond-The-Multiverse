@@ -121,6 +121,7 @@
   "commands.btm.quest.skip": "Skipped a step of the %s quest for %s player(s)",
   "commands.btm.check.result": "Checked %s: %s, %s",
   "commands.btm.check.ok": "Checked %s: no problems found",
+  "commands.btm.check.none": "No btm files in namespace %s. Check the spelling and that the pack is enabled (/datapack list); after adding a pack, run /reload",
   "commands.btm.check.file": "%s file",
   "commands.btm.check.files": "%s files",
   "commands.btm.check.error": "%s error",

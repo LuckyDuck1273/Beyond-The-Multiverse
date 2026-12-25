@@ -36,6 +36,10 @@ public final class CheckCommand {
 
     private static int check(CommandSourceStack source, Optional<String> namespace) {
         PackChecker.Result result = PackChecker.check(source.getServer(), source.getServer().getResourceManager(), namespace);
+        if (namespace.isPresent() && result.files() == 0 && result.problems().isEmpty()) {
+            source.sendFailure(Component.translatable("commands.btm.check.none", namespace.get()));
+            return 0;
+        }
         int errors = (int) result.problems().stream().filter(PackChecker.Problem::error).count();
         Component files = count("file", result.files());
         show(result.problems().isEmpty() ? Component.translatable("commands.btm.check.ok", files)
