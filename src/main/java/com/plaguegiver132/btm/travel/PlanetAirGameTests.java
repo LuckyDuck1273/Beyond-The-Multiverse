@@ -147,6 +147,7 @@ public class PlanetAirGameTests {
                 "pig: health " + pig.getHealth() + ", hurt by " + pig.getLastDamageSource());
         helper.assertTrue(gearedPig.getAirSupply() == gearedPig.getMaxAirSupply(), "pig with gear: air " + gearedPig.getAirSupply());
         helper.assertTrue(zombie.getAirSupply() == zombie.getMaxAirSupply(), "zombie: air " + zombie.getAirSupply());
+        List.of(pig, gearedPig, zombie).forEach(LivingEntity::discard);
         helper.succeed();
     }
 
