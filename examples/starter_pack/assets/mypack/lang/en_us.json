@@ -1,0 +1,14 @@
+{
+  "universe.mypack.my_universe": "My Universe",
+  "planet.mypack.my_planet": "My Planet",
+  "planet.mypack.my_planet.desc": "Describe your planet here",
+  "power.mypack.my_power": "My Power",
+  "power.mypack.my_power.desc": "Describe your power here",
+  "power.mypack.my_power.hint": "Finish its quest, which starts on My Planet",
+  "quest.mypack.my_power.arrive": "Travel to My Planet",
+  "quest.mypack.my_power.zombies": "Defeat zombies",
+  "skill.mypack.my_power.strong_blast": "Strong Blast",
+  "skill.mypack.my_power.tough_skin": "Tough Skin",
+  "skill.mypack.my_power.quick_feet": "Quick Feet",
+  "skill.mypack.my_power.quick_blast": "Quick Blast"
+}

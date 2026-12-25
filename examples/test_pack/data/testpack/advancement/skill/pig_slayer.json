@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "pig": {
+      "trigger": "btm:ability_kill",
+      "conditions": { "ability": "btm:energy_blast", "entity": { "type": "minecraft:pig" }, "count": { "min": 1 } }
+    }
+  }
+}

@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond The Multiverse guide</title>
+<meta name="claude:search" content="The complete player and pack-maker guide to the Beyond The Multiverse Minecraft mod. It explains the wrist Portal Device, universes and planets, the three powers and their abilities, controls and HUD, config and commands, and how to add your own universes, planets, breathing gear, powers, skill trees, power drops and quests with datapack JSON or Java. Dark space-teal docs site with a sidebar, a hologram hero built from the mod's real planet cube textures, tabbed power cards with the mod's ability icons, a HUD mock-up, a searchable ability table and copyable highlighted code. Also a mod wiki, manual or documentation site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050f14;--bg1:#071820;--s1:#0a1d26;--s2:#0e2731;--s3:#12313d;--line:#173946;--line2:#24566b;--ink:#e3f4f8;--dim:#9dbfca;--mute:#7fa2ad;--holo:#5fd8ff;--holo2:#b5efff;--ok:#7be0a4;--warn:#ffb35c;--side:272px;--top:56px;--disp:"Chakra Petch",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--top) + 16px);scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+svg .px{image-rendering:pixelated}
+a{color:var(--holo);text-underline-offset:3px}
+a:hover{color:var(--holo2)}
+:focus-visible{outline:2px solid var(--holo);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.1;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:700}
+h2{font-size:clamp(30px,4vw,42px);font-weight:600}
+h3{font-size:22px;font-weight:600;margin-bottom:.55em}
+h4{font-size:18px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+b,strong{font-weight:600;color:#fff}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.86em;background:var(--s3);border:1px solid var(--line);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;color:#d6f3fb}
+kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;font-size:14px;font-weight:500;color:var(--ink);background:linear-gradient(#173f4f,#0d2833);border:1px solid #2d6a82;border-bottom:3px solid #0a1c24;border-radius:7px;line-height:1;vertical-align:middle}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--holo);color:#03202b;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- shell ---------- */
+.topbar{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;background:rgba(5,15,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .mark{display:flex;align-items:center;gap:10px;font:600 17px var(--disp);color:var(--ink);text-decoration:none;flex:none}
+.topbar .cur{flex:1;min-width:0;color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--line);padding-left:12px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.iconbtn:hover{background:var(--s2)}
+.devicon{width:32px;height:32px;flex:none;border-radius:8px;background:var(--s2);border:1px solid var(--line2);display:grid;place-items:center}
+.devicon img{width:32px;height:32px}
+.layout{display:block}
+.side{position:fixed;z-index:40;inset:0 auto 0 0;width:min(320px,86vw);background:var(--bg1);border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 28px;transform:translateX(-102%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.side.open{transform:none;visibility:visible;transition:transform .25s ease}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(1,6,9,.66)}
+.side .brand{display:flex;align-items:center;gap:12px;padding:6px 8px 18px;text-decoration:none;color:var(--ink)}
+.side .brand b{display:block;font:700 18px/1.15 var(--disp)}
+.side .brand span{font-size:13px;color:var(--mute)}
+.side .grp{margin:18px 10px 6px;font-size:13px;color:var(--mute);font-weight:500}
+.side ul{list-style:none;margin:0;padding:0}
+.side a.l{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:15px;font-weight:500;position:relative}
+.side a.l svg{flex:none;width:18px;height:18px;opacity:.75}
+.side a.l:hover{background:var(--s1);color:var(--ink)}
+.side a.l[aria-current]{background:var(--s2);color:var(--ink)}
+.side a.l[aria-current] svg{opacity:1;color:var(--holo)}
+.side .meta{margin:22px 10px 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.7}
+.closebtn{position:absolute;top:12px;right:10px}
+@media(max-width:999px){.side .brand{padding-right:56px}}
+main{min-width:0;container-type:inline-size}
+@media(min-width:1000px){
+  :root{--top:0px}
+  .topbar,.closebtn,.scrim{display:none!important}
+  .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+  .side{position:sticky;top:0;height:100vh;width:auto;transform:none;visibility:visible;transition:none;z-index:1}
+}
+.wrapx{padding-inline:clamp(16px,4.5cqi,64px)}
+.sec{max-width:1100px;margin:0 auto;padding-block:clamp(48px,7cqi,88px);border-top:1px solid var(--line)}
+.sec>header{margin-bottom:28px}
+.sec>header p{color:var(--dim);font-size:18px;margin:.7em 0 0}
+.mt{margin-top:40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(1px 1px at 12% 18%,#cfefff 50%,transparent 51%),radial-gradient(1px 1px at 28% 72%,#9fdcf0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 30%,#e7fbff 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#9fdcf0 50%,transparent 51%),radial-gradient(1px 1px at 78% 64%,#cfefff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 26%,#e7fbff 50%,transparent 51%),radial-gradient(1px 1px at 8% 88%,#9fdcf0 50%,transparent 51%),radial-gradient(1px 1px at 54% 92%,#cfefff 50%,transparent 51%),
+ radial-gradient(60% 70% at 72% 40%,rgba(36,140,180,.22),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(20,90,110,.25),transparent 70%),var(--bg)}
+.hero-in{max-width:1220px;margin:0 auto;display:grid;gap:8px 40px;align-items:center;padding-block:28px 48px}
+.hero-art{order:-1;width:100%;max-width:min(680px,100%,calc(52vh * 1.185));margin:0 auto}
+.hero-art svg{display:block;width:100%;height:auto;overflow:hidden}
+.hero .lead{font-size:clamp(18px,2.2cqi,21px);color:#cfe7ee;margin:18px 0 12px;max-width:40ch}
+.hero .sub{color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:11px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:var(--s1)}
+.btn:hover{background:var(--s2);color:#fff}
+.btn.pri{background:var(--holo);color:#03202b;border-color:var(--holo)}
+.btn.pri:hover{background:var(--holo2);color:#03202b}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);background:rgba(10,29,38,.7);border-radius:999px;padding:5px 13px;font-size:14px;color:var(--dim)}
+.facts b{color:var(--ink)}
+@container (min-width:880px){
+  .hero-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-block:56px 72px}
+  .hero-art{order:0}
+}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes sweep{from{transform:translateY(0)}to{transform:translateY(330px)}}
+@keyframes pulse{50%{opacity:.55}}
+.bob{animation:bob 5s ease-in-out infinite}
+.bob.d1{animation-delay:-1.6s}.bob.d2{animation-delay:-3.2s}
+.sweep{animation:sweep 6s linear infinite}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+
+/* ---------- generic blocks ---------- */
+.grid2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4cqi,26px);min-width:0}
+.card>:last-child{margin-bottom:0}
+.note{display:flex;gap:14px;align-items:flex-start;background:rgba(95,216,255,.07);border:1px solid rgba(95,216,255,.28);border-radius:14px;padding:14px 18px;margin:20px 0;max-width:820px}
+.note svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--holo)}
+.note p{margin:0}
+.note.warn{background:rgba(255,160,70,.07);border-color:rgba(255,170,90,.35)}
+.note.warn svg{color:var(--warn)}
+.ticks{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;max-width:76ch}
+.ticks li::before{content:"";width:22px;height:22px;margin-top:2px;border-radius:6px;background:var(--s3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%235fd8ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;border:1px solid var(--line2)}
+.ticks.dot li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M11 6.5v6M11 15.6v.1' fill='none' stroke='%23ffb35c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);background:var(--s2);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));counter-reset:s}
+.steps li{counter-increment:s;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(95,216,255,.12);border:1px solid rgba(95,216,255,.45);color:var(--holo);font:700 17px var(--disp);margin-bottom:12px}
+.steps b{display:block;font:600 18px var(--disp);margin-bottom:4px}
+.steps p{margin:0;color:var(--dim);font-size:15.5px}
+
+/* device */
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.feat li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+.feat .ic{width:40px;height:40px;border-radius:11px;background:var(--s2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--holo)}
+.feat .ic svg{width:20px;height:20px}
+.feat b{display:block;font:600 17px var(--disp);margin-bottom:2px}
+.feat p{margin:0;color:var(--dim);font-size:15.5px}
+.craft{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.cgrid{display:grid;grid-template-columns:repeat(3,52px);gap:4px;padding:8px;background:#0a161c;border:1px solid var(--line);border-radius:12px}
+.slot{width:52px;height:52px;display:grid;place-items:center;background:#06141a;border:1px solid #1f4252;border-radius:6px;box-shadow:inset 2px 2px 0 #030b0f,inset -2px -2px 0 #163542}
+.slot img{width:32px;height:32px}
+.slot.big{width:76px;height:76px;border-color:var(--holo);box-shadow:0 0 0 1px rgba(95,216,255,.25),0 0 24px rgba(95,216,255,.25),inset 2px 2px 0 #030b0f}
+.slot.big img{width:64px;height:64px}
+.arrow{color:var(--holo);width:28px;height:28px;flex:none}
+@media(max-width:420px){.cgrid{grid-template-columns:repeat(3,44px)}.cgrid .slot{width:44px;height:44px}.craft{gap:8px}}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 16px;padding:0;list-style:none;font-size:15px;color:var(--dim)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend img{width:32px;height:32px;flex:none}
+.legend kbd{min-width:26px;height:26px;font-size:13px}
+
+/* universes */
+.unis{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.uni{background:linear-gradient(180deg,var(--s2),var(--s1) 120px);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.uni>header{display:flex;align-items:baseline;gap:12px;padding:20px 22px 6px}
+.uni .num{font:700 30px var(--disp);color:var(--holo)}
+.uni h3{margin:0;font-size:24px}
+.uni>p{margin:0 22px 8px;color:var(--mute);font-size:15px}
+.planet{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.planet svg{width:72px;height:72px;display:block;filter:drop-shadow(0 0 10px rgba(95,216,255,.35))}
+.planet b{font:600 18px var(--disp);display:block}
+.planet p{margin:2px 0 0;color:var(--dim);font-size:15.5px}
+
+/* powers */
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ptab{--c:var(--holo);display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--dim);text-align:left;cursor:pointer;font:inherit}
+.ptab img{width:32px;height:32px;flex:none}
+.ptab b{display:block;font:600 19px/1.15 var(--disp);color:var(--ink)}
+.ptab span span{display:block;font-size:13.5px;color:var(--mute)}
+.ptab:hover{background:var(--s2)}
+.ptab[aria-selected=true]{border-color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--s1)),var(--s1));box-shadow:0 0 0 1px var(--c) inset}
+.ptab[aria-selected=true] b{color:var(--c2)}
+@container (max-width:620px){.ptab{flex-direction:column;gap:6px;text-align:center;padding:12px 6px}.ptab span span{display:none}.ptab b{font-size:16px}}
+.pw{--c:var(--holo);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:20px;overflow:hidden;background:radial-gradient(90% 60% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),var(--s1);container-type:inline-size}
+.pw[hidden]{display:none}
+.pw-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 22px;align-items:center;padding:clamp(20px,4cqi,32px)}
+.pw-ic{width:96px;height:96px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#04121a);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 40px color-mix(in srgb,var(--c) 30%,transparent)}
+.pw-ic img{width:64px;height:64px}
+.pw-head h3{font-size:clamp(28px,5cqi,40px);margin:0;color:var(--c2)}
+.pw-head .tag{color:var(--dim);font-size:17px;margin:4px 0 0}
+.unlock{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:15.5px}
+.unlock svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--c)}
+.unlock p{margin:0;max-width:none}
+.abl{list-style:none;margin:0;padding:0}
+.abl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 18px;padding:18px clamp(18px,4cqi,32px);border-top:1px solid color-mix(in srgb,var(--c) 18%,var(--line))}
+.abl .ic{grid-row:span 2;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:#06141b;border:1px solid var(--line2)}
+.abl .ic img{width:48px;height:48px}
+.abl h4{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:20px}
+.abl p{margin:4px 0 0;color:var(--dim);font-size:15.5px}
+.abl .stats{grid-column:2;margin-top:8px}
+.always{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(123,224,164,.5);background:rgba(123,224,164,.1);color:var(--ok);font:500 13.5px Inter,sans-serif}
+.always img{width:22px;height:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-self:start}
+.stats div{min-width:84px;padding:7px 12px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.stats dt{font-size:13px;color:var(--mute);line-height:1.3}
+.stats dd{margin:0;font:600 18px/1.25 var(--disp);color:var(--ink);white-space:nowrap}
+.stats .cd dd{color:var(--c2)}
+@container (min-width:760px){
+  .abl li{grid-template-columns:64px minmax(0,1fr) minmax(0,300px);align-items:center}
+  .abl .stats{grid-column:3;grid-row:1/3;justify-content:flex-end;align-self:center;margin-top:0}
+}
+@container (max-width:480px){.pw-ic{width:72px;height:72px;border-radius:16px}.pw-ic img{width:48px;height:48px}.abl li{grid-template-columns:48px minmax(0,1fr)}.abl .ic{width:48px;height:48px;border-radius:12px}.abl .ic img{width:32px;height:32px}.abl .stats{grid-column:1/-1}}
+.pw-note{padding:14px clamp(18px,4cqi,32px);border-top:1px solid var(--line);color:var(--dim);font-size:15px;margin:0;max-width:none}
+
+/* controls + HUD */
+.keys{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.keys h3{font-size:18px;color:var(--dim);margin-bottom:10px}
+.keys ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.keys li{display:flex;align-items:center;gap:12px;font-size:15.5px}
+.keys kbd{flex:none;min-width:38px;height:38px;font-size:16px}
+.hudwrap{margin-top:28px;background:linear-gradient(180deg,#0b2a1c 0,#13361f 40%,#2b2318 100%);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3cqi,30px);position:relative;overflow:hidden}
+.hudwrap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 16px,transparent 16px 32px),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 16px,transparent 16px 32px)}
+.hud{--s:3px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--s)*4);flex-wrap:wrap}
+.hud .badge{position:relative;width:calc(var(--s)*24);height:calc(var(--s)*24);background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAiklEQVR42mNkgAJmLrHXDFQEf7+9EmVgYGBghBk++d5LEWQFE9ZdJ8nAgiBNFH6ukvibv99eiTLCDJ/UtrqSmj7Iqwptz1USf8OCLHhvWX0KNQxXimqcA2MzMdAY0McCUiOUGAAzc5gE0agFoxaMWkAHC9ArC2oAmJlDP4hYcNVE1AK0r/Rp3WwBAM+LMtcWF3ZPAAAAAElFTkSuQmCC) 0 0/100% 100%;image-rendering:pixelated;display:grid;place-items:center}
+.hud .badge img{width:calc(var(--s)*16);height:calc(var(--s)*16)}
+.hud .pips{position:absolute;left:0;right:0;bottom:calc(var(--s)*-4);display:flex;justify-content:center;gap:var(--s)}
+.hud .pips i{width:calc(var(--s)*2);height:calc(var(--s)*2);background:#284a57}
+.hud .pips i.on{background:var(--holo)}
+.hud .slots{display:flex;gap:calc(var(--s)*1)}
+.hud .sl{position:relative;width:calc(var(--s)*20);height:calc(var(--s)*20);background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAU0lEQVR42mNkYGBgYOYSe81ABfD32ytRRmYusdeiPnki1DDw9ZZJb1hgnFcbe89RYpiYf7ERAwMDAxMDlcGogaMGjho4aiB9DGRBL88oBYzUrgIApUcSQhzKsZEAAAAASUVORK5CYII=) 0 0/100% 100%;image-rendering:pixelated;display:grid;place-items:center}
+.hud .sl img{width:calc(var(--s)*16);height:calc(var(--s)*16)}
+.hud .sl .k{position:absolute;right:calc(var(--s)*1);bottom:0;font:700 max(13px,calc(var(--s)*5.4))/1 var(--mono);color:#fff;text-shadow:1px 1px 0 #000}
+.hud .sl .cd{position:absolute;inset:calc(var(--s)*2);top:calc(var(--s)*2);height:calc(var(--s)*9);background:rgba(0,0,0,.6);display:grid;place-items:center;font:700 max(13px,calc(var(--s)*5))/1 var(--mono);color:#fff}
+.hud .sl .pm{position:absolute;right:var(--s);bottom:var(--s);width:calc(var(--s)*5.5);height:calc(var(--s)*3.5)}
+.hudcap{position:relative;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#d6ecd9}
+.hudcap span{display:flex;align-items:center;gap:8px}
+.hudcap i{width:10px;height:10px;border-radius:3px;background:var(--holo)}
+.hudcap i.g{background:var(--ok)}.hudcap i.w{background:#fff}
+@container (max-width:560px){.hud{--s:2px}}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--s1);margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font:600 15px var(--disp);color:var(--holo2);background:var(--s2);white-space:nowrap}
+tbody tr:hover td{background:rgba(95,216,255,.03)}
+td code{white-space:nowrap}
+.kind{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.kind.a{border-color:rgba(95,216,255,.6);color:var(--holo)}
+.kind.p{border-color:rgba(123,224,164,.5);color:var(--ok)}
+.tcell{display:flex;align-items:center;gap:10px}
+.tcell img{width:32px;height:32px;flex:none;border-radius:6px;background:#06141b;padding:0}
+.sets{display:flex;flex-wrap:wrap;gap:5px}
+.sets span{font:13px/1.4 var(--mono);padding:3px 7px;border-radius:6px;background:var(--bg1);border:1px solid var(--line);color:#cde9f1;white-space:nowrap}
+.sets span em{font-style:normal;color:var(--mute)}
+@media(max-width:600px){
+  .stack thead{display:none}
+  .stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .stack tbody tr:last-child{border-bottom:0}
+  .stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:4px 14px}
+  .stack td::before{content:attr(data-l);color:var(--holo2);font:600 14px var(--disp)}
+  .stack td:empty{display:none}
+  .sets span{white-space:normal}
+}
+.filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 4px}
+.search{position:relative;flex:1 1 260px;min-width:0}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search input{width:100%;min-height:46px;padding:0 14px 0 42px;border-radius:11px;border:1px solid var(--line2);background:var(--bg1);color:var(--ink);font:16px Inter,sans-serif}
+.search input::placeholder{color:var(--mute)}
+.search input:focus{outline:2px solid var(--holo);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden}
+.seg button{min-height:44px;padding:0 16px;border:0;background:var(--s1);color:var(--dim);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.seg button:focus-visible{outline-offset:-3px}
+.count{font-size:14px;color:var(--mute);margin:6px 0 0}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+
+/* code */
+.code{margin:14px 0 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#030b0f;min-width:0}
+.code .hd{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 14px;background:var(--s1);border-bottom:1px solid var(--line);min-height:48px}
+.code .file{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:13.5px var(--mono);color:var(--dim);overflow:hidden}
+.code .file span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code .file svg{flex:none;width:16px;height:16px;color:var(--mute)}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--dim);font:500 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:var(--s3);color:var(--ink)}
+.copy svg{width:16px;height:16px}
+pre{margin:0;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+pre code{background:none;border:0;padding:0;font-size:inherit;color:#d4e8ee;overflow-wrap:normal}
+.t-k{color:#7fd6ff}.t-s{color:#a6e3a1}.t-n{color:#ffb86b}.t-b{color:#f5a6ff}.t-p{color:#6f8f9b}.t-c{color:#6f8f9b;font-style:italic}.t-kw{color:#ff9fb6}.t-ty{color:#ffd88a}.t-a{color:#c5a3ff}.t-ph{color:#ffd88a}.t-d{color:#7fd6ff}
+
+/* texture map */
+.texmap{position:relative;width:256px;height:256px;margin:8px 0 16px;border-radius:6px;background:repeating-conic-gradient(#0c1d24 0 25%,#08161c 0 50%) 0 0/16px 16px;border:1px solid var(--line2);flex:none}
+.texmap img{width:256px;height:256px;display:block}
+.texmap span{position:absolute;display:grid;place-items:center;border:1.5px solid rgba(255,216,138,.85);background:rgba(3,11,15,.35);color:#fff;font:600 13px var(--disp);text-shadow:0 1px 2px #000}
+.texrow{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.texrow .tbl{flex:1 1 260px;margin:8px 0}
+
+/* skill tree tab mock-up */
+.stm{--gold:#ffce5c;position:relative;margin:0 0 14px;border:1px solid rgba(111,220,255,.55);border-radius:18px;padding:14px;background:linear-gradient(180deg,rgba(10,58,82,.6),rgba(5,40,58,.42)),var(--bg1);overflow:hidden}
+.stm::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(143,234,255,.06) 0 1px,transparent 1px 4px)}
+.stm>*{position:relative}
+.stm-title{text-align:center;font:600 18px var(--disp);color:#eafaff;margin:0 0 10px}
+.stm-tabs{display:flex;justify-content:center;gap:4px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.stm-tabs span{padding:6px 16px;border:1px solid var(--line2);border-bottom:0;border-radius:8px 8px 0 0;font:600 14px var(--disp);color:var(--mute);background:var(--s1)}
+.stm-tabs span.on{color:#fff;background:var(--s3);border-color:var(--holo);box-shadow:0 -2px 0 var(--holo) inset}
+.stm-body{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.stm-pick{display:grid;gap:6px}
+.stm-pick span{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:8px;background:#06141a}
+.stm-pick span.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 0 14px rgba(255,206,92,.25)}
+.stm-pick span.dim img{opacity:.4}
+.stm-pick img{width:32px;height:32px}
+.stm-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.28);font-size:14.5px;color:var(--dim)}
+.stm-head b{font:600 17px var(--disp);color:#fff}
+.stm-pts{color:var(--gold);font-weight:600}
+.stm-bar{display:inline-flex;align-items:center;gap:8px}
+.stm-bar i{display:block;width:110px;height:6px;background:#0a2430 linear-gradient(90deg,var(--holo) var(--p),transparent var(--p));border:1px solid var(--line2)}
+.stm-reset{margin-left:auto;padding:5px 12px;border:1px solid var(--line2);border-radius:7px;background:var(--s2);color:var(--ink);font:500 13.5px Inter,sans-serif}
+.stm-canvas{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:rgba(2,10,14,.55);overflow-x:auto}
+.stm-canvas svg{display:block;width:100%;min-width:560px;height:auto}
+.stm-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.stm-legend .chip i{width:10px;height:10px;border-radius:3px;border:2px solid}
+
+footer.foot{border-top:1px solid var(--line);padding-block:36px 48px;color:var(--mute);font-size:14.5px}
+footer.foot .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer.foot b{color:var(--ink);font-family:var(--disp)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- planet cubes built from the mod's hologram textures; reused by the hero and the planet lists -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cube-overworld" viewBox="-50 -50 100 100" overflow="visible"><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC5ElEQVR42u1bTW/TQBAdN2mcNI6dj4ZIlRtA0CJVgBSJHpBABfEHekMcuHLl93BH4gwHDlUvSEiFA1SQAgcKJa2JSNNC7HwUN23Crd5dxLqrJAjU924zznjtp9mZ8exEe/zpoEUMEnokQhIsVWhbdj2tk9ReRFKnKCu3fTpQsW/4dMjKt6Ypr2I/RiccIOCkE6A9fO3usIqna80PXEwwDUflhu/rms/Kc/m+LvzkbMgtNmQXV1Ydj5WvlmxTGpPi2gwrX8pRER4AAkBAEAOWnP4eq3hVpzIrb/0g/396obUd+snKFycpzsqLs3QFHgACQMARoisf3QofFYjL+74njwHHyPtKKKZJar/Z4J8nbH3f4+2X31EWHgACQEAQAyIpy2AVVY//ntZN+Q1KptqC0xl+j4t1Rq0ntxefR3V90yQLHgACQEAQA7xd1+Xy5h45o1xw3ZPnfTHPDxteF3UAtgAIYGOAmbO4vNjyyB7mAmLeFyHWAbo52hdGHYAtAAL4GLBZdXdZxWGPxkmhT6+a91Wheg5Av50L0Cz3fk1qwQNAAAgIYkBxysqxinqLOqzc7VFXltcfPXO4eYE7C/YplXMFsY8v4saCNVBdYhh87W8mKAEPAAEg4AjavSeNN6yiXNNWSdJnF/Py7Zt2/m9+zw+KokUleAAIAAFBDLi/3P7M5f2xia/D/P4PqxPE69cu29YoX3jK5GeUsAVAAOoAtTrgX4c4LyDierE/Dw8AASDgz/2AqEHnWPn5W8eV5emw8/5BzwlUMb4vnxPEuQC2AAjgY4Dd92KsYsPrc/MB82dSxM/duU2S9P3D+gXrFX6Pi/MBYXOJYZiJEcnmBO2UdgEeAAJAQBADsnkzySribb5nVt6mLVleFXF30ZLWBUaaCqz8XbA/f5oaw6wL9jvNDCsXCikDHgACQEDQD3jwwv2mYvDyS7vKypOZiZH2C5Ix/r/IlVqnI1t/Lqvhv8MgAAQcH78A2RLik9fWgUYAAAAASUVORK5CYII=" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0.54125 0.3125 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADdElEQVR42u1aTUhUURS+T0ffTM6vOjM5jk4zpqgYCBWYBeLOhHAlEUiL1m6kMKGWgS0Mw0W1ESLc1UIKIqgowTAqISimIZUczbHR1HGadJ4/My3fPSe4r8soBJ67+965P28+zj3fOeeN8iqWTTOJEU2xJPuPR8DK7DLz89gBH0TAQSfAtPAjmeIfvIiyKR4HXdlFHs8lmMbjSidTZQ6cSzCfyB5eViI8bqvO2mXOj6L9FKaEeByyMz95ABFABOgxwOOxF/EPDiXYDo/jGebmsYpUdqi/7yuPz1+9WSM68GgAkj6/Bu90wRYrR+eb0XpVtL7CBe0DfX2TPB6+fS1IHkAEEAF6DJiYWgfSqSXZd5HO3rrSE+ZxoTcA7CO9l8Z43Hl9sIrH06iSeHijZ0Y0f6QX2i8PDNYje1i0XjFZVnn8aCwSJg8gAogAPQbk2xxWoPNZmCvHM3CBrfZkULSh6vIAPHq3f0M0v7T1Yi2avy46L55xuEV2fJ7ZHQC1h6PU5SQPIAKIAF0mu4bGxvkHjx/cfy1agHUfj614VJN5AaP9jPaXXd/eeaGFPIAIIAL0PMAZqvWIdFlb/CJ1p7M7m8LvDGZ3ANT36eWo1HycZxgNtawOxAh7qZPyACKACOBiwEZqF3wX8BftgB7hx8j7iEh3ZXVfMVlUhIXztbWlnH5gTeOpRh4nfyYS5AFEABGgxwCL6Te4hNbyKmG9jXW7oATqcvnZbi+PUwvTaZm8Auu20TDaz+EPghe0WzULeQARQARw/YB77yb4B8+ePB2X0XmjetzsO6bu5w9Ixz5povOwve1c+xnyACKACOD6Af5ACaq3faL6Xlbns5txtp+6b69vUUV23D+g7wJ0BYgAGANwfaytLcV4vL2yBO5U7Pnw6l726XG9b6Tjua7/lcpUkwcQAUSAHgNwnxznAUZ9eJwnqC5PTn3/QmexCvMIT079g0JnC/x/gzXPRh5ABBABegyot2XAd4BRi3dFRodxXx/rMs4jcJ6A5ysWL7bvaR7Q0NF9mjyACCAC9BjgO2wDutjaFGrm8ZtI8WwufXmcRzQcP1Elmv958sOMTL3/t+7DPKK1qeMIj8vc5iLyACKACNBl987L2XnwQLWaQC6+uw3+Lfz2W3KBx5n0+q6QYbMjX2TH62Xn49FcV1FJHkAEEAH/PP4ADyRFNBkL0f8AAAAASUVORK5CYII=" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 0.3125 0 0.625 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADhElEQVR42u1az08TQRSeYmG3SLettAssaAWDFBQTIyR60Sh68eDJxBsx6MUj0SB/gAmYkJh40KOaYIwhJhyM4aAxxIQDykFRFPmh5UehlEq3NN0uWNbjzpvGaSbrwYQ3t2/m7ZvJ1zfvezNT19uYlSMCLZohafIft3AFUUTsS8gub0jAbifAvbyaztAd82myRGOLWPM8BwspYtL4gJ9IPPt0joR544pMorzxkRkXyEEtIQvM946x98uuRhofV8lBjAAkAAmwc4CqKnvpjrEU2WRsQjwHEqO69/t6v9P4Vn9/K42NHZKl8fO7fPuB3t5JGl+53X+YxvsDMOcsbsCcZBBi0LgySMoxApAAJMDOAa+/6EDnTQPWAUN3uuecTDAb1ctF/G3peoDG28m1FRoP9nQBfHPgXgsc757i1iGdV10YAUgAEmDngM3kgkV3DD95CnTaG2mv5znIJaLc+4Thh33AX2mlWsOzj+/4QiLzi9r7NK0SIwAJQAKoHLC+keLp7nZyDXxQVhUGtbfL7YE6Ho+aIgtg/Q32dI2KfD/Y8/4Hzx+7Hn29rQEjAAlAAuwcwOoiq6Oszlu/Da5Db6RdFqkTpIAqM/6BvRwKO/InBVRYBwQDfowAJAAJsHOAHosl6Y6G2mpwy/fxm5jOsnVDsVbM3uX2SIy9KWLffPRYBNYBsO7BLYAE7PYc4G+IAKFM5KNukfM1q7MF4zXNYE+aK19NJwvWLlzz0TizPAvqAv3TiE7j8uo6eF+gyBUYAUgAEmDLZufj6XG649XQs9F/OYGstUoi9rnYpFCOYOuQYnXKpes3OjACkAAkwK4DlKDfz+i65kTHneo+W1ew53/2fqBoHYL3AbgFkABuDshm8uB/gi5PFbgfSE+NmjxdV7QmgNOx6STjz5Hus+8O5ga8P1DbLivM/CbP/2ZmpxEjAAlAAuwc4A36gC6W+fdpEJ/h7+FsAmDLiJsidUEx3S84W7DvBNmExJ2f8e+tKPFiBCABSICdA5pK02APvUj9ijk5nxfouKdKYnTcLPJOwD3fs3WAqP8jgdLTGAFIABJg5wBNC4BauqOjDeyRl4/GJ5y811tGHNifOH/xEM/+88SHOZH7hsL5VJADzp091URjrS7owwhAApAAW0YfvPm5KPLB2MzaEtdgy8gLraDMs8fRLyj7wPcn65VauJ5sHiMACUAC/tr+APG2SMGGESaLAAAAAElFTkSuQmCC" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0 0.625 0 0)"/><use href="#cube-shade"/></symbol>
+    <symbol id="cube-the_nether" viewBox="-50 -50 100 100" overflow="visible"><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEEUlEQVR42u1bS0xTQRSdCn19Wvrh04pFKSCIgho10WhI/KAkfhYmhoUxauIvxp0rY1y6UHe60rh3YSIaFiSaGGOI0UQQiaIVWxSKWkIp0FeDtJT2ubNzbsKQBllxZ3ffzOvMO71zz3l37rO0h5K/haplZ03ZfN438kssYrPozoKF3H+gzl6O68+aqvHLxBJvDMBSB6AwEplMyBdeBmJBsDsev5Nt3bfJJtvJSF8qn/6G7U0bZbugqKxQtkNfP35R3T9fe0js3c17t0CM2Lymnj2AAWAAcjHA5yt2yhd6OvrHZdtW7PXJtjk9Kki/UPU7G/ZATPg28GUC7l9VCP01Lcc2yPbP7hIjnwcyPj6D8W97A1HZPn142w72AAaAAcjFgCevw8C7iUDnoIrXE70doBu0lX6bavxMHLa8ONh6wkPWkCa7OCZbdU1boTcwZlHqgkSgEyb83d8N49ueN/axBzAADEAuBjjL3G7C29WqG6ylXjvRATrhcRAGh+qE638uuNaP9tOQAN43Z6czsu1Yvx3W5/L5StkDGAAGIBcDErF4nPB2RPU+vq71mpLH93sNyDHWFpipxXyA/V7LDCym9RrkFD/fvwy6xog0+tkDGAAGIBcD7FpqhXxherjLTsaAbXU5K/Lhed0ltP+54E8TAva8Rma3ulAXVJ28Xibb7hrNyx7AADAAuRgwNWP7I1/Y3HK8EnSAqwbOAus0fF+fMQTwfkOJCXs+aSxsgYEJ5Hna6HxUF/SkHbDnE7HROHsAA8AAzJ0P0CaNrGxnCO+HyI6sdaEOGMhg/8aShekALYO8T39vPl2wYgp1jGN6bBl7AAPAAMydD/gc+NEl22uK6uHssMFjQt5/ICxAF1S6BdYHFJhaPjxPeb2WVAy9H1SPp79nT4sUnjpMVrEHMAAMgEIHuEugHmA0+B5uCLbh+XvjuVvw7mDLCp3wuE21gG3Vap1AeX6+8VQ3tN+8CmeBxy+cd7MHMAAMQC4GxH+Gx/M5F7AULocfSBsJYOqURnRCAifMVydQHUDzC5T3h+PI++nx6AieC0TG2QMYAAYgFwMcTt0hsM6vlJy3J2Vb9/h11AU3oH/Y44d8wtGzl0AnvIiKJHl/X1D9wGgW9/yztnvDAusZVkE+oKyYdQADwABIMWCTxw7v+48moxHCo5RXhapOkNblPbjSDefzjRfvrMZ8ghnLZ8G0TjDUfntMNZ7qFvq8vAUYgCX/vUBVRbF84cipMy2y/arn+4CqHp/WCdLvB5JjYeD9omj3WtkeETWwSfuD4aF51mwl81lVg5v37YJvhHyVK1kHMAAMgESTd18M/VBHCRuA9OZDcHBR/xFnOeQHskkjoxyvuyBjsLMazzLFbCqL3xJnTPYABoAB+Nf+AvBlZB8Lowp7AAAAAElFTkSuQmCC" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0.54125 0.3125 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEBElEQVR42u1bS0xTQRR9LaWvBfp7FBrqozWGrwQiLIi/qIgEE40aXZiosJKFOxM37t2SuFMTN4aEsBLBQIIJUElEtEIwAkXkI+VTWj798elHoO58c4c45KW66r27M/Nmpu907r1n5raKztndLU6G9Xx2zZO4qLzcTGITzylZ4wMxbp/E2zFul8Re7+oOl4TVlWZbSZzY302QWKFUKUis5FLckIBUJ0C1POf2kw2OmZ1ZgLteD5P4etNDkcThjRBPYlFIqFkLjnkUeSQORrlfJH7X/cFJ4qhnLMaaT2MtB+t3dML+6pLsUhJfOnG0BHcAEoAESDHAarMYyYb+5idz1DMCCXi9AcQAtYEDPqgxcMwYYN7j4iSOBGAMUBsFK8TnwfjYymSMep5n9X/1CiESN1oFPe4AJAAJkGJA+9Dyd7LBcrIBaPOwZwr41PuBCReJb9eIOSBvp7F1QDykADHgbVvfkpy8T1sssMrUBeuOljCJ28usNtwBSAASIMUAvdkIdEB0wpVN5VkwoOFGGfChxQAHfLbKwOlYC6opHaA2CvusvJ+smWsaga6g3xddAAlI9RgQXHJvgDwd9HtYeXnGXQm0u80IzwLRUAJob5cf5v2FIIwZNWcqOXgf0LfGWp/O87QdpiPCqAPQBZAAEAN0eg3I24mID+gA3pQLBjgGR9NJ3HTngsi6D/Ctc5skLrDDmNE2sLRK6YL0ZHTBYc/rspQ63AFIABLwxxT3XjiHyIblrXRQK5yempsEeXS0K8ya8FHz0+Os/pet8PxPW9PdWpGlG+TqhMLiY6AukG/OMOAOQAKQAEkHGEU7yPv+le10li6gz9cH8rAB1g1oiyw4A6x+3/5NcMfY8fzxDxIbKi7Lqxuk5YO8n6mOZeAOQAKQAEkHNL6aAvX4/sHxT8lMWH+lFviwa00BfHLR2RtOZv7D8j7dH/e5Ab52/0Et7gAkAAn4e12Ars/LNcfgKN1Ene+FLDnz0Xk9sRuJUrqCY+mEmAmOp+8/0AWQgFSPAeH1YFBOXeB/G53XFVoL6NfaLMzx646WFRLrK6+C3wRtx/kd3AFIABIgxQCTKJphnvbA39tHckEMiK65QR7W5Ng1rAX4vFJezgfKOlKgSeaF1EYBfL7Qtx5Qq9TVV6AOQAKQACIGFCe8KrKh1TXwk3mBoNICvPn9C7yDs9jpPM7LOc/7g07uX94XaG3VYP4ygzITdwASgARILtoxHQX1+zcjPvCfod6u7gk5OoDup63qXF0R+AYy9OC+YHxkeFaOrqDvC2i7WHOqmMS3zhYW4Q5AApAAKQY865tfhMqAh6TEd/ZI+HF2Yxn2R/agGNemMfsPiHfq+STtdGGuyFY+8P3QBZCAFLffLsxil0WTXAsAAAAASUVORK5CYII=" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 0.3125 0 0.625 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAENklEQVR42u1bW2sTQRTetHHT9JJrs9VtSbWmWKsWRFq1ilJQVBQEf4CKbwUFsQg+CT75oKIg6LMXFEREvEChaOsFFavUWy9qxSatqWmbZDe2STZtEh875zycuii+5MzbtzN7ZvZjznVmLXcHE7okNItcWizifG4uL+LuYHZSItqcFjZEbHWpNjPjAysCbhGPRJJJEa/1l5aLuC+UnBZxW22xj5rPUmS1iLhIKvDGBBQ6AdZwOJYQH3S9evpJxM9evAG4RF1D6nQ6/NGg+hubN62m+pVK36CINyt5GU6QAdBjtYAH9/tnwfyx/ucuEW/fvK6JdwATwATM2wBV9TjEB++1shkQB8ylPCJOhV4DAc6mnU4wPqWQNuDb8NeYiPceaveLWHZKXmBznJJMyZOzErABd0+f+Aje99XmRHxg35Zy3gFMABMwbwNud/UBnclosbCIZ6MTCUrAVPfVcaCTVbU2Mwu4de4UmO/I8aPLgdsvzpM2IKPDOGA2OgHWY/e3ABuHv5dVgAkodBvgqmtQgA6PDqgirmho9pKx/2QwjeIGCfnhEhEf7mivF/FoXDJQHGD7mzigoqE5heIWsD7X3mMK7wAmgAmYtwHaWDAqPkgMPPluRsBsdMKg4gCLvQrg4aAOSPe7oM4HkN9P63C+gRj0+xfPXPhmZn34e1kFmIBCtwHOSjeomdncimrG7y/yArcq2dxKCawPRGC/w1nzL/2+za2kzKwPfy+rABNQ6DZAD4eBX1weqAc1wHcPbrw1k+9jv4/PCaqKdDuMC2AuECjOV5jJ/38N9YK4pePs+UYRhzQJ2DT95xeNdwATwAQIcYCqgnzfno1bUX69DPjdJSuBjhvjgwbp993QD0dyTnB+33n7cgjYgI52hVrwlYc9IWp9WP7Y917wfl1VSQXvACaACRDigKk48Iv9A6O9yK9L6NxAovoXui9w7+YdEHcYcZivZ3QYJ+CG6xX4vgI+Z8DNt6NtI+8AJoAJEM4FampBHJB//sZL+f3y6gDI96d/DKepuMDRuJXMHfB9AuzHP01JaSRvGSUvFUrpVD+Oe1gFmIBCtwGJKU1Dfj2Kzv/B/YDM2j0OSiD267g+gNuvoV4gv+fJlmmyHqDFyDtIdn8LjBv6HgD5uP7BKsAEFLoNKJONUnSeXibBunoZdU+wetdhkAxMuzzAb+sfOkm/XNm2H9TsIq+u6ZR8OQnlL9SwfI4DWAWYAGgD1lT7wD869/0tM2by+5HrJ8ep8Q4UN+D3M1pshvLjc3H9h5k4YKH/FVbtPLiedwATwASI/wu4gY62bahrFfHj7pefqTo/xrjJLg/IBZpa9i+lxg99CY4AnU5OovpBxKDqFbi+sG3P7lUiVmu8Tt4BTAATMJ+uX3o0MkqOyGXBv8MvBsdCJKOOxfL//IBcWs+KuLVeqeEdwAQwAX/cfgM5UZHxUtOySAAAAABJRU5ErkJggg==" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0 0.625 0 0)"/><use href="#cube-shade"/></symbol>
+    <symbol id="cube-the_end" viewBox="-50 -50 100 100" overflow="visible"><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADHElEQVR42u1bzWsTURCfJLWbGptN86E2pEUJ8VANGAXBf8GbB0XwJHj0IBj10JOgeDBgBREED72JePBW8VR78CAeBD9KMYbaZEnbxMTdNG2SarLezMwrfeuyiR4yc/u9r337Y+bNvHnvuV7mzS2wIUsG1DDebMEvjH0KDMnq+y2nDkII43YHTFl7Nwy4MAGDTsBQvlgjNv1FBw1jvWlmZQNMBkDBuFan9XkdWkKXwxgEvLAHY78XViz6S2VZozjgdSUwToZgkjWACWAC/ohLjAMuXkoXML6eyRgYP13QSsTGojGyBhwLg9fOBCbG6BrSbzkZgSRrABPABHTXgFvz+hItgUWZH14suwg2tALBp1Mxv50JiHGEU5kKmsNkvlXXNsZjCq8BbAJMALb4+x/NNVyQLUPWyYCfvkPTSVxgFScUftjbG4j9222IsgYwAUxANx+wWjQquKDVAM3JgIlhils1ZxP82uP+oRHwsQYwAUxAdw3wh1SVxMoeiGOcDAKpn8tBqZdxgFX7XscVfj/9HzYBJoDzATQfkDdAF9osY/D8ztUIxuemZ8qyD4j5g6mIqfSy/V8IOYfwuGGENYAJYAJ2zwd8q9Dz/58dWJcN8OLJQ2JTZy9fafxPPy9KtQFBjGMB2McawAQwAdI44H0vPyDm/Z/NayRuUGMTihO/L45vdY6RPGCmWAOYACYA5QPCaoD49dvpExhfmM6UnPjt9Q7F4aPqKMZ6USM2qsRjZL9+Jg77ZfkIcXxFOJlMCTjqp/cI2QSYgEGPA2680j/jgkoDPvzL/brd8ezmI3bEDSpwHMAEMAFoDUi/Mcnd3K0W5J34fat7f3bP96HH9wzHfXCINYAJYAK6e4GEp0ZsaDYHOZlftjrvv3uT+ulr92ZIj9cL8nyAKFZxwbZbnm/Q5jLkrPPR4wdu1gAmgAnY/b3A2zVYxbhUhyL0MU/f3DDIu8KqW5XeP7B73+DI3o1xjM8fH42zBjABTEB3DZh9Z5TsdFipm1VZ/eY2tDHWhbfDAeFtsW7zbbHYH3a8HXaRu8DNNp0PawATwAQQ+Q3PzhdAsd0oqAAAAABJRU5ErkJggg==" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0.54125 0.3125 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADSElEQVR42u1bO28TQRCec2KfyTln49ic5DhBEVhChCAhJCqooEmDRMFfoCUFiIIWSiQoQ0WBhCIKOoo0VopIUUA8lBcQx8iJ4zwur7s4CZdgHx03sxJ7OWxIkZnuu9u9XX+a2fl2dq0Ml909QFargwsS+2KBjfGOAz+hAdtyoIZxQoWWIP01FVoxPhcHPUj/EBxzYwKOOwGtlSV7Gz+YWId5EqM/3Nkmj9mDgblD1xBzVylgfD7tqkE+PingRFTJYdzXAd3sAUwAE+CtAYahx/CD8W0gukCNQDbIB7tOgjRm+5IQx/jtHKySNWcNOsn4OkQbGW9hk/4ew4AYewATwAR4a8CbT9assBcoN/LB/RCNyfktcMh7i75/+WCAaPfeO88WMXYich3gN55o+RlIsgcwAUzAb1MevXdJzA8XYQbjCymah8W8u7Apj7lm2yHyviNrX6tBhj2ACWACPB1Q27aq+MHaVLmI8cdsF4khI+eSvG0IFIp5uDshj1mx/evHA2mMbz98asryvmjifAol+v2OE6CxBzABTICnA+6NuiVSD1iEbxj35+j+/dVImezfE5msKmvfqE7oPwPtGE9uwH6Q/uL4GZ3WJDkEmIDjrgNCVaoDchEac4USzGGsabpD21uq0H5NNqCoC57cp/UAMe9/+B5svw8+5xD2AVjsAUwAE/DneoBZhV2MD+qwcpQTbLT+EA6BgXE6Bm3sAUwAE+DpAHvdInkxqcJXjIdGyiQvx4X6gGhBz/P9rGDL30+biiMb3wF6zqE6cJE9gAlgArw1QO+Ik/17xQZSk0v1xttl5wRHbZf0YO11ndYrOASYANYBVAc4ezRv5iK0g2MHG0Dc//udGwzl5bpj6vndrKx+4Gf2Ad8P4BBgAmQ6YKwIKVmHoDpgpU7x2dPysz1Rd2xVymTN0HKXE/QeYVxlHcAhwAT8tSmDY9YyfjC+7Ob/5wT87g+Az32CoHatU7nOHsAEMAGeDujO6GRHvRSCKxivVqHSzAHFOn29DcIYR8Mg1fa3emgen9igZ33iucGpGL0XmEzzHSEOASYA64AX7yxy58epAVHvagslaXrDNf/lhLRIsP8Ofx4bJTri5o2rGnsAE8AEHNp+AVaf+SoELB3qAAAAAElFTkSuQmCC" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 0.3125 0 0.625 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADJUlEQVR42u1bT28SURCfhcLWQncpFLD801a5NK2JB+PJE4lp/QR+As8euOnFuze/gIcmHk16aWLSqDHGmEarURujrfwRW4EWdwuULgXWW/fNO7x1A9QDM7eZebz3+svM+82bvpVW82YTGPG4QAKBvKtADRyIZkBX5I8rIIv8TQM6TubPJCHM6nWt5mb1yUAQjXfBiAsBMOoASI839ApreFGCHVZ3S2Z+wGvO2vhzg1wsMC6lWX0xBCmKAAKAADiVsWBY8bGGHzlocGOmWWVhGsb7XPPExp9gleQUrhN+/gHDib8F0GL1aBT8FAEEAAFg1QF3VrWPrOFTWdp0MsF82JTPcsOpgPjuUNTwGbA8i+8GzwpYpxQgAEa9DkjF1BAy+OHSMBe042278Xay8aGE7jbf2wkTXUS0N0mKAAKAALBS/vBA11mD0YLSMBfcPnTG621dPB/P+z6fgvRMRFfQD8LzFYoAAoAAsM6AGa4OmOqI64CFIHhZfW0H6v3wvFeFvu4Sl1WuDsjjOmC9kkDz35yjfgClAAHAngF7u/oBa+iagP6Xph3DN46XUU5FOQi3C+Kc77cu4HmfF74OuKboi+jvq+OeJ6UAATDqZ4ASUhGTVhvgYXXZi/v05Z54wqePshFWv33vYcXJhuzmlxWx/yrn77hgktXdfpigCCAACIBTkR48174intVhU8TLPA/b8bZTHh+2hM7BFYoAAoAAsOqAi3EV8XbZFPM+z8O8366PL/fO9gzg99PtgkoRQAAQANYZ8CWn77GGlft3UY4mbmXRu0E1kUQ5tZQ2lX76ATDg9wJ8ncH3G9wuPJ5SgAAY9btA9rVZYA1HBhRZ/fM+HLP6chrzqF3f3ylPP3mJ+/qBGO7r8+vbCb+/CZneClMKEACi7wVe/TLX/+eGtqqS4eQd4tKciXp+WzWpLaoLbsSlDEUAAUAAWGfAWtE8Yg1vfwO6G1QasDvId4AeF0RFvz/pQXmQ7wwjfoix+vXzMEMRQAAQANYZsPJe3xcN6HShh3nWrDpZwOfF7w2abfG3xBr3rXBAhjEn81/wS0GKAAKAAPhn+Qt3fvMcr2U+OAAAAABJRU5ErkJggg==" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0 0.625 0 0)"/><use href="#cube-shade"/></symbol>
+    <symbol id="cube-ember_prime" viewBox="-50 -50 100 100" overflow="visible"><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADuklEQVR42u1bTUwTURB+hZa2Al0K5a9UESQQkIQYIkGNChKj6IEfPenBxMQDiQYvmpiYcDJGT5IYe1NvJIYY5CAYpCUYUNHIn/y0/EihFFug7PKjbUHqcd9swls35STzbt/uznuzX2Zn5s2bVbU41leJgtExvDDPup9+MCeexhYDiaHxV6ePp3G0Lk5N4z+B9S0ap6Wl7GPN514lIRoXxq7FK3mfKLLHBxKw1wlQe9xLAn3h/cDMOI27bV0DSiasunHbQuO87DD4JkfGPVqW/IRjeozG5y5WJLPme9LQCJ4PeV1BGlfUXCqm8dmS/MNoAUgAEiD6ALPFxNEXPr9466Ox1phiVjJh9REun8ZtU2SNxi4v72XJxyQkgvXsPf2S+cssEv2ADwtv/Q4AH9b9wUPja7WnjqMFIAFIgOgDmu2jI/SF4IrPE8mEAYEHPqW1yTa9mwoHBF7H0lel1jPlmzv6h9ECkAAkQPQBnMmYoCTua9PzQS5/vrIslcY6joBc3Xq/1sLKC9rburxKFNZxCcw8ILDoAnmALjkT+AzObE5CC0ACkAAxbN59x4M84Gh6+Mf/9ILt0yrgc4Kzg/vRApAAJED0AS+dYbD/73MTB/ObkonbjTfLclhx/81z6yxLvup63QEaVx6CeUX9065Jlrw0L5HKLweJGS0ACUACxL2Ardc5Q1+YW/oVYNXp5UZLv7DJui9XbwiuClFw/w/PAUK8nynf2vQa3B/LywY1ypoTWbFoAUgAEiD6AIMpAdQD9JuaKFadXm5oDRwzDrcbU7Zl5MF+375ESCT66DnOSOOpDU00WgASgASIPmB1iQc9O0N93z9FMqE0DpffOpMNcvXLV5ikl5t4gbWfD/H+RSX6DPXBvMGkKSxFC0ACkICd6wFJWuJh7eeVDmkeIDek60nlleqD9QD8BJAAmTxgWQBxNzY27IZxmTDr7ET2PB/u5+vuNSqqL7ySYOvD+nwl+rTAFiOSpCcatAAkAAmgfICGA001jx5bhd1coPpBnUXSx+dlnd8TmXMCaf+BvQeeE8Rl5ID51ucnQY3zwukC9AFIABJA+YBEwRUmu9gnKNc3qFLr/TReG/8C+vtjUjO1kZwT+Pk+pj4F8dvH0AKQACRg5/8FKmurymlss390RLKAtK/v6p2GXBqP9nSCvOBbd4dTyf8HcucEJ4uzQb+C2Ww0oAUgAUiAGJafdc7MKRHonfC5lTxfUpRrYv3r63EMroBvNK/IqORf4Z8L3g0al2YZMtACkAAk4J/HX/f/SIutghSBAAAAAElFTkSuQmCC" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0.54125 0.3125 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADfUlEQVR42u2a30uTURjHz7tNN6e+29ymOc2JhSZlIAZKERReZD+89y+IvCmJogvBq6wg+gXRtEAS+kEhZIFZQWRQqall6BJLTeecc5vslz82dXu7633Oe3FibLPA59x9z7tzzsOH5zw7z3MO98YurJIYmtVL/OQ/ajolkUFtUpNM1u8jUSJALSNbvCGArQ5A4XIFlmHHVIDYoRaIMJXIBW0+YoLavUw2oDamk1moC7REyZovP0tIhbrXwa1BzRGuCOoinuSjByAABCDGAL2BV8OOWY6sSbcZ9d1LwvEsqOTJOtRDHRYb6/ctzfXUHu6eJEGoFzx/XZL6fVU2SUcPQAAIQIwBD18OfKP26LbiadaA5/du2jfTwJDfp4H66bVbY/HMl3G6IQs9AAEgADEGaAw6Lezo7HgUZf6P67JNyTSopbl+N9SnGi1WKjfZWKX2sMpoVjHtzS2lconloFuGHoAAEIAYA/werw92hL0uRzwTqkxl1J4LOUaYuYPl8plSqC+0Wfsl9gSo/F6RRiTfmfZIv/t3HMtDD0AACEDcUuc+CjOw47HF8oE1QL+vljqba035ykQadL6SGKG+2k/ciZy/TDaBNUEEgABADDj5wkfVA5xBuobmXuEm/qWBZyujBqiv98s8sYznI/5CqM0mXocegAAQgJgL8HoNVQ8IyIkC6pQUkhfLhD6HPaZ7g7nu2wtQ3797pQLqxmd2u+TcEZM9unSeOlfwWpKBHoAAEIAYA5wjA1T+PyMvGWcNsLY2JPVe4MsvP/UeYfpB0/d45huW6LqmG7XoAQgAAYgxIJNXUe/qfrRfirAGpOizcxNpgGZvDVVfaO/6Gk3mevIlmxw9AAEgADEGBAMhKv9fX3TNM/Pr8hN8Ig04fKBczfreqzZS7wgDjvEw695Bei/Bm0ooHfQs+tADEAAC+NO4i4MCdbZve9LTxxpQc/RQDtSjHhKCeo+BqJJpcLzryVZcOegBCAABiDGgtc/vhB2fncK7RC4gfe9v89FvjV93vWXe/R05Xm1MpD0H87hq9AAEgADEGND5k84Fhr1K6lGNa4lQNcNX3T0LrAnD82Nh1ju9XcXmQqgjSx7qrD86NDjJGh/znq8o2gl13f6CYvQABIAAxBhw5/38XCwDPo3N2jbVwrVVukaZmkbX9FQaSldtV7JriAolvhVGAAhAbL8BgvH9L7IBg0UAAAAASUVORK5CYII=" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 0.3125 0 0.625 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADvElEQVR42u1bTUwTQRSe8tNtMW23tBSoS6tVlB9NJKYeNEYMFzSKFy+K8SfGGLzIwRg9GRNFj+hBNMZETfTERSJSMCQYlYsgUcQY5K+0NmkptLuK/eFnvbnzlmR0U4yHvrl982bfvP3y5u2bN7O6nqCcIBraSIyINLZyJIfGsRRZJv+xVVuJRcv4HJLlDQnIdgLyIhFpnu6YkEiQxjKRJ1gKJI0TSkniZsnjSTJKYxdPOBpPx0mKxp9ndADXl8tmGuuIzkNjj5kI6AFIABKgxACb3VxAd/THyXfVmCKWgjIrXKPqFojBNUv05CdrPKeHazSsyip87W3TNL57vWkbjbvGV9gPsNdOCtADkAAkQIkBT168+0B39A0GhmicDA2nWAoOnWkWWPJn91uDq2lw243zlTQ+de7qS015yMH9eegBSAASoMQAi93Kg9w/MWAD32Wrg6nA1/6Uuf/nrA7nahpssPCCSj+oTyRn/EkwvshtoLH6fXEJIAHZHgPEaCxOd6RikZAWBemwH+QJ+mI39y8NbumRFmjcevGIncZNl2+FVO8DnhejMQ96ABKABCgxoGSrF3ynqwq9YH8dDwXBGuedAljj4x1tEdYEGxqaHKtpsNoeg0UAeUHViSvMGFSyljjRA5AAJECJAdKsCPIAfoEYabywxvwNYBGeBLj2NDInKNeLUcKo44vBAMAWoYzTIn8/KaahfTpgYFGBvBHUA2ZJHD0ACUACfjfdhbeyn+4IxskPGhcayRyNP0VJ8n8aPPLg0jRLXn36povGNQ54FpmfD88xcAkgAdkeA47dfvWG7uh4/LBPi4Lqs63Mc4GRe82azgXU9QR1vSHT1nD8ZC16ABKABCh7AZOqTp5vc5RqUTDa3rLEkmvVJy/Ca4umCi+o63Ollcz9vvjRJ7LkJjwXwCWABIAYMJ/mwJ0do2vHvBYF0tBz5lVBc80BcyYGJkPDYC9Sf/goM+/ojs8x7Ve/Ly4BJCDb9wLXBmSQq4ckMqlFga+rL8yS1++rLdaiT33vcMU9Q1VT1ye22ImBNd5pJuvRA5AAJEDJAwRZ0tMdk5Ksaf++d1cNU56SRE36xv7wA0J3Z+8MS17XWCew/i8QTLrN6AFIABKgxACe58BZ4OJ4GNzFfT04MZbJd16dJ1Rscq9jjf8y6p9i1gsSYRtL/qhzCNxb3L3dA96H54uN6AFIABKg7AXu9E4FQM/ykgwpytXRsP9rBHzXcwyWXNYEy0lxKSML0wn4vN7InG9nuUNAD0ACkIC/br8AveQfPbiUpmUAAAAASUVORK5CYII=" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0 0.625 0 0)"/><use href="#cube-shade"/></symbol>
+    <symbol id="cube-ash_moon" viewBox="-50 -50 100 100" overflow="visible"><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADE0lEQVR42u1bS2/TQBAep6nzlJ0mhKA0JUIJVFRwACSOlbjxD/gn/CIuHLhwAi5IiCNUENoioVAUCEjBedjOy06TmhvZGRRvVq7EofPdxpudjT/Na3fW2qt2MAUFHA3AEeWxD3NRziQgrjJOoaqP4v4VKKi8TwwuOJiAi06A9uTA6YoPTlxoi3LLDj6L8tUcJFQW+G6DL8q5JNwQZduDUzLlW9h6VJ9svJrTbqLfZ6DMFsAEMAHLGEDrgPcWfAqb8GOAfWxnC/sgHaeQ/V51XBX3inCbLYAJYAKWMeDxS/tIfNCbQkMl7z993bai/IFHDypFlTwfGQHssQUwAUzAX8SNgmmKD0YuVES5c4YnvG200XmAN7GU9t/Z7XpSlO9eM9F6eh9mKvpu5UEX5UPJ/GQccmwBTAATsIwBbs9BPu1P8XkAzcPzgYPy/szuh9b+RnmXzkfjnpNF8szRlGLAAVYHe/kAxYTjPtY3C8BgC2ACmID16wDdxDEgvjVEPqZP8l5YnqfIlStIX9IEtBfQF2p1AEVzgWXd5DqAXYAJUKkDUgGkkU+14AvJ4y7yqTRy4X/yvFnZQT5/iqeD55z5UeoAGVwPqqguSYDNFsAEMAGr6wBrBJuiXC9BDclVM3Q/rgq6f6d5OyqyacijGJCCFFsAE8AELGPAYuiMxAd5DY5F+fk7DSXuh9cDI2w/DpL7Aaqg5xGyPgTtM8QAn2+4Y+4LsAswAagOuGSi/bE3x+cBd2rYh+n5gOw+QL0a7T7Asw/hfQhZn4HWGb0J1wHsAkwAOg/oOja+MYDzZolQ1Gyp5fWmG57XZ6SOoOtlMgbSME8X/Sh9hpgPGbYAJoAJWL8OoHk5YYQrlOV1et9Adu9vPG7/xn0JU6nP0OnCUJTLBTDZApgAJmD19wJf3eDNee7vVe/7y0D7/xQvTrRhmP6aoe2zBTABTMDq7wUO+4Dyrr+ADkT4foDi4y9ci+8WcS8yuQnWeb5gYgNKgPsYl9kCmAAmYHUdIEPDClBMyOiw8T9f4OcQx6D9irbNFsAEMAFr4w+mFiY5+JE1YAAAAABJRU5ErkJggg==" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0.54125 0.3125 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADlklEQVR42u1bTWsTURR9qW0+mmRmkrSJJiViYwVbihZthS6s0I0FQfEHuHAn+AP8B+LGhQt/gChuigurUFAoFYTSFhFKW0lMJSFN27T5mPRjMmmauDPvvpI7PupC6H2708l9M5ze9865983YZrKNCpMYqT1WZv/xOO9hiszv29gpH0TAaSegPbVeBmt6Kc/SPFacjfRJbpAuMZPHie8LGo/7rg77eBzVWBaLj2rMgV1PCddtzNYL4t0sTBlABBABzT0gFFI8/B+ef81s8ji/OGXw2HHusgOb8PbErRCPL56Ha3J6MpHgcfJnosDjynYK+JLIxGMw3/TilM7juw8fRXn84umTuBCf4fGz+z2XKAOIACKguQfMJ3Wg87Wivs5js5grCxid8PXMqx/ARwzdUYR4E4s/zMPrtaJeA7ruCoHr79++ywvx4HkLy/P7PH7j3AhQBhABREBzD9jcSIM11u7zRYDu+4IebALRF+i1aaDT/oERoON5Y0vH5mvUjAp8HhXE2w/8aP+iIxB0Y/dXuyoaZQARQAQ0l9juTrEEdTOxJqPboi+Q1fFKdsmUiS+vzAKdd4YHHZgPEON15wH5ACKACOD2AG+XT4O62dsro9tWOl452FaBjmt+BvEYw3yE6AOU/jGwhs2NVRPzAeL91a4e8gFEABGA+IBA7QjoaraYy8pMKOp4tVTYx3Rfth8g+gCr+L5YLMbj3T1jlzKACCACWvsAtS3qFfoB4ZP4gH/dD7DqT4jxLk0BZ4+Kx+GiDCACiIDWPiCeb1vGzgXE+tuqnhf78mJ/4Xg9v4DW8+LzWPmA+GpmDuwBFzqGKAOIACKgtQ9or6sRmfpb6R9DzwXsml/F6n+rel62H2DVj/B6eryUAUQAEfD35wLisLnAkmTllVlTph/Ajp8rSJ0LVEsFE3se0UeI99d33BHKACKACGjtA+xaHa3/Rd11+IJoPS76gGP1uxE0ZfoBjSTeT6D3A2gJEAFye8Bgtxu8xzdVSmRldNuqnnd2dgMdzy1OStXzVv0E2XOFgUHPFcoAIoAIaO4B4Z5uoNPj49dv8vjzh4/LqO4bW0ymnh+59+AaWLO5NfA9wrcvRhzT8T0Nvido1Q8YHY7e4HE4DL8rpCVABJzyYXv5KQm/C7R3nsEC5n6V17Hr9fJmFUwX7OuE9XkG6njVOEL/Q8pZO5i/oqO/H40FIrBfoHaAPeLosE4ZQAQQAX/GbzLa2XjscKdxAAAAAElFTkSuQmCC" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 0.3125 0 0.625 -34.64 -20)"/><image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADvElEQVR42u1bz08TQRTelqW/u7ultIWCcECNiGAMKTEYgwcPaEz8B7xyMPFg4r/g2RAPXvwHPHgxatQQY2rUA1REESGWJraUKi1l223L7pbS9SbzBpl1xYNJ39w+Ojuz+2XefN+8N9he5QyNs9DSVU7h/uPW7+MEK/3tXIs3JKDVCeDT6wqI6UyNy4GYLxnLJH50fzpL4qtTN3utTJhcmJNIHDsbC5O4pHFfSdwncU7wfiVOJ/GLpy8LJFY+PAHfM3V7epLEw0GuD1cAEoAE7O0Bks8GYuzO2zKI8WLicZPEzkA4SuKj/eIAa4I1GcZsajWZIXG2xtdIrH9fBvPduHUd7DFzC9k8iR1SRzuJ24NhL4lnVpQfJD5/KXAcVwASgAT8arZrd+NvyD/MF4NLJM4nHgJddUWHwZ6h5RZBjNc30gALZ64IrP50o5+nm9l4ZvNfGD0SwxWABCABez7A3xkA3lxbKwQp3feR2FA3OOp3gI2GCvILHUNjEeAr1I0y64Xo8bRCWqN0XySxmlHLlA/gWP1F6nsxBJCAVt8DKptyCei8J1QE52s5bikHuFPMAx3eWpqFXl/O64cZz+UJNcD78W6F5QPqpS0wf3nT24MrAAlAAg72AXxT7GH5ALNm1Qc4uwedVD5AZ43HB8QI06eYzC92augDkAAkgOEDul0SiKmcnF8+jG435DLQbZs7An5XvsR1Vr5hpzinWBmP7t/tMgagD4DfiyGABKAPgD6gahd2WXUAqz6A1m0jBX2AcHLCyRqPzvNr2wWRyk/orP5tbQ2wp4mBgBdXABKABBzsAxKLyXkSV1agrtJ59v0+APY3ywfoMij1/cYH5BVWPqDu3mL6gG/ZbdC/Y3d7BFcAEoAEHOwDHFIT6L7/RCwI8/CzQOddoX4XS4fpvLxDmuCY53+q7kCPZ+YrzPr7haYfVwASgAT8fV3Axrs5lo7T+QA6L083szqBWX5Bl6FPMKtL1KRTYVwBSAAS8Of3A4yGyoPz9Mgk0PXyp+eW6vO07tP3AazmF8zqAvT8fp8dfQASgAQQITUc8oLzfdxjBz6g3jfG1HUb72be09tXz//H9w1s7ggzH0HPPxTyCbgCkAAkYG8PiPaGgE6Ox7hzJH724PVHVj3fUMOW6vmjFy+fZr3Q5/eJlJV6f3V9VWPlA2KD/lESR7v86AOQACSAkNF7M6kM1FUR/A+OoVeBjr5L5rPwgr+6y5rAET7mAed5rQLGa2pl5vP0+Hahy8F6fnwg2GPlezAEkIAWbz8BA7fJCFScG9cAAAAASUVORK5CYII=" width="64" height="64" preserveAspectRatio="none" transform="matrix(0.54125 -0.3125 0 0.625 0 0)"/><use href="#cube-shade"/></symbol>
+    <g id="cube-shade">
+      <polygon points="-34.64,-20 0,0 0,40 -34.64,20" fill="#001018" opacity=".22"/>
+      <polygon points="0,0 34.64,-20 34.64,20 0,40" fill="#001018" opacity=".45"/>
+      <path d="M0,-40 34.64,-20 34.64,20 0,40 -34.64,20 -34.64,-20Z M-34.64,-20 0,0 34.64,-20 M0,0 0,40" fill="none" stroke="#9fefff" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+    <symbol id="i-sec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="mark" href="#top"><span class="devicon"><svg viewBox="-50 -50 100 100" width="28" height="28" aria-hidden="true"><use href="#cube-the_nether" x="-50" y="-50" width="100" height="100"/></svg></span>BTM guide</a>
+  <span class="cur" id="cur">Overview</span>
+  <button class="iconbtn" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="layout">
+<nav class="side" id="nav" aria-label="Guide sections">
+  <button class="iconbtn closebtn" id="close" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="#top"><span class="devicon" style="width:44px;height:44px"><svg viewBox="-50 -50 100 100" width="36" height="36" aria-hidden="true"><use href="#cube-the_nether" x="-50" y="-50" width="100" height="100"/></svg></span><span><b>Beyond The Multiverse</b><span>Mod guide · Stage 2</span></span></a>
+  <p class="grp">Play</p>
+  <ul>
+    <li><a class="l" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Overview</a></li>
+    <li><a class="l" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l7-14 7 14-7-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Getting started</a></li>
+    <li><a class="l" href="#device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V5h6v3M9 17v2h6v-2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Portal Device</a></li>
+    <li><a class="l" href="#worlds"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="10" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/></svg>Universes &amp; planets</a></li>
+    <li><a class="l" href="#powers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Powers</a></li>
+    <li><a class="l" href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v4M6 15.5v-4h12v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Skill trees &amp; mastery</a></li>
+    <li><a class="l" href="#controls"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h1M11 10h1M15 10h2M7 14h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Controls &amp; HUD</a></li>
+    <li><a class="l" href="#admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="var(--bg1)" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="2" fill="var(--bg1)" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2" fill="var(--bg1)" stroke="currentColor" stroke-width="1.8"/></svg>Config &amp; commands</a></li>
+  </ul>
+  <p class="grp">Create</p>
+  <ul>
+    <li><a class="l" href="#make-universe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Make a universe</a></li>
+    <li><a class="l" href="#make-power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Make a power</a></li>
+    <li><a class="l" href="#find-power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Cores &amp; quests</a></li>
+    <li><a class="l" href="#make-tree"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="16" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M6 16v-4h12v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Make a skill tree</a></li>
+  </ul>
+  <p class="grp">Reference</p>
+  <ul>
+    <li><a class="l" href="#abilities"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Ability reference</a></li>
+    <li><a class="l" href="#java"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Java API</a></li>
+    <li><a class="l" href="#limits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z M12 10v4M12 17v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>Known limits</a></li>
+  </ul>
+  <div class="meta">NeoForge 21.1 · Minecraft 1.21.1<br>Mod id <code>btm</code></div>
+</nav>
+
+<main id="main">
+<header class="hero wrapx" id="top" data-name="Overview">
+  <div class="hero-in">
+    <div>
+      <h1>Beyond The Multiverse</h1>
+      <p class="lead">Open a hologram on your wrist, pick a planet in another universe and step through the portal. Along the way, unlock powers: sets of abilities with their own effects, up to three equipped at once.</p>
+      <p class="sub">This guide covers everything in the mod so far: how to play it, and how to add your own universes, planets, powers and skill trees with datapacks or Java.</p>
+      <div class="cta">
+        <a class="btn pri" href="#start">Start playing<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn" href="#make-universe">Make a pack</a>
+      </div>
+      <ul class="facts">
+        <li>NeoForge <b>21.1</b> · Minecraft <b>1.21.1</b></li>
+        <li>Mod id <b>btm</b></li>
+        <li>Needs <b>GeckoLib</b> + <b>Player Animation Library</b></li>
+        <li>Optional <b>Curios</b></li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 640 540" role="img" aria-label="The Portal Device hologram: Universe 001, Base Minecraft, shown as glowing planet cubes for the Overworld, the Nether and the End on a ring, rising from a device on the player's wrist. The Nether is selected, with a Travel button.">
+        <defs>
+          <radialGradient id="hg-glow" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#3fc6f0" stop-opacity=".30"/><stop offset=".6" stop-color="#3fc6f0" stop-opacity=".06"/><stop offset="1" stop-color="#3fc6f0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hg-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fe6ff" stop-opacity=".75"/><stop offset=".55" stop-color="#5fd8ff" stop-opacity=".18"/><stop offset="1" stop-color="#5fd8ff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="hg-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3a52" stop-opacity=".62"/><stop offset="1" stop-color="#05283a" stop-opacity=".42"/></linearGradient>
+          <linearGradient id="hg-sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fefff" stop-opacity="0"/><stop offset="1" stop-color="#9fefff" stop-opacity=".16"/></linearGradient>
+          <pattern id="hg-scan" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#8feaff" opacity=".09"/></pattern>
+          <clipPath id="hg-clip"><rect x="40" y="24" width="560" height="340" rx="22"/></clipPath>
+          <filter id="hg-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="hg-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="hg-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="540"><rect width="640" height="540" fill="url(#hg-fade)"/></mask>
+          <linearGradient id="hg-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9805a"/><stop offset="1" stop-color="#d79d72"/></linearGradient>
+        </defs>
+        <ellipse cx="320" cy="210" rx="320" ry="250" fill="url(#hg-glow)"/>
+        <polygon points="334,472 376,462 600,364 40,364" fill="url(#hg-beam)" opacity=".55"/>
+        <!-- panel -->
+        <g clip-path="url(#hg-clip)">
+          <rect x="40" y="24" width="560" height="340" fill="url(#hg-panel)"/>
+          <rect x="40" y="24" width="560" height="340" fill="url(#hg-scan)"/>
+          <rect class="sweep" x="40" y="-16" width="560" height="40" fill="url(#hg-sweep)"/>
+        </g>
+        <rect x="40" y="24" width="560" height="340" rx="22" fill="none" stroke="#6fdcff" stroke-opacity=".75" stroke-width="1.5"/>
+        <path d="M58 60V42h18M582 60V42h-18M58 328v18h18M582 328v18h-18" fill="none" stroke="#b5efff" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- header with the mod's real arrow sprites -->
+        <image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAhklEQVR42mNkwAKYucReo4sx4lKk3HNABCZ2t8ThDRMxihgYGBiY0E3Epujvt1eiTPjcBVMENxGflTDAhE8RzDQGBgYGFgYGBobJ916KMDAwMOQqib9BtxJuIgORgJFYq5lgHGTHwzQhhwQTsk5sijHciO549PDF8AwuJzBhiwVsihmJTWYA/LVSOzerUEMAAAAASUVORK5CYII=" x="122" y="48" width="15" height="24"/>
+        <image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAgElEQVR42mNk5hJ7zYAG/n57JYouxsjMJfZaueeACEzgbonDG2yKmZAlGRgYGGCa0G1igunEphjDRGxuQjeVCVkCnxMYsZmAzXOM+KybfO+lCAMDA0OukvgbJgYiAdFWMxGj6O+3V6IoVuOLISZssYAtzpnwWYkRM8QkCkZikxkAbCBTRf7+JUEAAAAASUVORK5CYII=" x="503" y="48" width="15" height="24"/>
+        <text x="320" y="68" text-anchor="middle" fill="#eafaff" font-family="Chakra Petch,sans-serif" font-size="22" font-weight="600">001 · Base Minecraft</text>
+        <!-- orbit ring -->
+        <ellipse cx="320" cy="226" rx="214" ry="62" fill="none" stroke="#5fd8ff" stroke-opacity=".22" stroke-width="10"/>
+        <ellipse cx="320" cy="226" rx="214" ry="62" fill="none" stroke="#9fefff" stroke-opacity=".7" stroke-dasharray="3 9" stroke-width="1.5"/>
+        <!-- back cubes -->
+        <g transform="translate(140 198)">
+          <image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADZElEQVR42u2dPWhTURTH7wtOCiYhkKFIBAehSv1aRHFIKuioCHYTl+KQQVE6CAoqKDgUiw4dpIu4VSi6qaDJILr5VbTgIBg0QyD0tYqDQ5/re0e8x2vS5Obl998u77027/45//Nxz7s3MJ5jZjF6Eh/vKZiS7f63bdOIj8+PBUd9fr+MARAAAaBvCHr9D6/Wl+938vzOfDBiu/5hOWp29PvK+VNYABIEIAAf0J24XcOjJVNzub/9tTFvu17YUppw+XvHRk3F5f5u5xVYABIEAWCQfcCDd+EzWxz+9FPmle35l2eys/2cgIN3V6q260e2rx2w5SEnd+cOYwFIEICAYfEBtWa0ZLt+7YW55xK3+w6ZV1w5ZE7b7q+MBKNYABIEICAtPkCr38s4f0cxSsTJc8dzl23PTy6El2zX507kbqzn8xomH4bX4+OPraBpyxNc1xewACQIAoDPPkDW92X9XovzK/tKU/HxnXJQ7ecLn6tF07brUWA2JvKe141plzxBri9o6wdYABIEAaCP2KDF/SvtsBUf/wozq/Hx4oWtn23/YP9C+M2nF75dCaZMd9cTVpPztdayzafMC7AAJAgCgE8+IFvIFW1x//cfjcfx8ditL9tsPmFTPpsf5AmSecPzN43Z5HyEifmot0qbXfqOsAAkCAKATz5Agxb3r3fc3W9o71+ej7AAJAhAwKAg0Pr5Xev/43tL1TT7AJn3GMf1ASwACQIQ4JMP0Ho9XXsdZe0kbT7AdLmXFgtAgiAAGI9rQVrca1Je+9HWA7AAJAhAwCD7ALnHmlFqG/WJ4OYwT9g/rAdcNJY97LAAJAhAgPH4+4BOvwdgPcDtewEsAAmCAJCmvqDxWmTSVPuRPoy+ICQIQMAw+YA/+lqExsm8oNv18rT1AWEBSBCAAJ99gKxVaL2jWlx8th4lfEIQmZ/G4zVluVdEp3E/e0UgQQAC0lQL0vKCXcXkOV/afjuaxmr7+2g+Q3te5i3y90of9r6VXON1jfuxACQIQIAZor2jB72PSPb5sHc0EgQggDNk/u4TZC+kdk5Yv88X0M4dk3G+PM/YVfOxACQIQABnSf7/WZJaXiHjdsNZkgACIAB4c6a8q4+QkHG4hPZNVq81HgtAggAE4AO65zNcfUCvNR0LQIIABAwQfgPcpk7Oe0PD0wAAAABJRU5ErkJggg==" width="84" height="84" transform="translate(-42 24) scale(1 .5)" opacity=".8"/>
+          <g class="bob"><use href="#cube-overworld" x="-50" y="-50" width="100" height="100" transform="scale(.9)"/></g>
+          <text y="80" text-anchor="middle" fill="#cdefff" font-family="Inter,sans-serif" font-size="15">Overworld</text>
+        </g>
+        <g transform="translate(500 198)">
+          <image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADZElEQVR42u2dPWhTURTH7wtOCiYhkKFIBAehSv1aRHFIKuioCHYTl+KQQVE6CAoqKDgUiw4dpIu4VSi6qaDJILr5VbTgIBg0QyD0tYqDQ5/re0e8x2vS5Obl998u77027/45//Nxz7s3MJ5jZjF6Eh/vKZiS7f63bdOIj8+PBUd9fr+MARAAAaBvCHr9D6/Wl+938vzOfDBiu/5hOWp29PvK+VNYABIEIAAf0J24XcOjJVNzub/9tTFvu17YUppw+XvHRk3F5f5u5xVYABIEAWCQfcCDd+EzWxz+9FPmle35l2eys/2cgIN3V6q260e2rx2w5SEnd+cOYwFIEICAYfEBtWa0ZLt+7YW55xK3+w6ZV1w5ZE7b7q+MBKNYABIEICAtPkCr38s4f0cxSsTJc8dzl23PTy6El2zX507kbqzn8xomH4bX4+OPraBpyxNc1xewACQIAoDPPkDW92X9XovzK/tKU/HxnXJQ7ecLn6tF07brUWA2JvKe141plzxBri9o6wdYABIEAaCP2KDF/SvtsBUf/wozq/Hx4oWtn23/YP9C+M2nF75dCaZMd9cTVpPztdayzafMC7AAJAgCgE8+IFvIFW1x//cfjcfx8ditL9tsPmFTPpsf5AmSecPzN43Z5HyEifmot0qbXfqOsAAkCAKATz5Agxb3r3fc3W9o71+ej7AAJAhAwKAg0Pr5Xev/43tL1TT7AJn3GMf1ASwACQIQ4JMP0Ho9XXsdZe0kbT7AdLmXFgtAgiAAGI9rQVrca1Je+9HWA7AAJAhAwCD7ALnHmlFqG/WJ4OYwT9g/rAdcNJY97LAAJAhAgPH4+4BOvwdgPcDtewEsAAmCAJCmvqDxWmTSVPuRPoy+ICQIQMAw+YA/+lqExsm8oNv18rT1AWEBSBCAAJ99gKxVaL2jWlx8th4lfEIQmZ/G4zVluVdEp3E/e0UgQQAC0lQL0vKCXcXkOV/afjuaxmr7+2g+Q3te5i3y90of9r6VXON1jfuxACQIQIAZor2jB72PSPb5sHc0EgQggDNk/u4TZC+kdk5Yv88X0M4dk3G+PM/YVfOxACQIQABnSf7/WZJaXiHjdsNZkgACIAB4c6a8q4+QkHG4hPZNVq81HgtAggAE4AO65zNcfUCvNR0LQIIABAwQfgPcpk7Oe0PD0wAAAABJRU5ErkJggg==" width="84" height="84" transform="translate(-42 24) scale(1 .5)" opacity=".8"/>
+          <g class="bob d2"><use href="#cube-the_end" x="-50" y="-50" width="100" height="100" transform="scale(.9)"/></g>
+          <text y="80" text-anchor="middle" fill="#cdefff" font-family="Inter,sans-serif" font-size="15">The End</text>
+        </g>
+        <!-- selected cube -->
+        <g transform="translate(320 254)">
+          <ellipse class="pulse" cx="0" cy="48" rx="70" ry="20" fill="#5fd8ff" opacity=".28" filter="url(#hg-soft)"/>
+          <image class="px" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADZElEQVR42u2dPWhTURTH7wtOCiYhkKFIBAehSv1aRHFIKuioCHYTl+KQQVE6CAoqKDgUiw4dpIu4VSi6qaDJILr5VbTgIBg0QyD0tYqDQ5/re0e8x2vS5Obl998u77027/45//Nxz7s3MJ5jZjF6Eh/vKZiS7f63bdOIj8+PBUd9fr+MARAAAaBvCHr9D6/Wl+938vzOfDBiu/5hOWp29PvK+VNYABIEIAAf0J24XcOjJVNzub/9tTFvu17YUppw+XvHRk3F5f5u5xVYABIEAWCQfcCDd+EzWxz+9FPmle35l2eys/2cgIN3V6q260e2rx2w5SEnd+cOYwFIEICAYfEBtWa0ZLt+7YW55xK3+w6ZV1w5ZE7b7q+MBKNYABIEICAtPkCr38s4f0cxSsTJc8dzl23PTy6El2zX507kbqzn8xomH4bX4+OPraBpyxNc1xewACQIAoDPPkDW92X9XovzK/tKU/HxnXJQ7ecLn6tF07brUWA2JvKe141plzxBri9o6wdYABIEAaCP2KDF/SvtsBUf/wozq/Hx4oWtn23/YP9C+M2nF75dCaZMd9cTVpPztdayzafMC7AAJAgCgE8+IFvIFW1x//cfjcfx8ditL9tsPmFTPpsf5AmSecPzN43Z5HyEifmot0qbXfqOsAAkCAKATz5Agxb3r3fc3W9o71+ej7AAJAhAwKAg0Pr5Xev/43tL1TT7AJn3GMf1ASwACQIQ4JMP0Ho9XXsdZe0kbT7AdLmXFgtAgiAAGI9rQVrca1Je+9HWA7AAJAhAwCD7ALnHmlFqG/WJ4OYwT9g/rAdcNJY97LAAJAhAgPH4+4BOvwdgPcDtewEsAAmCAJCmvqDxWmTSVPuRPoy+ICQIQMAw+YA/+lqExsm8oNv18rT1AWEBSBCAAJ99gKxVaL2jWlx8th4lfEIQmZ/G4zVluVdEp3E/e0UgQQAC0lQL0vKCXcXkOV/afjuaxmr7+2g+Q3te5i3y90of9r6VXON1jfuxACQIQIAZor2jB72PSPb5sHc0EgQggDNk/u4TZC+kdk5Yv88X0M4dk3G+PM/YVfOxACQIQABnSf7/WZJaXiHjdsNZkgACIAB4c6a8q4+QkHG4hPZNVq81HgtAggAE4AO65zNcfUCvNR0LQIIABAwQfgPcpk7Oe0PD0wAAAABJRU5ErkJggg==" width="108" height="108" transform="translate(-54 22) scale(1 .5)"/>
+          <g class="bob d1" filter="url(#hg-soft)"><use href="#cube-the_nether" x="-50" y="-50" width="100" height="100" transform="scale(1.2)"/></g>
+          <text y="96" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch,sans-serif" font-size="17" font-weight="600">The Nether</text>
+        </g>
+        <!-- info card -->
+        <g transform="translate(58 286)">
+          <rect width="150" height="70" rx="10" fill="#03141d" fill-opacity=".9" stroke="#6fdcff" stroke-opacity=".8"/>
+          <text x="12" y="23" fill="#eafaff" font-family="Chakra Petch,sans-serif" font-size="15" font-weight="600">The Nether</text>
+          <text x="12" y="41" fill="#9cc3d0" font-family="Inter,sans-serif" font-size="12">A burning underworld</text>
+          <rect x="12" y="46" width="62" height="18" rx="4" fill="#5fd8ff"/>
+          <text x="43" y="59" text-anchor="middle" fill="#03202b" font-family="Inter,sans-serif" font-size="12" font-weight="700">Travel</text>
+        </g>
+        <!-- forearm with the device, first-person -->
+        <g mask="url(#hg-mask)"><g transform="translate(320 470) rotate(28)">
+          <rect x="-30" y="-34" width="380" height="28" fill="#e0aa80"/>
+          <rect x="-30" y="-6" width="380" height="50" fill="url(#hg-skin)"/>
+          <rect x="-40" y="-30" width="10" height="70" fill="#9c6646"/>
+          <rect x="0" y="-37" width="58" height="31" rx="3" fill="#24343d"/>
+          <rect x="0" y="-6" width="58" height="52" fill="#15222a"/>
+          <rect x="9" y="-32" width="40" height="20" rx="3" fill="#031018" stroke="#6fdcff"/>
+          <rect class="pulse" x="14" y="-27" width="30" height="10" rx="2" fill="#7fe6ff"/>
+        </g></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrapx">
+<section class="sec" id="start" data-name="Getting started">
+  <header><h2>Getting started</h2><p>From install to your first planet jump in five steps.</p></header>
+  <ol class="steps">
+    <li><b>Install</b><p>Put the mod, GeckoLib and Player Animation Library in your <code>mods</code> folder. Add Curios if you want a wrist slot.</p></li>
+    <li><b>Craft the Portal Device</b><p>Quartz, iron, a diamond and a blaze rod (<a href="#recipe">recipe below</a>).</p></li>
+    <li><b>Open it</b><p>Right-click with it in either hand, or press <kbd>V</kbd> if it's in the Curios wrist slot.</p></li>
+    <li><b>Travel</b><p>Click a planet, press Travel, and walk into the portal that opens in front of you.</p></li>
+    <li><b>Unlock powers</b><p>Kill a mob, enter the Nether, or land on Ember Prime. Then press <kbd>K</kbd> to manage them.</p></li>
+  </ol>
+</section>
+
+<section class="sec" id="device" data-name="Portal Device">
+  <header><h2>The Portal Device</h2><p>The Portal Device (<code>btm:portal_device</code>) is a wrist gadget. When you open it, your arm comes up and a blue hologram rises from the watch face, in first and third person.</p></header>
+  <div class="grid2">
+    <ul class="feat">
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="10" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>One universe at a time</b><p>The hologram shows a ring of planet cubes. The arrows next to the title switch universe.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h4v9H7a3 3 0 010-6M13 4h4a3 3 0 010 6h-4zM12 13v3a4 4 0 01-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b>Free mouse</b><p>Drag to orbit, scroll to zoom, click a planet to see its name, description, gravity and whether it has air.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="9" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="2.5" ry="5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Travel</b><p>Puts the device away and opens a hologram-blue portal about 3 blocks in front of you.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19a6 6 0 0112 0M14 19a4 4 0 017-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>Bring friends</b><p>For 10 seconds anyone who touches the portal goes to that planet. Each player uses a given portal once.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M7 17v3M17 17v3M12 4v9M8 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Safe landing</b><p>You always land on solid ground. If there isn't any, the mod builds a small obsidian platform.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.5 2M10 3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>Cooldown</b><p>10 seconds, starting when the portal opens. You can't open the device in combat (5 seconds after taking or dealing damage).</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b>Powers found X/Y</b><p>Shows how many of a universe's powers you've unlocked.</p></div></li>
+    </ul>
+    <div class="card" id="recipe">
+      <h3>Recipe</h3>
+      <div class="craft" role="img" aria-label="Crafting grid: quartz, iron, quartz; iron, diamond, iron; quartz, blaze rod, quartz. Makes one Portal Device.">
+        <div class="cgrid" id="cgrid"></div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="slot big"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdElEQVR42mNgGAWMyBwOIYn/xGj68e4FI4YBHEIS/42s7Iiy9dyxQ3BDGJE1v3j6hOHZw3t4NUvJKzFISMvADWHBpij82HMGBgYGhnZlBobKuwjxlVaSGGqZcNmErhkXwOqClVaSDCtJjQWKApGSaBwFDAwAlPortSct80MAAAAASUVORK5CYII=" alt=""></div>
+      </div>
+      <ul class="legend">
+        <li><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiklEQVR42mNgGNQgOy70P0Wa/////5+QIUyEDGrsaMfrEiZctk9ZuIrh7fO7BL1F0AU3zp/EMBjZECZcJmOzHZs4Ey6T8YHI8AC4WiZ8NiI7HxdgQTeZgYGBpLjHGohTF61mrK+oZNAwNCfoKhaYBgYGhv9QF2ANC2Sx5Ss3wPQwMJKTdGGaBwcAANHNTZKHWt00AAAAAElFTkSuQmCC" alt=""><kbd>Q</kbd> Quartz</li>
+        <li><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGAWM6ALGFrb/CWk6e+IwI1YJYwvb/x+/fCMKwyxiQda8b89Ohhu37hJ09sHDR+FsFlI1w0B4ZDQDAwPDfyaYACmakQELNmeRFQvEhD7RsTEKSAMA4ktH4K9Mut0AAAAASUVORK5CYII=" alt=""><kbd>I</kbd> Iron ingot</li>
+        <li><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApklEQVR42mNgGGjAiC7A7eXxH5+Gr9t2MOI0gNvL4/+XrdsZtjJ8Z2BgYGCY9fwRhgEXDx1jeLNoFdwgFmyasWlEBiJxYQwMDAz/v27bwchCqmZ0Q5hgAsRq1rezQuEzwQIm3DuIKJsvHjrGwMDAAA8HJuTQ3ZtSQJJmuAuIMQSbZgwDcBmCSzNewO3l8d/v2Y3/8ivm/ZdfMe8/oQSG0xCyNA4tAAD7amchyrhKAQAAAABJRU5ErkJggg==" alt=""><kbd>D</kbd> Diamond</li>
+        <li><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR42mNgGAhQZcPwv8qG4T/Zmj8tMP7//4YX6YZQR/OnFQNl86izh7WzqZJBKAEAD5t4XeMDlusAAAAASUVORK5CYII=" alt=""><kbd>B</kbd> Blaze rod</li>
+      </ul>
+      <p>Pattern <code>QIQ</code> / <code>IDI</code> / <code>QBQ</code>.</p>
+      <p>With Curios installed it also fits a dedicated <b>Wrist</b> slot, so you can wear it and keep your hands free.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="worlds" data-name="Universes & planets">
+  <header><h2>Universes and planets</h2><p>A universe is a group of dimensions, called planets. The mod ships with two universes. Any dimension that no universe claims, including ones from other mods, joins Universe-001.</p></header>
+  <div class="unis">
+    <article class="uni">
+      <header><span class="num">001</span><h3>Base Minecraft</h3></header>
+      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-overworld" x="-50" y="-50" width="100" height="100"/></svg><div><b>Overworld</b><p>Where it all began. Always visible.</p></div></div>
+      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-the_nether" x="-50" y="-50" width="100" height="100"/></svg><div><b>The Nether</b><p>A burning underworld. Hidden until you've entered the Nether once.</p></div></div>
+      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-the_end" x="-50" y="-50" width="100" height="100"/></svg><div><b>The End</b><p>Home of the dragon. Hidden until you've entered the End; you land on the main island.</p></div></div>
+    </article>
+    <article class="uni">
+      <header><span class="num">002</span><h3>Ember</h3></header>
+      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-ember_prime" x="-50" y="-50" width="100" height="100"/></svg><div><b>Ember Prime</b><p>Hot, low gravity. Badlands world. Setting foot here unlocks the Pyromancer.</p><div class="chips"><span class="chip">Gravity 0.6×</span><span class="chip">Unlocks Pyromancer</span></div></div></div>
+      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-ash_moon" x="-50" y="-50" width="100" height="100"/></svg><div><b>Ash Moon</b><p>No air, very low gravity. Wear a turtle shell or drink Water Breathing, or you run out of air.</p><div class="chips"><span class="chip">Gravity 0.4×</span><span class="chip">No air</span></div></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="powers" data-name="Powers">
+  <header><h2>Powers</h2><p>A power is a set of up to 5 abilities, or several sets you switch between. You unlock powers by earning advancements, using Power Cores or finishing quests, and keep them through death and relog. You can own any number, equip up to 3, and one of those is selected: its abilities go on the 5 ability keys. Always-on (passive) abilities of every equipped power stay active.</p></header>
+  <div class="ptabs" role="tablist" aria-label="Powers" id="ptabs"></div>
+  <div id="ppanels"></div>
+  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>Power damage follows the server's PvP and team rules. No power breaks blocks or sets blocks on fire. Big impacts kick the FOV and shake the camera; you can turn that off (see <a href="#admin">Config</a>).</p></div>
+</section>
+
+<section class="sec" id="skills" data-name="Skill trees & mastery">
+  <header><h2>Skill trees and mastery</h2><p>Powers grow as you use them. Each power with a skill tree has its own mastery level and XP bar, and its tree has nodes that make abilities stronger, unlock new ones or add always-on bonuses. Pyromancer, Stormcaller and Voidwalker each have an 11-node tree.</p></header>
+  <figure class="stm" style="margin-inline:0" role="img" aria-label="Mock-up of the Skill tree tab of the Powers screen. Tabs Loadout, Skill tree (selected) and Codex. On the left a column of power icons, Pyromancer selected. The header reads Pyromancer, 1 skill point, Mastery 6 with a part-filled bar, and a Reset tree button. The tree: Kindling at the top, owned, in gold, with four branches. Wide Ring, Searing Ring and Heavy Meteor are owned. Blaze Heart can be bought and pulses (the player has the Into Fire advancement it needs). Wide Burst and Long Dash cost more than the 1 point left. Star Fall has a padlock, and its hover card says Meteor Radius 4 to 6, cost 3 skill points, needs mastery 10, requires Heavy Meteor. Rapid Fire, Quick Dash and Ashwalker are dim because the nodes before them are not owned.">
+    <p class="stm-title">Powers</p>
+    <div class="stm-tabs"><span>Loadout</span><span class="on">Skill tree</span><span>Codex</span></div>
+    <div class="stm-body">
+      <div class="stm-pick"><span class="on"><img class="px" data-pw="pyromancer" alt=""></span><span><img class="px" data-pw="stormcaller" alt=""></span><span><img class="px" data-pw="voidwalker" alt=""></span></div>
+      <div>
+        <div class="stm-head"><b>Pyromancer</b><span class="stm-pts">1 skill point</span><span class="stm-bar">Mastery 6 <i style="--p:40%"></i></span><span class="stm-reset">Reset tree</span></div>
+        <div class="stm-canvas"><svg id="stm-svg" viewBox="0 0 640 284" aria-hidden="true"></svg></div>
+      </div>
+    </div>
+  </figure>
+  <ul class="stm-legend" aria-label="Node states">
+    <li class="chip"><i style="border-color:#fff0aa;background:#30260f"></i>Owned</li>
+    <li class="chip"><i style="border-color:#ebfaff;background:#081d38"></i>Can buy (pulses)</li>
+    <li class="chip"><i style="border-color:#2696d6;background:#02071a"></i>Can't afford yet</li>
+    <li class="chip"><i style="border-color:#2696d6;background:#ffce5c"></i>Padlock: needs an advancement or mastery level</li>
+    <li class="chip"><i style="border-color:#17466e;background:transparent"></i>Dim: needs the nodes before it</li>
+  </ul>
+  <p class="count">The mock-up shows the built-in Pyromancer tree with mastery 6, one advancement bonus and four nodes owned. The player has the Into Fire advancement (<code>minecraft:nether/obtain_blaze_rod</code>), so Blaze Heart can be bought.</p>
+
+  <div class="grid2 mt">
+    <div>
+      <h3>Buying nodes</h3>
+      <ul class="ticks">
+        <li><span>Press <kbd>K</kbd> and open the <b>Skill tree</b> tab. Pick a power on the left; powers without a tree say "No skill tree".</span></li>
+        <li><span>Drag to pan, scroll to move up and down, <kbd>Shift</kbd>+scroll to move sideways. Hover a node to see what it does (e.g. "Fireball Damage 6 → 8"), its cost and what it needs.</span></li>
+        <li><span>Click a node to buy it. Most trees cost <b>skill points</b>; some (like Frost Step in the example pack) cost <b>XP levels</b> from your XP bar instead.</span></li>
+        <li><span>A node can need the nodes before it, a mastery level, or an advancement (Pyromancer's Ashwalker needs Firestarter: defeat 25 mobs with Fireball).</span></li>
+        <li><span><b>Reset tree</b> takes a second click within 3 seconds. It gives back every point and XP level you paid. Buying and resetting don't work in combat.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Mastery</h3>
+      <ul class="ticks">
+        <li><span>Each ability use, each mob your power's abilities hit and each kill (within 5 s of its hit) gives the power mastery XP. Plain melee doesn't count, even with a strength bonus.</span></li>
+        <li><span>Every level plays a sound and shows "Pyromancer mastery 3 · +1 skill point". The built-in trees go to level 20.</span></li>
+        <li><span>Skill points also come from some advancements (Pyromancer: Return to Sender, +2). They are counted fresh each time, so they can't be lost or doubled.</span></li>
+        <li><span>The mastery bar is a thin line along the bottom of the power's icon on the HUD, and a full bar on the Loadout and Skill tree tabs.</span></li>
+        <li><span>The <b>Codex</b> tab lists every power in the game; ones you haven't found show a silhouette, how to unlock them and their quest's progress.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="controls" data-name="Controls & HUD">
+  <header><h2>Controls and HUD</h2><p>All keys are under "Beyond The Multiverse" in Controls.</p></header>
+  <div class="keys" id="keys"></div>
+
+  <figure class="hudwrap" style="margin-inline:0">
+    <div class="hud" role="img" aria-label="The power HUD next to the hotbar: the Pyromancer badge with pips for the first of three equipped powers, then five ability slots for R, B, Z and N, with B cooling down, and an always-on mark on the fifth slot.">
+      <div class="badge"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR42mNgoDUw4WH6b8LD9J9szSfMuP6fMOPCaQgLIUPMXQQgjGsvsMoz4bN9ihYHA0OkMQMDAwODGxcLAzZXMOHS7MbFArFdtRqvC3G6wE+BBS8fpwEotkOdD6fxBSKy/3DZ5sbFwsDA8Oc/AwMDw5kv/xjhLoDZOkWLA6oICpD8b+4iADd4ihYH3EIWZFvNXQQYGPZ8QHU+VlfgCgM8foWB1hQR/IEITzi4EhWaJUxEp2skjciW4DYAOQGpVjMwLD+LVRkjtmgkBsCiEQCabjKdL4aeVgAAAABJRU5ErkJggg==" alt=""><div class="pips"><i class="on"></i><i></i><i></i></div></div>
+      <div class="slots">
+        <div class="sl"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR42mNgoAcw4WH6b8LD9J9szf+rpP7/r5L6j80gRnwaGRgYGE7nSaCIn9zzgSHn2g+GM1/+MTIwMDCw4NIM1xhpjCJnznCWYQrDB4acaz/+n/nyj5GJKH+oVkMwFsBEaQCzYHP+FC0OhpN7PjCYuwhABG+3Em8A3K8uAhBDGM5iBOKmB38IG4BsCDLY9OAPw65vf7DHggkP0383LhashuRc+wEXg2lGMQCm2U+BBe5UdICskaAXYE7FpxmeErE5HdmfREcjMTZiTbZVYmxk5zYA1zxmGeD8LJUAAAAASUVORK5CYII=" alt=""><span class="k">R</span></div>
+        <div class="sl"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwUlEQVR42mNgGPKAkYGBgeGEGdd/mIC5iwBCsu0ZI1VtM+Fh+m/Cw/SfLA0mPEz//1dJ/f9fJfUfWZwFXQMyf4oWBwMDAwNDzrUf/0/nSTAwRBozMDAwMJxmOMtwcs8HhpxrP/4zImty40KY56fAghomUM0MqtUMDLdbGRiWn2UwnfSCgQWbJvTAhAPVagZ0FxLvAmRXLId7gYGRyDBgOJ0ngWI7zACSYuGEGdf/E2ZcKLHASEoigmk68+UfI8PwAQB7m1EpBTfjGwAAAABJRU5ErkJggg==" alt=""><span class="cd">3</span><span class="k">B</span></div>
+        <div class="sl"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPElEQVR42qWTMW7CQBBFn1cuUOSCEtHT0MYEpXcX0aTjDhYHgNoXiLgDJ6CjB2S7QnLjC1C6cOHKk8LazS52FEV8yc165u/s/3/AQhgoCQMlj2eXt5feuYZvF+7nIwDiojHF6WYCwJ6KuGgkq1tvkEBjGY1Jo/5Ny2gMxR17kqxuPb9XBLB+hdnOZSgTUnIArqfKTOrr8U2hbi4Tl2C2g3UCh5xlNDYkRiTZTkVuK5HmInJbiRZUf/Y/2U5/RDXN26nT/KiBQ2IRqLhoeAYqq1tv8XX/d2O6mRAGStQzt+/no4cclAnMdqRnWLwfHR3S84fjzvVUERcNnk5gLwNDNpadjfrJTpCup6ojOeSd3wNB4pBjpxDAz+rWM9kvOuYucZ+D7zYBsnfBXpAwUGKmAWyH9LL9id9WeGjdvwGRl7x2BSRItgAAAABJRU5ErkJggg==" alt=""><span class="k">Z</span></div>
+        <div class="sl"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABFklEQVR42p2SsWrCUBiFv4Q7SCno6OiQpV21ZHCVjsVN+ggB8QWc8wKl4NIX6OooWTME7SJBFwcn6dAhBQkOQTtIbnO917R6pguX75z/5z9wpVq39gFAXAs/3gggO4hLEwGO8FHiskRd1n8Tnxq/Bv3FDoDZdm+Jc/DrfcVoPF5nElZWKCbmcjs1+Y6CxGgocng6qGufUZAoJuN1xiTNZDqArVHPTbzYwYsd3E5NST6FtSt4sQPDbwDmqw34TVw+Si9km8Yf+VUA2r1l6f7aCiO/yny1kWBR/cVOGx/Anm331sPLp5IIEL7f/QkrE0RBQthNJdjuLQm7KVGQMB3UjWdWmpiXp3i24dsXk1QtTmmVTSnnwFw/36h10LYKqd8AAAAASUVORK5CYII=" alt=""><span class="k">N</span></div>
+        <div class="sl"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR42mNgoBAwMjAwMPy/7PufUXczowkP039kyTNf/jEyMDAw4BKHGwBTNEWLA8X0nGs/GBgYGBiwiZ8+7s3AqLuZkRGXZkIg59oPhjNf/jEyEVJoPtcZrzxeA8xdBAi6hIkY5+IziAkWqrAAI0YTzP+EXRBpzMCgWk2cF7C5ApuLkG3HcAHMELjz0WxH14wTmPAw/f9/2ff//x8nIPiy73/01IiRErEZgiv5YgX/L/v+Z6AXoKplAFiAWvnfDVfdAAAAAElFTkSuQmCC" alt=""><img class="px pm" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXElEQVR42mNkYGBgYOYSe82ABP5+eyWKTYwRJlj5dYoIAwMDQzt3zhuYAgwxZi6x1zX/V/1n5hJ7jczGJsbEgAbauXPeVH6dIoJsAwxgKIYphDkBGZDkZkZSQgMAvdZCFxhrHqoAAAAASUVORK5CYII=" alt=""></div>
+      </div>
+    </div>
+    <figcaption class="hudcap"><span><i></i>Selected power and its pips</span><span><i class="w"></i>Key letter and cooldown</span><span><i class="g"></i>Green mark: always on</span></figcaption>
+  </figure>
+
+  <div class="grid2 mt">
+    <div>
+      <h3>Powers screen (<kbd>K</kbd>)</h3>
+      <ul class="ticks">
+        <li><span>Three tabs: <b>Loadout</b>, <b>Skill tree</b> and <b>Codex</b>. Click one, or use <kbd>←</kbd> <kbd>→</kbd> (or <kbd>Tab</kbd>). The last tab is remembered until you close the game.</span></li>
+        <li><span>Loadout: click a power, then one of the 3 power slots, to equip it. Click a filled slot with nothing picked to empty it. The shown power's abilities are laid out like the HUD, with its set arrow and mastery bar; hover one for its description, upgrades included.</span></li>
+        <li><span>An ability its skill tree hasn't unlocked yet shows a padlock.</span></li>
+        <li><span>You can't change equipped powers in combat. Switching with <kbd>Y</kbd> and <kbd>H</kbd> works any time.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>HUD</h3>
+      <ul class="ticks">
+        <li><span>Next to the hotbar: the selected power's icon, with pips for which equipped power it is and "2/3" for its set.</span></li>
+        <li><span>Then the 5 ability slots, each with its icon, key letter and cooldown. A green mark means always on.</span></li>
+        <li><span>Cooldowns belong to each ability, so switching away and back doesn't reset them.</span></li>
+        <li><span>A thin bar along the bottom of the power's icon shows its mastery XP toward the next level.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><kbd>Z</kbd> is often zoom in other mods, and <kbd>G</kbd> was avoided because Curios uses it; rebind anything that clashes.</p></div>
+</section>
+
+<section class="sec" id="admin" data-name="Config & commands">
+  <header><h2>Config and commands</h2><p>Three server settings, one client setting, and operator commands for powers, quests, skill trees and mastery.</p></header>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Setting</th><th>File</th><th>Default</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>powerSlots</code></td><td>world serverconfig/btm-server.toml</td><td>3 (1–3)</td><td>How many powers a player can equip. Lowering it empties extra slots at next login; powers stay unlocked.</td></tr>
+      <tr><td><code>travelCooldownTicks</code></td><td>btm-server.toml</td><td>200 (0–72000)</td><td>Device cooldown after a portal opens, in ticks (20 = 1 s).</td></tr>
+      <tr><td><code>combatTicks</code></td><td>btm-server.toml</td><td>100 (0–100)</td><td>How long after damage you count as in combat.</td></tr>
+      <tr><td><code>screenEffects</code></td><td>config/btm-client.toml</td><td>true</td><td>FOV kick and camera shake from powers. Also in Mods › Beyond The Multiverse › Config.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="mt">Commands (operator, level 2)</h3>
+  <figure class="code" data-file="Chat or server console"><pre><code data-lang="cmd">/btm power grant &lt;targets&gt; &lt;power&gt;
+/btm power revoke &lt;targets&gt; &lt;power&gt;
+/btm power list [&lt;target&gt;]
+/btm quest reset &lt;targets&gt; &lt;power&gt;
+/btm quest skip &lt;targets&gt; &lt;power&gt;
+/btm skill points &lt;targets&gt; &lt;power&gt; add|set &lt;amount&gt;
+/btm skill unlock &lt;targets&gt; &lt;power&gt; &lt;node&gt;
+/btm skill reset &lt;targets&gt; &lt;power&gt;
+/btm skill info &lt;target&gt; &lt;power&gt;
+/btm mastery add &lt;targets&gt; &lt;power&gt; &lt;xp&gt;
+/btm mastery set &lt;targets&gt; &lt;power&gt; &lt;level&gt;</code></pre></figure>
+  <p>Revoke also takes back the unlock advancement, so the power can be earned again. Example: <code>/btm power grant @s btm:voidwalker</code>.</p>
+  <ul class="ticks">
+    <li><span><code>quest reset</code> goes back to a quest's first step; <code>quest skip</code> finishes the current step (the last one unlocks the power).</span></li>
+    <li><span><code>skill points … add</code> gives (or, negative, takes) extra points; <code>set</code> makes the <em>available</em> points exactly that number. Command points stay between −1,000,000 and 1,000,000. Both refuse a tree paid in XP levels. Example: <code>/btm skill points @s btm:pyromancer add 20</code>.</span></li>
+    <li><span><code>skill unlock</code> gives a node for free, ignoring what it needs and costs. A free node uses no points and a reset refunds nothing for it.</span></li>
+    <li><span><code>skill reset</code> works like the Reset tree button (also in combat). <code>skill info</code> prints mastery, XP, available points and owned nodes.</span></li>
+    <li><span><code>mastery set</code> is capped at the tree's highest level. Both mastery commands need a tree with <code>mastery</code>.</span></li>
+  </ul>
+</section>
+
+<section class="sec" id="make-universe" data-name="Make a universe">
+  <header><h2>Make a universe</h2><p>Universes and planets are plain datapack JSON, no Java needed. Use your own namespace (<code>mypack</code> below). The repo's <code>examples/test_pack</code> is a complete working pack that adds universe 616, Frost.</p></header>
+  <figure class="code" data-file="Pack layout"><pre><code data-lang="tree">mypack/
+  pack.mcmeta                              {"pack": {"pack_format": 48, "description": "My pack"}}
+  data/mypack/btm/universe/&lt;name&gt;.json     one universe
+  data/mypack/btm/planet/&lt;dimension&gt;.json  optional, one per dimension
+  data/mypack/dimension/&lt;dimension&gt;.json   a normal vanilla dimension file, for a new dimension
+  data/mypack/btm/power/&lt;name&gt;.json        powers (see below)
+  data/mypack/btm/quest/&lt;power&gt;.json       quests (see below)
+  data/mypack/btm/skill_tree/&lt;power&gt;.json  skill trees (see below)</code></pre></figure>
+
+  <div class="grid2 mt">
+    <div>
+      <h3>Universe file</h3>
+      <figure class="code" data-file="data/mypack/btm/universe/frost.json"><pre><code data-lang="json">{
+  "number": "616",
+  "name": "universe.mypack.frost",
+  "dimensions": ["mypack:frost_world"],
+  "powers": []
+}</code></pre></figure>
+      <div class="tbl"><table class="stack"><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody id="t-uni"></tbody></table></div>
+    </div>
+    <div>
+      <h3>Planet file</h3>
+      <p>The file's path is the dimension it describes: <code>data/mypack/btm/planet/frost_world.json</code> describes <code>mypack:frost_world</code>. Every field is optional.</p>
+      <figure class="code" data-file="data/mypack/btm/planet/frost_world.json"><pre><code data-lang="json">{
+  "name": "planet.mypack.frost_world",
+  "description": "planet.mypack.frost_world.desc",
+  "gravity": 0.8,
+  "breathable": true,
+  "landing": { "x": 0, "z": 0, "y": 80 },
+  "lock": "minecraft:story/mine_diamond",
+  "hologram": "mypack:textures/hologram/frost_world.png"
+}</code></pre></figure>
+    </div>
+  </div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Planet field</th><th>Default</th><th>Meaning</th></tr></thead><tbody id="t-planet"></tbody></table></div>
+
+  <h3 class="mt">Breathing gear</h3>
+  <p>On a planet with <code>"breathable": false</code>, survival and adventure players lose air as if under water: 15 seconds of bubbles, then damage. Mobs are not affected. Water Breathing, Conduit Power, or one item from the item tag <code>btm:breathing_gear</code> prevents it, worn in any armour slot or, with Curios, any Curios slot. By default the tag holds the turtle shell. Add your own suit or mask to it; the file goes in the <code>btm</code> namespace, not yours. Arriving without protection shows a warning, and the gamerule <code>drowningDamage</code> also turns this damage off.</p>
+  <figure class="code" data-file="data/btm/tags/item/breathing_gear.json"><pre><code data-lang="json">{
+  "values": ["mypack:space_helmet"]
+}</code></pre></figure>
+
+  <div class="grid2 mt">
+    <div>
+      <h3>Names (resource pack)</h3>
+      <p>Datapacks can't carry translations. Put them in a resource pack at <code>assets/mypack/lang/en_us.json</code>, or the device shows raw keys.</p>
+      <figure class="code" data-file="assets/mypack/lang/en_us.json"><pre><code data-lang="json">{
+  "universe.mypack.frost": "Frost",
+  "planet.mypack.frost_world": "Frost World",
+  "planet.mypack.frost_world.desc": "Cold, light gravity"
+}</code></pre></figure>
+    </div>
+    <div>
+      <h3>Hologram cube texture</h3>
+      <p>A 64×64 PNG in a resource pack. Copy <code>assets/btm/textures/hologram/planet/default.png</code> from the mod jar and repaint the faces; keep the frame and ring areas. Blues and partial transparency match the hologram best.</p>
+    </div>
+  </div>
+  <div class="texrow">
+    <div class="texmap" role="img" aria-label="The mod's default.png planet texture at 4× with each area outlined: up, down, east, north, west, south, frame and ring.">
+      <img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAJIElEQVR42u1bX0xb1x3+TuoMgo3ta9MM8a9bGRa0ENIJpaSqVrxIsKkPdChN95BJq4TyEE2NiDota6e1mbqp0qJEzQMPUaRNWx4SkqGm2rSEKr0MVSVEKAmBFOok3WrAosT2vddcHLOqOXtIfjfHl2sbbBrjaOfp+vh+91zf33e+3/f7XWDIcciz/NrVKGLZYLd64ASAXPD+SrYll/u35foAhm5qgeMnLgQAIDE7geLKRnS8uEP65Oq0sjAbMM7reHGHdP4fFxQAKK30YWE2gO7dO3wAQHiap3Ppc2J2Ap179qXE5/UBOD2uclbiCAPAprpWAIBdcpWFrx1jxdXNxnl2yVXGShwMAHQlBFbigNPjKgcAwtM8nUufN9W1GnOuqnpoM1NJ+Lw+gFhUm3NIFVEx2ouKxou8tQqP66CILSoa53HdiGpppQ+xqDYHADyuR8VrLioad0gVivmaPK4ramAUxLZY9Nm5dcEAXRkJsxKHZbQpYnapMSmquhKC09OYxAARrysjzO1rgTYzZcy5fS2MPm+qa10TBrBcL3DwX+qZaQW3xbkqN9wzKtRMc9USHgeAXPBvveDemXcGDPQPhMVo/6SrfWNg6d6PM6LKgJEbQabNTBnn9XS3lwMA4Wmkwg/IAwwAEtNjAIBfH/zl+tAAHtejidkJ0J5fVDT+lQbsb+XVAHD4IpteLAK+XowpPK5DDYym1IDE7AQWlWct8TyuK4nZCQBAcWWjgV8XWYAygKuqHnbJVbZxCSgrQzkAbHQhYZcAXRlhrMRhMMCsAa6qemj3s4AVnpU4GK1Da68bBtBnNTCKxToX/0oD3vj7g71NEaRzCAsADqkievtS/zIGpcKLa+ddBI+M84//E0XSjXzXA8+/o4hmmvuO516Ec8H3NLHn886A/hMXAmJ+f25rteHarJwgje7dOwAA/fedoHhuOidpxq8LDQhf+yeKq5uhKyHYpcaypcitlE7QvIetfICVk1yK3GLf3v6K4Q3WlQYUeWuT9rDoBEUnR0wR97CVEyzb8mODAeQki7y1ihoYNWqOdZUFzBE0R5ucHACQw0vHAMoYAPCY3Zl0zU11rXBV1a8PJ3jmmnr+uoKFbLBPSygFgFzwO7e4O3JiwFrU804GezZ47xrgc71/29BNLXBKng6YFTeTCidmJ/CLX+0z6nnal6kUO10/QFzfXPub8aWV91oAty/1J62fKeOkyCI+m7maS0yPwS51GSr8oJozVXhCPb4UuRUWHZq5ds/UDxDXp9pfrPxEvK6EllWDpCGJ6TEUVzen1CBzZnJ6XOU2s5Mr8tYmqTi5NlJxAPh6MQYe1w0VLvLWRnlcNyJL9byo2DQHIG0WIMWnusGcRUSmmfE8cQc8rqfsJ9BvovuMRbU5G6l4qmiZVVybmbLs6CSmx8BKHEZHh1Rc7BLpygijKIl53O1rCX85fAr3rwW71JiUBai+YCUOxoo3gebNDDCvZe5REAPE+2f5rufzjbeJ9fxK63EaYj1PNXpxdXNGfKp+ALEjHV5kqlU/wVVVD/u2Gkv8B3/5Y5IG9HS339MA6ulRrZ2uHk/l5Iq8tQCAOzcupsVbVYO0h8lNpuoniD1BczVJdYhYjZrx5j6loQGkwuIeSlWP60pomZNz+1rCRqcnQz2/0lpgNXi6f10JYSlyC3apKyP+MbtzeRYQVXw19bwaGI2K86ut5626ylb4OzcuKpQBzAxKzE7g8W1dSQxKt74aGEVsm2uO5buezzfeFotqcx/K0wExP5tdk1jji3l4JfW8+LZIfNtjxovzK3FypZU+vOKvTrk+nUu6Ru7SvL6hAZSDrVwT1fhiTy4xPQanp2vZHqacbeUDxPcCZh+gzUzB7WvBl8OnYJe6Mjq5TO8V6NxM69tW8mbHqp4v8tYu24PFlY2GCpv3u+gkzXt4Tv5zlLDkRK3w5ntK109Idf/iO8xlWSBVPS86MasIil3hdE5SnBMZVO7/edjK92fqMaTLIunwYj+B5buezzeeySF+kyauRjCwojrai3Y69lew76GAhy1yOxb6VMHJ37a5es1fdr+vvAoAx1+S/mT+7neD2t6nJPwUBT6YHOI33/gY27IB/+F5XCp4Bgx9pp0c3uWOZgMektWThc4Am7PM5dnexz1ZdYTL4Cn4BxALa9FsGfAjWY3+nwGPAgOe/hbvtFL6dKP7feXVWJg9GgywM8yvlgV2N0qd3vXDgCPj/PxWL2ru+5lgTxPrWDED3vO7j652wWHg6EFZfSefP/rtQeWvdKxF1PnwXWYDAE3h8+J3b7dJP3ukNODIOD9Px2cnIdPx3y4H3wIAb1XNLprrbICfzrdiRcFlgdNj6oXrETU0ENgwDACf7FnuYAG8Swf/PabFAKDdd3f76TH1wsvN7h0FywA5xCcBYPAzfLigB88BQNPhL55Mh1nQ1XMAMDhf43zBhxY5xCf9FazBsMJnxrShnc2uH2RzQ7lgs93vA4ENw09t5hXHX3L/BgC6+9U3AeB4l/v3Vp8fZC31nU/nWajdd3e7qAtMDvGbV8I4fnoKx8yLbtuM3QBwaR4nzN+9XI89z5Sh+2HVAkfG+fmzk5AjM8E+APB/v+b1o21sbzrMPpkfAgDOUCJfDh4ifehsgJ/0gJ0Z04YIcD3Kh1ZUR3uYEfWHwQAx+rTnu/vVN81RXsl47pi2V2SB7WFROJfh8ro3n52EvKAHzzUd/uLJ8f1PfG6XXNJqrrFP5oc+uhLsXdDVc4PzNc7OBvjX5E9kHuYY3//E53T8np+9ni2+rY+v3Z/IPKycL+7/Hz5TszebB0AZg3SgIKIuh/gkpT+zuK3FdQtmC4j5Ppvokwas+Z/JfdPjagRBou3gLvbuWmhIWx8/QNdlhRB9swdYKw3oaWIdGwotC4iZYDX0T4UvGA3obIAffRyRmWCf1V7ONgMUxAPoaWIdlA4pgq8N8l7GEV+JKHKGErMHICtcUEaIWLBlM2rI29MPI5rTw6DPH10J9sqXg4deG+S91+YRLJj8ny53t/XxA6vFtvXxA1aeghXiQ7gaQZA6QZQZUg3qDnU2wL/VixqxF1CQDyBdS4x8gsgQkfJWLTGGAh7igwAAsStsFlF8U/8vUOht8f8BWbOG1VyGgLkAAAAASUVORK5CYII=" alt="">
+      <span style="left:64px;top:0;width:64px;height:64px">up</span>
+      <span style="left:128px;top:0;width:64px;height:64px">down</span>
+      <span style="left:0;top:64px;width:64px;height:64px">east</span>
+      <span style="left:64px;top:64px;width:64px;height:64px">north</span>
+      <span style="left:128px;top:64px;width:64px;height:64px">west</span>
+      <span style="left:192px;top:64px;width:64px;height:64px">south</span>
+      <span style="left:0;top:128px;width:64px;height:64px">frame</span>
+      <span style="left:160px;top:160px;width:96px;height:96px">ring</span>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Area</th><th>Pixels</th><th>Note</th></tr></thead><tbody id="t-tex"></tbody></table></div>
+  </div>
+
+  <h3 class="mt">Rules worth knowing</h3>
+  <ul class="ticks" id="uni-rules"></ul>
+</section>
+
+<section class="sec" id="make-power" data-name="Make a power">
+  <header><h2>Make a power</h2><p>Power files sit next to universes: <code>data/&lt;namespace&gt;/btm/power/&lt;name&gt;.json</code>. The file's path is the power id. Abilities are listed in key order: the first is on <kbd>R</kbd>, then <kbd>B</kbd> <kbd>Z</kbd> <kbd>N</kbd> <kbd>M</kbd>.</p></header>
+  <div class="grid2">
+    <div>
+      <h3>One ability set</h3>
+      <figure class="code" data-file="data/mypack/btm/power/frost_mage.json"><pre><code data-lang="json">{
+  "name": "power.mypack.frost_mage",
+  "description": "power.mypack.frost_mage.desc",
+  "icon": "mypack:textures/power/frost_mage.png",
+  "unlock": "minecraft:story/mine_diamond",
+  "abilities": [
+    { "type": "btm:void_step", "distance": 10, "cooldown": 80 },
+    { "type": "btm:energy_blast", "damage": 6, "color": "#9FE8FF" },
+    { "type": "btm:gravity_well", "duration": 40 },
+    { "type": "btm:storm_shield", "hearts": 4 },
+    { "type": "btm:speed", "amount": 0.2 }
+  ]
+}</code></pre></figure>
+    </div>
+    <div>
+      <h3>Several sets (switch with <kbd>H</kbd>)</h3>
+      <figure class="code" data-file="frost_mage.json, replacing &quot;abilities&quot;"><pre><code data-lang="json">"ability_sets": [
+  { "name": "power.mypack.frost_mage.set.move",
+    "abilities": [ { "type": "btm:flight" },
+                   { "type": "btm:leap", "power": 1.5 } ] },
+  { "name": "power.mypack.frost_mage.set.fight",
+    "abilities": [ { "type": "btm:fireball", "damage": 8 },
+                   { "type": "btm:meteor" } ] }
+]</code></pre></figure>
+      <p>Use <code>ability_sets</code> instead of <code>abilities</code>, never both. Each power remembers its selected set.</p>
+    </div>
+  </div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody id="t-power"></tbody></table></div>
+  <p>Add the power's id to a universe's <code>powers</code> list to show it in "Powers found". Names and descriptions go in a resource pack lang file, like universes.</p>
+  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken power file (unknown type, a value out of range, an empty set or more than 5 abilities) stops the world loading, and the log names the file and setting. Unknown fields are silently ignored, so check spelling. Restart the world after changes; <code>/reload</code> isn't enough.</p></div>
+</section>
+
+<section class="sec" id="find-power" data-name="Cores & quests">
+  <header><h2>Cores and quests</h2><p>Besides its <code>unlock</code> advancement, a power can come from a Power Core item or from a quest. Both are datapack JSON, and a power can use any mix of the three. The example pack's Frost Heart has no <code>unlock</code>, a quest, and a core that strays drop.</p></header>
+  <h3>Power Cores</h3>
+  <p><code>btm:power_core</code> holds one power, in its data component <code>btm:power</code> (a power id). Right-clicking it unlocks the power and uses up the core. It is kept, and says why, if the player already has the power or the power doesn't exist. In creative: <code>/give @s btm:power_core[btm:power="btm:pyromancer"]</code>.</p>
+  <div class="grid2">
+    <div>
+      <h3>In a loot table</h3>
+      <figure class="code" data-file="data/mypack/loot_table/stray_core.json"><pre><code data-lang="json">{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "btm:power_core",
+          "functions": [
+            { "function": "minecraft:set_components", "components": { "btm:power": "mypack:frost_mage" } }
+          ]
+        }
+      ]
+    }
+  ]
+}</code></pre></figure>
+    </div>
+    <div>
+      <h3>Added to an existing mob or chest</h3>
+      <figure class="code" data-file="data/mypack/loot_modifiers/stray_core.json"><pre><code data-lang="json">{
+  "type": "neoforge:add_table",
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:entities/stray" },
+    { "condition": "minecraft:killed_by_player" },
+    { "condition": "minecraft:random_chance", "chance": 0.02 }
+  ],
+  "table": "mypack:stray_core"
+}</code></pre></figure>
+      <figure class="code" data-file="data/neoforge/loot_modifiers/global_loot_modifiers.json"><pre><code data-lang="json">{
+  "replace": false,
+  "entries": ["mypack:stray_core"]
+}</code></pre></figure>
+      <p>NeoForge's <code>neoforge:add_table</code> leaves the original loot table alone. A modifier missing from the global list does nothing.</p>
+    </div>
+  </div>
+  <h3 class="mt">As a recipe result</h3>
+  <figure class="code" data-file="data/mypack/recipe/frost_core.json"><pre><code data-lang="json">{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["III", "ISI", "III"],
+  "key": { "I": { "item": "minecraft:blue_ice" }, "S": { "item": "minecraft:nether_star" } },
+  "result": { "id": "btm:power_core", "count": 1, "components": { "btm:power": "mypack:frost_mage" } }
+}</code></pre></figure>
+  <h3 class="mt">Quests</h3>
+  <p>Quest files go in <code>data/&lt;namespace&gt;/btm/quest/&lt;path&gt;.json</code>. The file's path is the power it gives, like skill trees. Every player who doesn't have the power is on its quest, with nothing to accept.</p>
+  <figure class="code" data-file="data/mypack/btm/quest/frost_mage.json"><pre><code data-lang="json">{
+  "steps": [
+    { "text": "quest.mypack.frost_mage.arrive",
+      "criterion": { "trigger": "minecraft:location", "conditions": { "player": { "location": { "dimension": "mypack:frost_world" } } } } },
+    { "text": "quest.mypack.frost_mage.strays", "count": 10,
+      "criterion": { "trigger": "minecraft:player_killed_entity", "conditions": { "entity": { "type": "minecraft:stray" } } } }
+  ]
+}</code></pre></figure>
+  <div class="tbl"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody id="t-quest"></tbody></table></div>
+  <h3 class="mt">Rules worth knowing</h3>
+  <ul class="ticks" id="quest-rules"></ul>
+  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken quest (no steps or more than 32, a missing field, <code>count</code> out of range, an unknown trigger or bad conditions) stops the world loading, and the log names the file and step (the first is step 1). Quests reload with <code>/reload</code>; a broken quest makes it fail and the old quests stay. A file that isn't valid JSON at all is skipped with an ERROR.</p></div>
+</section>
+
+<section class="sec" id="make-tree" data-name="Make a skill tree">
+  <header><h2>Make a skill tree</h2><p>Tree files go in a datapack: <code>data/&lt;namespace&gt;/btm/skill_tree/&lt;path&gt;.json</code>. The file's path is the power it belongs to, like planet files: <code>data/btm/btm/skill_tree/pyromancer.json</code> is the tree of <code>btm:pyromancer</code>. You can write a tree for any power, including another pack's or mod's; the same path in a later pack replaces it. A tree for a power that doesn't exist logs a WARN and is ignored.</p></header>
+  <div class="grid2">
+    <div>
+      <h3>A sample tree</h3>
+      <p>For a power whose first ability is a <code>btm:fireball</code>:</p>
+      <figure class="code" data-file="data/mypack/btm/skill_tree/fire_mage.json"><pre><code data-lang="json">{
+  "currency": "skill_points",
+  "mastery": { "max_level": 20, "base_xp": 50, "growth": 1.25,
+               "xp": { "use": 1, "hit": 2, "kill": 10 }, "points_per_level": 1 },
+  "points_from": [ { "advancement": "minecraft:story/enter_the_end", "points": 2 } ],
+  "nodes": [
+    { "id": "hot_shot", "x": 0, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "damage", "add": 2 } },
+    { "id": "big_bang", "requires": ["hot_shot"], "x": 0, "y": 1, "cost": 2,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "radius", "multiply": 1.5 } },
+    { "id": "ashwalker", "requires": ["hot_shot"], "x": 1, "y": 1, "cost": 0,
+      "condition": "btm:powers/pyromancer/firestarter",
+      "effect": { "type": "passive", "ability": { "type": "btm:speed", "amount": 0.1 } } }
+  ]
+}</code></pre></figure>
+    </div>
+    <div>
+      <h3>Three effects</h3>
+      <ul class="ticks">
+        <li><span><b>upgrade</b> <code>{"type": "upgrade", "set": 0, "ability": 0, "setting": "damage", "add": 2}</code>, or <code>"multiply": 0.8</code> instead of <code>add</code> (exactly one). <code>set</code> (default 0) and <code>ability</code> are 0-based indexes into the power file. Adds apply before multiplies, upgrades of one setting stack in node order, and whole-number settings (ticks, blocks, hops) round to nearest. The result must stay in the setting's range.</span></li>
+        <li><span><b>unlock</b> <code>{"type": "unlock", "set": 0, "ability": 2}</code>: that ability stays locked (no key, passive off, padlock on the HUD) until this node is owned.</span></li>
+        <li><span><b>passive</b> <code>{"type": "passive", "ability": {"type": "btm:speed", "amount": 0.1}}</code>: any passive ability, on while the power is equipped. An active ability here is a load error.</span></li>
+      </ul>
+      <p>Any numeric setting from the <a href="#abilities">ability reference</a> can be upgraded, e.g. Fireball <code>damage</code> 6 + 2 = 8, or Leap <code>cooldown</code> 40 × 0.85 = 34.</p>
+    </div>
+  </div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Tree field</th><th>Default</th><th>Meaning</th></tr></thead><tbody id="t-tree"></tbody></table></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Node field</th><th>Default</th><th>Meaning</th></tr></thead><tbody id="t-node"></tbody></table></div>
+
+  <h3 class="mt">Mastery</h3>
+  <p>XP to go from level L to L+1 is <code>round(base_xp × growth^L)</code>, starting at level 0; with the defaults 50, 63, 78, 98… Each level gives the tree <code>points_per_level</code> skill points, a message and a sound. At <code>max_level</code> XP stops.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Mastery field</th><th>Default (range)</th><th>Meaning</th></tr></thead><tbody id="t-mastery"></tbody></table></div>
+  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>Skill points are recalculated, never stored: earned = mastery level × <code>points_per_level</code> + the <code>points_from</code> advancements the player has now + command points; available = earned − the cost of owned nodes. If that goes below 0 (tree edited, mastery lowered, advancement revoked), the newest nodes are refunded first, plus any node whose <code>requires</code> are gone. In an <code>xp_levels</code> tree there are no skill points: <code>points_per_level</code> and <code>points_from</code> are ignored with a WARN, mastery only gates nodes, and refunds give back exactly the levels paid.</p></div>
+
+  <h3 class="mt">Advancement triggers</h3>
+  <p>Two new criteria let conditions like "defeat 25 mobs with Fireball" be ordinary advancement files.</p>
+  <div class="grid2">
+    <div>
+      <ul class="ticks">
+        <li><span><code>btm:ability_used</code>: <code>power</code> (optional power id), <code>ability</code> (optional ability type id such as <code>btm:fireball</code>), <code>count</code> (optional int range: the player's all-time uses matching <code>power</code> and <code>ability</code>).</span></li>
+        <li><span><code>btm:ability_kill</code>: <code>power</code>, <code>ability</code>, <code>entity</code> (optional entity predicate on the victim) and <code>count</code> (all-time matching kills). Kills use the same 5-second credit as mastery.</span></li>
+        <li><span><code>count</code> on <code>ability_kill</code> counts every kill of that power and ability, whatever the victim. <code>entity</code> only filters the kill that triggers the check: with <code>"entity": {"type": "minecraft:pig"}</code> and <code>"count": {"min": 20}</code> it grants on a pig kill once you have 20 kills of any kind.</span></li>
+        <li><span>Built-in ones, in a "Beyond The Multiverse" advancement tab: <code>btm:powers/pyromancer/firestarter</code> (25 Fireball kills), <code>btm:powers/stormcaller/chain_reaction</code> (25 Chain Lightning kills), <code>btm:powers/voidwalker/void_runner</code> (100 Void Steps).</span></li>
+      </ul>
+    </div>
+    <figure class="code" data-file="data/btm/advancement/powers/pyromancer/firestarter.json"><pre><code data-lang="json">{
+  "parent": "btm:powers/root",
+  "display": {
+    "icon": { "id": "minecraft:fire_charge" },
+    "title": { "translate": "advancements.btm.powers.firestarter.title" },
+    "description": { "translate": "advancements.btm.powers.firestarter.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "firestarter": {
+      "trigger": "btm:ability_kill",
+      "conditions": { "ability": "btm:fireball", "count": { "min": 25 } }
+    }
+  }
+}</code></pre></figure>
+  </div>
+
+  <h3 class="mt">Rules worth knowing</h3>
+  <ul class="ticks" id="tree-rules"></ul>
+  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken tree stops the world loading, and the log names the file and node. Every upgrade node applied at once must still be in range, so a bad number is caught at load, not in play. Unlike powers, trees reload with <code>/reload</code>; a broken tree makes <code>/reload</code> fail and the old trees stay.</p></div>
+</section>
+
+<section class="sec" id="abilities" data-name="Ability reference">
+  <header><h2>Ability reference</h2><p>All 23 ability types. Every setting is optional. <code>cooldown</code>, <code>duration</code>, <code>delay</code>, <code>trail</code> and <code>expand</code> are in ticks (20 = 1 second); <code>burn</code> is in seconds; distances are in blocks. Each entry can also set <code>"icon"</code>. Values show as default (min–max).</p></header>
+  <div class="filter">
+    <label class="search"><span class="sr">Filter abilities</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Filter by name, setting or effect (e.g. damage, teleport)" autocomplete="off" aria-controls="t-ab"></label>
+    <div class="seg" role="group" aria-label="Kind"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="active" aria-pressed="false">Active</button><button type="button" data-k="passive" aria-pressed="false">Passive</button></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Type</th><th>Kind</th><th>Settings</th><th>What it does</th></tr></thead><tbody id="t-ab"></tbody></table><div class="empty" id="empty" hidden>No ability matches. Try another word.</div></div>
+</section>
+
+<section class="sec" id="java" data-name="Java API">
+  <header><h2>Add an ability type in Java</h2><p>Other mods can register new types in the <code>btm:ability_type</code> registry; packs then use them as <code>"type": "&lt;modid&gt;:&lt;name&gt;"</code>. The server decides everything: these methods run only on the server.</p></header>
+  <figure class="code" data-file="com/plaguegiver132/btm/power/Ability.java"><pre><code data-lang="java">public interface Ability {   // com.plaguegiver132.btm.power
+  AbilityType&lt;?&gt; type();
+  default boolean active() { return false; }               // fires from a key
+  default int cooldown() { return 0; }                     // ticks
+  default boolean activate(ServerPlayer p) { return false; } // true = fired, start cooldown
+  default void apply(ServerPlayer p, ResourceLocation id) {} // passive on
+  default void remove(ServerPlayer p, ResourceLocation id) {} // passive off
+  default void tick(ServerPlayer p) {}                     // every 20 ticks
+  default void everyTick(ServerPlayer p) {}                // every tick, keep cheap
+  default float modifyIncomingDamage(ServerPlayer p, DamageSource s, float amount) { return amount; }
+  default float modifyOutgoingDamage(ServerPlayer p, LivingEntity target, DamageSource s, float amount) { return amount; }
+  Component describe();                                    // one line for the Powers screen
+}
+public record AbilityType&lt;A extends Ability&gt;(MapCodec&lt;A&gt; codec) {}</code></pre></figure>
+  <figure class="code" data-file="mymod/JumpBoostAbility.java (example)"><pre><code data-lang="java">public record JumpBoostAbility(int level) implements Ability {
+  public static final MapCodec&lt;JumpBoostAbility&gt; CODEC = RecordCodecBuilder.mapCodec(i -&gt; i.group(
+      Settings.intSetting("level", 0, 4, 1).forGetter(JumpBoostAbility::level)
+  ).apply(i, JumpBoostAbility::new));
+
+  public static final DeferredRegister&lt;AbilityType&lt;?&gt;&gt; TYPES =
+      DeferredRegister.create(BtmAbilities.REGISTRY_KEY, "mymod");
+  public static final DeferredHolder&lt;AbilityType&lt;?&gt;, AbilityType&lt;JumpBoostAbility&gt;&gt; TYPE =
+      TYPES.register("jump_boost", () -&gt; new AbilityType&lt;&gt;(CODEC)); // TYPES.register(modEventBus)
+
+  @Override public AbilityType&lt;?&gt; type() { return TYPE.get(); }
+  @Override public void tick(ServerPlayer p) {
+    p.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, level, true, false));
+  }
+  @Override public Component describe() { return Component.literal("Jump boost " + (level + 1)); }
+}</code></pre></figure>
+  <p><code>apply</code> gets an id unique to the slot, set and ability: use it for attribute modifiers so two copies don't clash.</p>
+  <p>Declare settings with the public helpers in <code>com.plaguegiver132.btm.power.ability.Settings</code>, as above, so <a href="#make-tree">skill trees</a> can upgrade them. Trees upgrade a setting by encoding the ability to JSON, changing the number and decoding it again, and DFU's <code>optionalFieldOf(name, default)</code> leaves out values equal to the default; these helpers always write the value, and their range error names the setting. A node naming a setting your codec doesn't write is a load error.</p>
+  <figure class="code" data-file="Settings helpers"><pre><code data-lang="java">Settings.intSetting("cooldown", 0, 6000, 40)  // name, min, max, default
+Settings.floatSetting("power", 0.1f, 5f, 1.2f)
+Settings.colorSetting("color", 0x3FA9FF)       // "#RRGGBB" in JSON</code></pre></figure>
+</section>
+
+<section class="sec" id="limits" data-name="Known limits">
+  <header><h2>Known limits</h2><p>Things that don't work yet, or work in a surprising way.</p></header>
+  <ul class="ticks dot">
+    <li><span>Cooldowns reset on death and relog.</span></li>
+    <li><span>A fire resistance potion drunk while Ember Soul is on merges into it, and ends when you unequip the Pyromancer.</span></li>
+    <li><span>Revoking a power whose advancement also unlocks a planet keeps the advancement, so the power comes back at next login.</span></li>
+    <li><span>The ability keys can clash with other mods. Rebind them in Controls.</span></li>
+  </ul>
+</section>
+</div>
+
+<footer class="foot wrapx">
+  <div class="in">
+    <div><b>Beyond The Multiverse</b> · documentation for the current development build (Stage 2: powers and skill trees).</div>
+    <div>Build with <code>./gradlew build</code>; run the tests with <code>./gradlew runGameTestServer</code>.</div>
+  </div>
+</footer>
+</main>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ICON = {"ab": {"fireball": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR42mNgoAcw4WH6b8LD9J9szf+rpP7/r5L6j80gRnwaGRgYGE7nSaCIn9zzgSHn2g+GM1/+MTIwMDCw4NIM1xhpjCJnznCWYQrDB4acaz/+n/nyj5GJKH+oVkMwFsBEaQCzYHP+FC0OhpN7PjCYuwhABG+3Em8A3K8uAhBDGM5iBOKmB38IG4BsCDLY9OAPw65vf7DHggkP0383LhashuRc+wEXg2lGMQCm2U+BBe5UdICskaAXYE7FpxmeErE5HdmfREcjMTZiTbZVYmxk5zYA1zxmGeD8LJUAAAAASUVORK5CYII=", "flame_dash": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwUlEQVR42mNgGPKAkYGBgeGEGdd/mIC5iwBCsu0ZI1VtM+Fh+m/Cw/SfLA0mPEz//1dJ/f9fJfUfWZwFXQMyf4oWBwMDAwNDzrUf/0/nSTAwRBozMDAwMJxmOMtwcs8HhpxrP/4zImty40KY56fAghomUM0MqtUMDLdbGRiWn2UwnfSCgQWbJvTAhAPVagZ0FxLvAmRXLId7gYGRyDBgOJ0ngWI7zACSYuGEGdf/E2ZcKLHASEoigmk68+UfI8PwAQB7m1EpBTfjGwAAAABJRU5ErkJggg==", "inferno_ring": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPElEQVR42qWTMW7CQBBFn1cuUOSCEtHT0MYEpXcX0aTjDhYHgNoXiLgDJ6CjB2S7QnLjC1C6cOHKk8LazS52FEV8yc165u/s/3/AQhgoCQMlj2eXt5feuYZvF+7nIwDiojHF6WYCwJ6KuGgkq1tvkEBjGY1Jo/5Ny2gMxR17kqxuPb9XBLB+hdnOZSgTUnIArqfKTOrr8U2hbi4Tl2C2g3UCh5xlNDYkRiTZTkVuK5HmInJbiRZUf/Y/2U5/RDXN26nT/KiBQ2IRqLhoeAYqq1tv8XX/d2O6mRAGStQzt+/no4cclAnMdqRnWLwfHR3S84fjzvVUERcNnk5gLwNDNpadjfrJTpCup6ojOeSd3wNB4pBjpxDAz+rWM9kvOuYucZ+D7zYBsnfBXpAwUGKmAWyH9LL9id9WeGjdvwGRl7x2BSRItgAAAABJRU5ErkJggg==", "meteor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABFklEQVR42p2SsWrCUBiFv4Q7SCno6OiQpV21ZHCVjsVN+ggB8QWc8wKl4NIX6OooWTME7SJBFwcn6dAhBQkOQTtIbnO917R6pguX75z/5z9wpVq39gFAXAs/3gggO4hLEwGO8FHiskRd1n8Tnxq/Bv3FDoDZdm+Jc/DrfcVoPF5nElZWKCbmcjs1+Y6CxGgocng6qGufUZAoJuN1xiTNZDqArVHPTbzYwYsd3E5NST6FtSt4sQPDbwDmqw34TVw+Si9km8Yf+VUA2r1l6f7aCiO/yny1kWBR/cVOGx/Anm331sPLp5IIEL7f/QkrE0RBQthNJdjuLQm7KVGQMB3UjWdWmpiXp3i24dsXk1QtTmmVTSnnwFw/36h10LYKqd8AAAAASUVORK5CYII=", "ember_soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR42mNgoBAwMjAwMPy/7PufUXczowkP039kyTNf/jEyMDAw4BKHGwBTNEWLA8X0nGs/GBgYGBiwiZ8+7s3AqLuZkRGXZkIg59oPhjNf/jEyEVJoPtcZrzxeA8xdBAi6hIkY5+IziAkWqrAAI0YTzP+EXRBpzMCgWk2cF7C5ApuLkG3HcAHMELjz0WxH14wTmPAw/f9/2ff//x8nIPiy73/01IiRErEZgiv5YgX/L/v+Z6AXoKplAFiAWvnfDVfdAAAAAElFTkSuQmCC", "lightning_bolt": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAi0lEQVR42mNgIAJwiJn8hwEOMZP/yHJMxGj+/vI0AwMDA8P+jwykAWSb933AtJ0qmpkodTbeMIBp9lIzhRuM7hJGXLbjs9lLzZThx6szjBguIFUzigHkaMbwArr/tt06jVczwWjc94Fw/OOMRmTbCUbjvg///5Pib6Kdj8vpWC2ECRLSTLQL8NqGBABzjocdmjaLqAAAAABJRU5ErkJggg==", "chain_lightning": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArElEQVR42mNgoBAw4pPkEDP5D2P/eHWGkSQDOMRM/qcfOg3nz7QzxWoIEyEnTlDHL89EjO0kGQDTDLO54Cb2MMHp7/wb/+Eg/8Z/OB9G4zWEQ8wERTOHmMl/ZDFkcZxeQHYyuljBTcKBiuINmE0wMWTvYHgF5lzkMEBWhCwPw3B5dBtwBRayBTADWLBFG65Uhy2cWEjJOD9enWGcaWeKmT+QvUAwseALfXI0AwDokcylPY/skwAAAABJRU5ErkJggg==", "thunder_leap": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvklEQVR42mNgwAM4xEz+c4iZ/GcgB3CImfyHAZINQdZMyBBGbJq33TqN1WAvNVOGH6/OoOhhIlYzAwMDw7ZbpxnQXcJErGZchjCiu4CYMEL2BiOuQNx26zTDxhcIsZl2mP7HCANywMAbwEhqAKIHJCNMc/ohRBROUGdgKLgJCTgGBgaG7y9PMxTcZECR5xSHBios2ebfgGBYBkJ2EbJY/o3/cPUcYib/McIA2SXoBiHLoYQBuv+xORnZS8jhAAC5S4Wvryox5gAAAABJRU5ErkJggg==", "storm_shield": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAp0lEQVR42mNkYGBg4BAz+c9ABvjx6gwjI4eYyf/0Q6fJ0c8w086UgQXG2b+ZNM2OvhCaiRjFE1JxyzFRoploFxTMJtMAQrbjNQBZ84RU3IYx/Xh1hnGmnSk8VHHZjOwNR19IFP54dYaRESYISw/I0QkzCJdmFC9gcwkhzRhhgMsQXJoJBiK+6MMLOMRM/uff+P9frxuC82/8/09yhoMZQpZmZEMIaQYAUnBVXbNdlakAAAAASUVORK5CYII=", "static_charge": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR42mNgoBbIv/H/P9lqcWnmEDP5zyFm8p8sCznETP7n3/j/P//Gf5yGMDAwMDDh0szAwMDgLwHByGIEDeAQM/mffug0hsL0Q6cZ8LkExc8w58MAzBv4wgTu530fIBgdwMTRw4SJgZqAIi+ge4VDzATubGQxdPWM+KJx2y1IbHipmTIwMDAw/Hh1BkM9CzYDfrw6w8ghZvJ/4wtUMZLzAS4/k5JvqJL58AIAz2umY5ka5dYAAAAASUVORK5CYII=", "void_step": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsUlEQVR42mNgoDfgYZb4T54kVH52zP//yOqYkCWf3H+O0xCYPF6T0U3HpkaL2wtTDQ+zxP8PjyCSHx5hNwRZDbJFTAwMDAxf/r5glFGUZGBgYGCw0vRGCQ9shvWv92ZA8S42008sQKWRvYDiVWTNyF5AdwEPswSGGgYGBgYmmPMLA7eiOPPL3xeMyDQDAwOGGoIBhE0duhoWpED83x/5nGBKxOsKrHFMihpCSZlYNfQFAG4ppOukq+/zAAAAAElFTkSuQmCC", "void_lance": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhUlEQVR42mNkIBHwMEv8h7G//H3BSLTGEwv+/+dhlvh/YsF/OOZhlvjPSIrNe+Y+Z2BgYGDQcGJguLEPIs5Eqhc0nFBpJlJth9lMtAuQNSdle6NodkmWJKwZFmBa3F4ogXdiwf//ZGsmys+jmumlmYGBgSFBYwv5mpFT4rypW+Gpi5RsCgDQMsqYL85EOwAAAABJRU5ErkJggg==", "gravity_well": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR42t2SoQrCUBSGv4uLgk12QQSDYLHZbLJmncHsXsDqA1h9Ac0LrtrEZvMBhAVhCBs2YXXMIPdy75jBqD/ccs7/n3Pufw78D5oNt/wUV68uLxTJ72+J4oC8yIQp9vtbTY7iAMDiOFWS2el+SwHo9CQAihfFQamKCFVgPJpao83W0O62AHgkT64ne3RvIcmLTIhmwy0381QnlqHkfku1WOGRPOn0JFWuAzD0DGb4nfnaxOMutRKDif2F/coWni8Hojh4T5AXmfAWsjRM0kLTRAXTdFF3C9XV1a22Gv/qeD7FfxQvYUdkoSZT2gIAAAAASUVORK5CYII=", "shadow_cloak": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR42mNgwAN4mCX+8zBL/MenhgmfxhDVOQxyHEZ4DWLBpjlEdQ6KmByHEQMDAwPDox/n/n/5+4IRpwuwaUY3CN0lTAwUAkZctq+4FYOiUInTCs5+9OMcA8wrWF2ArpmBgYHh3vdjxMcCAwMDw4sH77GyiTZAQkEQKxvDgASNLf8ZGBgYvvx9wbjmdgoDAwMDQ4TaEgyFsDBA9j/eQISBU4+nYYgRDER8mrGGAaEEhC1BwbzOxMDAwECKZhiAhRcTodxGKFlTlJRDVOcwAAC8UE+JsTNbngAAAABJRU5ErkJggg==", "abyssal_sight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxklEQVR42mNgGGjAiE2Qh1niPzbxL39fMBI0gIdZ4n+I6hystq25nYJhCBM+zRkV3gwZFd5wfojqHAzXMWLTDNPkkCTIwMDAwHBg3nsGBgYGhhkdWzFcwoTL2RpO2NnoLmHC5mxcAJt3WBgYGBhOPZ6GUMTgjTfakNUyMDAwMH35+4Lx0Y9zcIGkbNwGIMs9+nGO4cvfF4xMsPhFNoSBgYHhxj7sbGTNGOmAh1nivxyHEZw/b+pWnDbjTUjIhuCymWpJeeABAJz3YJR1z7bLAAAAAElFTkSuQmCC", "flight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAv0lEQVR42s3SsRWCMBAG4D88hogbxC0uVI5gYeEEjkDBcwILJ7BwBJ8Fpqa0EDYQpohV8JIAT6i87nL57vKSAAtCKrJSkQUAMRcCwLt+AABWa410Cay7by1dCs2zG28wBTmO7mAOLA5btI0RKce/wKp6eTXB8RTk+HYp0DZGAEAiFdnS+DgjHR03nOwiCRcy0shPVw9vdnmf8+lRgyHMI8Reg4y0t9lhN30IR88nFdnzvbU83x/LPp/138fy/4sP7MJ5E8Rt51MAAAAASUVORK5CYII=", "strength": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mNgGFRAW4jrv7YQ1398bHTAiKx5XYorAwMDA0PQnN0MuNhX331jRDaACd3E8+fv4GWju4QJWZCQZphLMLyA7HxkjdiAoaEKildY0J3ffPY+Vo21xopYLWBBV4jNmbAAhBmC14CFO87idQHeaMSlCBlcevmRYeOTd/AwYERPSP4yQngNQNaMYQAhlzSfvY+RkFhwOZNYwILLmXQDAM1CXWya/D4jAAAAAElFTkSuQmCC", "speed": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmElEQVR42mNgGPKAEZcEl4bcf2zi3248QtHDgs/0Ldf3MTAwMDBsuHuEgYGBgWGOTx2GGhYGBgaGVf8vwW0LY9RDsQGm+diZc1gtYcGmiRTAgmw7IcO0GgIYrjVs+I8cFiyk2q7VEMDAwMDAcK1hw/9vNx4xYoQBsV5K2dLEMMen7j/eaITZhgtca9iAPxZeHLhB/YQ0DAEAFGg5Wj+8MaAAAAAASUVORK5CYII=", "damage_resistance": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR42mNgGGjACGOIyOj9J0XjmyeXGBkYGBhYkAWv37iIVXF932oU/qpZLXA2C7rivafuo/APHTmDwr924RwKnwmfM53NFBkai0LxeoUJn2YYwGcITgOQvYIeBlhjARYT129cRNGMHAbXLpxjuHJqGzwGCIYBMYAJPW41NfRR/I/PdqwuwGYILs04vQAzBOZ/XJoJAhEZvf+kJnH6AwCQN0ydevb1gQAAAABJRU5ErkJggg==", "night_vision": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR42mNgoBb4/+vEf2qqox9gxCbIJ2SA1Zmf3l1gxGsATOOVa+ex2qajZYhhEAuyZpjGuC/TsRpw5dp5hi07LjNUFMX9hxnCiEvznV3nGN50bGFgYGBgEKnwYVBxM2JgYGBgCDtiw8DAwMBQURTH8OndBUYmbDbBNN869ZyBgYGB4U3HFoY7u85hdRULNkGYbWpmkhguwBmIxIQBuvNxxkJH3yKsBlQUxWHEAsXpgLqAmIxC9cwEADW9XprCAtuoAAAAAElFTkSuQmCC", "leap": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR42mNgwAPM1Nj+m6mx/WcgB5ipsf3//23V///XHEg3BFnz/2sO/x8tEMFpCBM2zScvLGFgeDANRXxNFR8DNkOYiNGMzxAmYjXDQJYdC4ohjMgGoCs+ucGK4fGpKwwhbZ9QxE/d+gXXx4JNEJuB6PI4A5FUgGLA/zc9BOMbXQ2KAYwiJYyEDEBXw4TP9oV9pwi6gomQ7fuOfMPrCrxhMO3QH4Zph/4wkBpO9AUA0UJiggHhzB0AAAAASUVORK5CYII=", "energy_blast": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR42t2SPw6CMBTGf5gOzI0TAyvXMJzFhKHhBB4DHUwcPUfDNVgZnAyzWx1KoZJWSNz8xvf6/XmvDzZAZalRWWpCPbFGBKhzOVYGA3B5vJJVAZWlps4lRTnXzkg6bYWciFgln+62+LwBUNBSazmJ7L4O78gA+2PwSVSgKGdXPwHV4WOs6A46beNSLRrXdtxDJIGbfytENL6fYpGs6YfpK5OYuy/i0PQDm+/AOfnwiQ5JyD3kxK83/8d4AyPZT6p1olgUAAAAAElFTkSuQmCC", "short_teleport": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABCUlEQVR42q1TOw7CMAx1qk7kApyAIUhISEwwsJBegI2pS29QLgEcgomNsRJqWcvEAhIMHAD1AmU1Q+UQJaYsWIrUuH4vfv4IaDElNdL3vS4EFyPagPFoY3zbc8oSCQ68XuRwe1wN0CWySQQHBgBY7iIvMyJySQw4SxCzBFFJjUpqfB7QHPIpqXE1vSDJDL4V8LjPvbvti0cbUFJjqKRGOx1KvdMFGE8+MkiaW5eAmLjAU9m8eipzQ2z/b5UAAPCqmkw4o0IGbr9J76v6kHBGsgMaENI/nPvB40kEdnvtmoX3uhDbc4qUxWzu99/VzU6ikhrdibPv/d7Ae52dRK4m3/bg5zL92sS/2BsJk5nAKSDW8AAAAABJRU5ErkJggg=="}, "pw": {"pyromancer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR42mNgoDUw4WH6b8LD9J9szSfMuP6fMOPCaQgLIUPMXQQgjGsvsMoz4bN9ihYHA0OkMQMDAwODGxcLAzZXMOHS7MbFArFdtRqvC3G6wE+BBS8fpwEotkOdD6fxBSKy/3DZ5sbFwsDA8Oc/AwMDw5kv/xjhLoDZOkWLA6oICpD8b+4iADd4ihYH3EIWZFvNXQQYGPZ8QHU+VlfgCgM8foWB1hQR/IEITzi4EhWaJUxEp2skjciW4DYAOQGpVjMwLD+LVRkjtmgkBsCiEQCabjKdL4aeVgAAAABJRU5ErkJggg==", "stormcaller": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvklEQVR42mNgIAA4xEz+c4iZ/Mclz4hPIwMDA0P6odMMDAwMDDPtTBkYGBgYfrw6w0jQAA4xk/8wjehgpp0piiFMpDgX3XUMDAwMLOi27t+MUAhjO/oi2DA1t7pN//94dYaREaZZrfQ0A6ngVrcpqhfIAUQZMCEVgnEa8OPVGcZb3aY4NTMwMDAUzCYiHaDHwLZbkHDxUsNuODwQcUUVzAAY8FIzxUhITJRoJioP7Pvwn6jEhdUAsjXjClSaAABHw1ZCxD6HaAAAAABJRU5ErkJggg==", "voidwalker": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIklEQVR42p1TLU/EQBB9u63sD6ipvOTwpALcCUztmfMnLsUg7yfgDkODuPALzq4hBFfTNBgMyTlOXH9ABaYpAmZvdtqFhJdssjuz781HZhRGEAVxP2Zvu0ZJmxojbhZHAEBZGwBAdSgAAB+frwMhxclElChrY0VIiES0JJe1sZEJl+cZ0iS37/lka7MNfVHo/nhvfvwY+ABAR0Hczydbx8jxcPstsFpnjn2zOCIK4l5LxTTJ7SHfdOaK8nJC6VitM0xnwMXZKSK/S2jZLAC4uTJeQprk9p8jwNPy9UOSByWMEe6eMry/nGxvz3CGTLddo2jC+AfKhJfDybv9Em3XqNAXmcqoDgWq6+L3JrZdo3b7pXfyJPgo/7lMcge8y/Tfdf4CPVyS2WBCysIAAAAASUVORK5CYII="}};
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rows = (id, data) => { $(id).innerHTML = data.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join(''); };
+
+// recipe grid
+const item = {Q: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiklEQVR42mNgGNQgOy70P0Wa/////5+QIUyEDGrsaMfrEiZctk9ZuIrh7fO7BL1F0AU3zp/EMBjZECZcJmOzHZs4Ey6T8YHI8AC4WiZ8NiI7HxdgQTeZgYGBpLjHGohTF61mrK+oZNAwNCfoKhaYBgYGhv9QF2ANC2Sx5Ss3wPQwMJKTdGGaBwcAANHNTZKHWt00AAAAAElFTkSuQmCC', 'Quartz'], I: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGAWM6ALGFrb/CWk6e+IwI1YJYwvb/x+/fCMKwyxiQda8b89Ohhu37hJ09sHDR+FsFlI1w0B4ZDQDAwPDfyaYACmakQELNmeRFQvEhD7RsTEKSAMA4ktH4K9Mut0AAAAASUVORK5CYII=', 'Iron ingot'], D: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApklEQVR42mNgGGjAiC7A7eXxH5+Gr9t2MOI0gNvL4/+XrdsZtjJ8Z2BgYGCY9fwRhgEXDx1jeLNoFdwgFmyasWlEBiJxYQwMDAz/v27bwchCqmZ0Q5hgAsRq1rezQuEzwQIm3DuIKJsvHjrGwMDAAA8HJuTQ3ZtSQJJmuAuIMQSbZgwDcBmCSzNewO3l8d/v2Y3/8ivm/ZdfMe8/oQSG0xCyNA4tAAD7amchyrhKAQAAAABJRU5ErkJggg==', 'Diamond'], B: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR42mNgGAhQZcPwv8qG4T/Zmj8tMP7//4YX6YZQR/OnFQNl86izh7WzqZJBKAEAD5t4XeMDlusAAAAASUVORK5CYII=', 'Blaze rod']};
+$('cgrid').innerHTML = 'QIQIDIQBQ'.split('').map(k => `<div class="slot" title="${item[k][1]}"><img class="px" src="${item[k][0]}" alt=""></div>`).join('');
+
+// powers: [key, name, description, stats[[label, value]], passive?]
+const powers = [
+  {id: 'pyromancer', name: 'Pyromancer', c: '#ff8a3d', c2: '#ffc070', tag: 'Fire, embers and meteors', unlock: 'Set foot on Ember Prime (advancement <code>btm:ember/kindled</code>).', ab: [
+    ['R', 'Fireball', 'fireball', 'A blazing orb from your hand that bursts on impact for 6 damage in a 2.5-block blast and sets foes alight.', [['Damage', '6'], ['Blast', '2.5 blocks'], ['Cooldown', '2 s']]],
+    ['B', 'Flame Dash', 'flame_dash', 'Dash 8 blocks forward, leaving a burning trail that ignites anything that crosses it.', [['Distance', '8 blocks'], ['Cooldown', '5 s']]],
+    ['Z', 'Inferno Ring', 'inferno_ring', 'A ring of fire rushes out 6 blocks, dealing 5 damage, burning and throwing foes.', [['Damage', '5'], ['Radius', '6 blocks'], ['Cooldown', '12 s']]],
+    ['N', 'Meteor', 'meteor', 'Mark the ground under the crosshair (up to 30 blocks); a meteor lands a second later for 10 damage in a 4-block shockwave.', [['Damage', '10'], ['Range', '30 blocks'], ['Cooldown', '20 s']]],
+    ['', 'Ember Soul', 'ember_soul', 'Immune to fire and lava, melee attackers catch fire, embers trail you while sprinting.', [], 1]]},
+  {id: 'stormcaller', name: 'Stormcaller', c: '#6fd9ff', c2: '#e2fbff', tag: 'Lightning, leaps and shields', unlock: 'Kill any mob (vanilla "Monster Hunter").', note: 'Not vanilla lightning: no fire, no charged creepers or pig conversion, no burnt drops.', ab: [
+    ['R', 'Lightning Bolt', 'lightning_bolt', 'A branching bolt from the sky onto what you aim at, up to 32 blocks, for 7 damage, with a second flickering strike.', [['Damage', '7'], ['Range', '32 blocks'], ['Cooldown', '3 s']]],
+    ['B', 'Chain Lightning', 'chain_lightning', 'An arc from your hand to a mob near your crosshair, then jumping through up to 4 more, 5 damage each.', [['Damage', '5 each'], ['Jumps', '4'], ['Cooldown', '6 s']]],
+    ['Z', 'Thunder Leap', 'thunder_leap', 'Leap up and forward with no fall damage and land in a crackling shockwave: 6 damage and knockback in 4 blocks.', [['Damage', '6'], ['Radius', '4 blocks'], ['Cooldown', '8 s']]],
+    ['N', 'Storm Shield', 'storm_shield', '6 absorption hearts for 6 s with orbiting sparks; melee attackers get zapped.', [['Shield', '6 hearts'], ['Lasts', '6 s'], ['Cooldown', '15 s']]],
+    ['', 'Static Charge', 'static_charge', '20% faster, and every 6th melee hit discharges for +4 damage.', [], 1]]},
+  {id: 'voidwalker', name: 'Voidwalker', c: '#b48cff', c2: '#dcc8ff', tag: 'Rifts, beams and shadows', unlock: 'Enter the Nether.', ab: [
+    ['R', 'Void Step', 'void_step', 'Step up to 12 blocks toward the crosshair, tearing a rift at both ends.', [['Distance', '12 blocks'], ['Cooldown', '3 s']]],
+    ['B', 'Void Lance', 'void_lance', 'A dark violet beam 24 blocks long that pierces every mob in its path for 8 damage, stopping at blocks.', [['Damage', '8'], ['Length', '24 blocks'], ['Cooldown', '5 s']]],
+    ['Z', 'Gravity Well', 'gravity_well', 'A singularity at the crosshair drags mobs within 8 blocks in for 3 s, then collapses for 6 damage.', [['Damage', '6'], ['Pull', '8 blocks'], ['Cooldown', '14 s']]],
+    ['N', 'Shadow Cloak', 'shadow_cloak', '5 s invisible and 30% faster; mobs hunting you lose track. Attacking ends it.', [['Lasts', '5 s'], ['Speed', '+30%'], ['Cooldown', '18 s']]],
+    ['', 'Abyssal Sight', 'abyssal_sight', 'Night vision, and mobs within 16 blocks that are hunting you get a violet outline only you see.', [], 1]]}
+];
+const PASSIVE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXElEQVR42mNkYGBgYOYSe82ABP5+eyWKTYwRJlj5dYoIAwMDQzt3zhuYAgwxZi6x1zX/V/1n5hJ7jczGJsbEgAbauXPeVH6dIoJsAwxgKIYphDkBGZDkZkZSQgMAvdZCFxhrHqoAAAAASUVORK5CYII=';
+$('ptabs').innerHTML = powers.map((p, i) => `<button type="button" role="tab" class="ptab" id="tab-${p.id}" aria-controls="panel-${p.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--c:${p.c};--c2:${p.c2}"><img class="px" src="${ICON.pw[p.id]}" alt=""><span><b>${p.name}</b><span>${p.tag}</span></span></button>`).join('');
+$('ppanels').innerHTML = powers.map((p, i) => `<article class="pw" role="tabpanel" id="panel-${p.id}" aria-labelledby="tab-${p.id}" tabindex="0" style="--c:${p.c};--c2:${p.c2}"${i ? ' hidden' : ''}>
+  <div class="pw-head"><div class="pw-ic"><img class="px" src="${ICON.pw[p.id]}" alt=""></div><div><h3>${p.name}</h3><p class="tag">${p.tag}</p></div>
+  <div class="unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 017.6-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>Unlock:</b> ${p.unlock}</p></div></div>
+  <ul class="abl">${p.ab.map(a => `<li><div class="ic"><img class="px" src="${ICON.ab[a[2]]}" alt=""></div><h4>${a[5] ? `<span class="always"><img class="px" src="${PASSIVE}" alt="">Always on</span>` : `<kbd>${a[0]}</kbd>`}${a[1]}</h4><p>${a[3]}</p>${a[4].length ? `<dl class="stats">${a[4].map(s => `<div class="${s[0] === 'Cooldown' ? 'cd' : ''}"><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl>` : ''}</li>`).join('')}</ul>
+  ${p.note ? `<p class="pw-note">${p.note}</p>` : ''}</article>`).join('');
+const tabs = [...document.querySelectorAll('.ptab')];
+const pick = (t, focus) => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(t));
+  t.addEventListener('keydown', e => {
+    const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
+  });
+});
+
+// keys
+const keys = [
+  ['Device and screens', [['V', 'Open the device from the Curios wrist slot'], ['K', 'Powers screen: Loadout, Skill tree, Codex']]],
+  ['Abilities', [['R', 'Ability 1'], ['B', 'Ability 2'], ['Z', 'Ability 3'], ['N', 'Ability 4'], ['M', 'Ability 5']]],
+  ['Switching', [['Y', 'Next equipped power'], ['H', 'Next ability set of the selected power']]]];
+$('keys').innerHTML = keys.map(g => `<div class="card"><h3>${g[0]}</h3><ul>${g[1].map(k => `<li><kbd>${k[0]}</kbd><span>${k[1]}</span></li>`).join('')}</ul></div>`).join('');
+
+rows('t-uni', [
+  ['<code>number</code>', 'yes', 'Label on the device. Sorts as text, so zero-pad it (<code>"002"</code>, not <code>"2"</code>).'],
+  ['<code>name</code>', 'yes', 'Translation key for the universe name.'],
+  ['<code>dimensions</code>', 'yes', 'Dimension ids this universe owns, in the order the device lists them.'],
+  ['<code>powers</code>', 'no', 'Power ids found here, only for "Powers found X/Y". Powers work everywhere.']]);
+rows('t-planet', [
+  ['<code>name</code>', '<code>dimension.&lt;ns&gt;.&lt;path&gt;</code>', 'Translation key. Untranslated, the device shows the dimension id.'],
+  ['<code>description</code>', 'none', 'Translation key.'],
+  ['<code>gravity</code>', '<code>1.0</code>', 'Gravity multiplier, above 0.'],
+  ['<code>breathable</code>', '<code>true</code>', '<code>false</code>: the device shows "No air", and players there run out of air without breathing gear.'],
+  ['<code>landing</code>', 'server spawn x/z', 'Where travel arrives. <code>y</code> is feet height; leave it out to search for ground.'],
+  ['<code>lock</code>', 'none', 'Advancement id. The planet is hidden until the player has it. A missing advancement keeps it locked and logs a WARN.'],
+  ['<code>hologram</code>', '<code>btm:textures/hologram/planet/default.png</code>', 'Texture for the planet\'s cube on the device.']]);
+rows('t-tex', [['up', '(16,0)–(32,16)', 'bottom edge is north'], ['down', '(32,0)–(48,16)', ''], ['east', '(0,16)–(16,32)', 'top row is the cube top'], ['north', '(16,16)–(32,32)', ''], ['west', '(32,16)–(48,32)', ''], ['south', '(48,16)–(64,32)', ''], ['frame', '(0,32)–(16,48)', 'glowing shell on all faces, keep'], ['ring', '(40,40)–(64,64)', 'circle under the cube, keep']]);
+$('uni-rules').innerHTML = [
+  'A dimension belongs to exactly one universe. If two list it, the universe whose id sorts first keeps it, and the log shows an ERROR.',
+  'Dimensions no universe lists join Universe-001 (<code>btm:base</code>).',
+  'A universe listing a dimension that doesn\'t exist logs a WARN and skips it. A universe with no planet the player can see is hidden.',
+  'A malformed universe or planet file stops the world loading, and the log names the file and its pack. Misspelled fields are ignored without a warning.',
+  'Changes need a world restart. <code>/reload</code> isn\'t enough, and a new dimension only exists after a restart.',
+  'To start your own pack, copy <code>examples/starter_pack</code>: one universe, planet, power, skill tree and quest, with a README that says what to change.',
+  'To try the example, copy <code>examples/test_pack</code> into <code>saves/&lt;world&gt;/datapacks/</code> (and into <code>resourcepacks/</code> for names) and restart the world.'
+].map(t => '<li><span>' + t + '</span></li>').join('');
+rows('t-power', [
+  ['<code>name</code>', 'yes', 'Translation key.'],
+  ['<code>description</code>', 'no', 'Translation key.'],
+  ['<code>icon</code>', 'no', '16×16 texture id from a resource pack. Default <code>btm:textures/power/default.png</code>.'],
+  ['<code>unlock</code>', 'no', 'Advancement id; earning it unlocks the power. Any trigger works. Without it the power comes only from <a href="#find-power">cores, quests</a> or commands; an advancement that doesn\'t exist logs a WARN and means the same.'],
+  ['<code>hint</code>', 'no', 'Translation key for the Codex\'s "How to unlock" line. Default: the <code>unlock</code> advancement\'s description, else "Hidden".'],
+  ['<code>abilities</code>', 'this or sets', '1 to 5 abilities in key order. Each has <code>"type"</code>, its settings, and an optional <code>"icon"</code>.'],
+  ['<code>ability_sets</code>', 'this or abilities', 'One or more <code>{"name": key, "abilities": [1–5]}</code>. <kbd>H</kbd> cycles them.']]);
+rows('t-quest', [
+  ['<code>steps</code>', 'required, 1–32', 'The steps, done in order. Finishing the last one unlocks the power.'],
+  ['<code>text</code>', 'required', 'Translation key for what to do.'],
+  ['<code>count</code>', '<code>1</code>', '1–10000: how many times the criterion must be met.'],
+  ['<code>criterion</code>', 'required', 'Exactly an advancement criterion: <code>trigger</code> and <code>conditions</code>. Vanilla, btm and other mods\' triggers all work.']]);
+$('quest-rules').innerHTML = [
+  'Only the current step counts: strays killed before arriving in the frost world don\'t.',
+  '<code>count</code> counts how often the criterion fires, not items: for "collect 10 ice", put the amount in the <code>minecraft:inventory_changed</code> conditions and leave <code>count</code> out.',
+  'For "travel to a place", use <code>minecraft:location</code> as above: it also counts for a player who is already there, which <code>minecraft:changed_dimension</code> does not.',
+  'Each count shows above the hotbar ("Frost Mage: Defeat strays 3/10"). A finished step plays a sound and shows the next one in chat. The Codex lists finished steps, the current one with its count, and "???" for later ones.',
+  'Progress is kept through death and relog. It is dropped when the power is unlocked in any way, so a revoked power\'s quest starts again.',
+  'If a quest is edited, players keep their step number and count; a count that is now enough finishes the step, and a step past the end finishes the quest.',
+  'A quest whose power doesn\'t exist logs a WARN and is ignored. Unknown fields are ignored.'
+].map(t => '<li><span>' + t + '</span></li>').join('');
+rows('t-tree', [
+  ['<code>currency</code>', '<code>"skill_points"</code>', '<code>"skill_points"</code> or <code>"xp_levels"</code>: what node <code>cost</code> is paid in, for the whole tree.'],
+  ['<code>mastery</code>', 'none', 'The power\'s level and XP bar (table below). Needed for any node <code>mastery</code> above 0.'],
+  ['<code>points_from</code>', '<code>[]</code>', '<code>{"advancement": id, "points": 1–100}</code>: skill points while the player has that advancement, also if it was earned before the tree existed. Missing advancement: WARN.'],
+  ['<code>nodes</code>', 'required, 1–64', 'The nodes.']]);
+rows('t-node', [
+  ['<code>id</code>', 'required', 'Unique in the tree, <code>[a-z0-9_]+</code>. Saved in player data, so keep it once players have it.'],
+  ['<code>name</code>', 'from the effect', 'Translation key. Default like "Fireball Damage", "Unlock Leap" or the passive\'s type name.'],
+  ['<code>description</code>', 'from the effect', 'Translation key.'],
+  ['<code>icon</code>', 'the ability\'s icon', 'Texture id. Default: the affected ability\'s icon, or the passive type\'s icon.'],
+  ['<code>x</code>, <code>y</code>', 'required', 'Grid position, whole numbers, may be negative. Only used for drawing.'],
+  ['<code>requires</code>', '<code>[]</code>', 'Node ids that must all be owned first. Must exist; no cycles.'],
+  ['<code>cost</code>', '<code>1</code>', '0–100, in the tree\'s currency.'],
+  ['<code>condition</code>', 'none', 'Advancement id needed before buying. Missing advancement: WARN, and the node can never be bought.'],
+  ['<code>mastery</code>', '<code>0</code>', 'Mastery level needed before buying, in both currencies. At most the tree\'s <code>max_level</code>.'],
+  ['<code>effect</code>', 'required', '<code>upgrade</code>, <code>unlock</code> or <code>passive</code> (see above).']]);
+rows('t-mastery', [
+  ['<code>max_level</code>', '20 (1–100)', 'Highest level.'],
+  ['<code>base_xp</code>', '50 (1–100000)', 'XP from level 0 to 1.'],
+  ['<code>growth</code>', '1.25 (1.0–3.0)', 'Each level needs this many times the XP of the one before.'],
+  ['<code>xp.use</code>', '1 (0–1000)', 'Each time an active ability of this power fires.'],
+  ['<code>xp.hit</code>', '2 (0–1000)', 'Each living target its abilities damage, once per use. Its passives\' own damage counts (Static Charge, Ember Soul, Storm Shield zap); melee boosted by a passive doesn\'t.'],
+  ['<code>xp.kill</code>', '10 (0–1000)', 'Each living target that dies within 5 s of this power damaging it (the last power to hit it gets it). Players only where PvP is on.'],
+  ['<code>xp.time</code>', '0 (0–1000)', 'XP per full minute the power is equipped, in any slot. For mostly passive powers.'],
+  ['<code>points_per_level</code>', '1 (0–10)', 'Skill points per level gained.']]);
+$('tree-rules').innerHTML = [
+  'Load errors: bad <code>set</code> or <code>ability</code> index, unknown <code>requires</code>, a cycle, a duplicate id, a missing or non-numeric setting, a node <code>mastery</code> without a tree <code>mastery</code> or above <code>max_level</code>, an active ability in a passive node, or upgrades that together go out of range. Unknown fields are ignored.',
+  'Buying needs the node\'s <code>requires</code>, <code>condition</code> and <code>mastery</code>, and enough points or levels. Buying and resetting are refused in combat. The server checks everything.',
+  'Player progress is kept per power, even if the power is revoked or the tree or its pack goes away; it comes back with the pack. A saved node that is no longer in its tree is dropped once and refunded.',
+  'Built-in trees never lock abilities the built-in powers already have.',
+  'The example pack\'s <code>frost_step.json</code> is an <code>xp_levels</code> tree with a mastery gate, <code>time</code> XP and an <code>unlock</code> node.'
+].map(t => '<li><span>' + t + '</span></li>').join('');
+
+// skill tree tab mock-up: the built-in Pyromancer tree; [id, name, x, y, requires, icon, state]
+const SPR = {node: 'iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA7klEQVR4AeyVMQrCMBSGS8TFQVBaL9AbCO49gC49iJPHcPIgXfQA3QVv0AvYouDgIoJ8D54EHEJo7JTCn4SXvO9PHoVnEusbTRZtCFnI5GsAON/XqSpbb1MfaR4zLDURAwJsNLuiU7WnQ+cjzWOGBRMTw4IAG7PlpgkhWDBhG1xs3c7VuI9sFusfA4IhJQaPugrJFJYyxUAifxqigbOwsUSxRM4KOA8M8xdNi9J5E98DyhzmBfbt5qvy1Uc2i7V5P6+ZdqD75ZiHEN0MJmwpEQsCbKh8Gj5nNY8ZFkx5AQMiwIbKp+FzVvOYYcFEHwAAAP//kDCJ9QAAAAZJREFUAwBFIWE8cK7J1wAAAABJRU5ErkJggg==', owned: 'iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA7UlEQVR4AeyVMQrCQBBFJZrGMkQRb+QBLLxAKgUrSwtLK0GrXMDCA3gjEQ0pbaIgb+GHBYtlyZoqgZ9ZZnbfzw6BiXrW0x+OnyFkIXu1AeD37ZRK53WS+kjniLBkYgxIUBhMl4W0OJSFj3SOCAsmJhELEhSOWVKFECyYsM0NcJLy671qInEUfwxUCBWNwWW/DcWrOWIagzr7h0Vn4Gxq16KuRc4OODe08xfNNzvnl/huELOdG9hfl80mcRPZLNbR5/UYaQKt8jIOIaYZTNimRSxIUJB8Bj57dY4IC6a5AS9EgoLkM/DZq3NEWDDRFwAA//9Kuac7AAAABklEQVQDAMEjYTwRETzVAAAAAElFTkSuQmCC', available: 'iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4AeyVIQ7CQBBFm5IaFKJQJIYLcATwXACNR3IEJB7NBfBwBC6AQVKoQGEaEvI2+XSTis2mm6o2+Z3NzO773UmTiSPr6fVHrxCykNHfAPDjnafS4pKnPtI5IiyZGAMSFMaDrJDO86zwkc4RYcHEJGZBgsJ0eypDCBZM2OYGOEn3w6ZsInEUawYqhIrGYHUNhas4YhqDKh1+1Rk4e9q1qGuRswPODe38RceZ80O8N4jZzg3sz5us90kT2SzW8ffzHGoC3XbLJISYZjBhmxaxIEFB8hn47NU5IiyY5ga8EAkKks/AZ6/OEWHBRD8AAAD//531qKkAAAAGSURBVAMAX4BfPNZ1UgYAAAAASUVORK5CYII=', dim: 'iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAn0lEQVR4AeyQMQqAMBAERaxsFV8jvsPCt1j4FgvfIb5GYpvKQibgkeYqz+4CC8sGZpMti+xUdbdYKEMWUgC46cdoIVhvSSogABz2NVgIFkxKSgwBYAILwYIJO/3AAqoxvEBbRnKfSKbQjE+kLSO5TyRTaMYn0paR/P+J7njO17HV7TC1UvvRwIIJO/0AQ8CFhWDB5J2pAEPAhYVgwUQPAAAA//96OSubAAAABklEQVQDAGxfy91wHuq0AAAAAElFTkSuQmCC', glow: 'iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAA5UlEQVR4AeyQsQ3CMBBFz54EutQMwSSUFIxCQckkDEGdDiaJybOUyDEuzvIplSN9xXG+/zt/L4Xn9g0nCxWi5Q8IKIhcLERWDt0AMQCanIwWIovMFLoC+YEBUJjkZaGYNbdF9gKNQDZS2OPoRgsxdA71JdgyTeuboXNovGFrcM35DqxpS+XtlapqqjH1SmvaUnl7paqaaky90pq2VN79K70f3NuJPH2QwXk5Xz9hUI2qMJFFZsyeGbDiDVnkUMytymHMGIEscijmVqU3g4FWIB8pFHOraI1MshdtgGxiwGghsshM9QMAAP//J4Wr9QAAAAZJREFUAwAm9mNaRxwUYAAAAABJRU5ErkJggg==', lock: 'iVBORw0KGgoAAAANSUhEUgAAAAcAAAAJCAYAAAD+WDajAAAAaklEQVR4AWyMsQ2AMAwEo0BFHUHPHNRswQAUTMM21MxBiYTICBTkLH2RKJFOtv8ce5de0/VvSYqdJ6TZrycIZnL7SbiNQxTMLJikqWFyvRf3nXMQzCybpIF2OiJVZFKhaiY5K0E1ybkS5A8AAP//zQbBewAAAAZJREFUAwCv/i91LkOBOQAAAABJRU5ErkJggg=='};
+const NODES = [
+  ['kindling', 'Kindling', 0, 0, '', 'fireball', 'owned'],
+  ['wide_burst', 'Wide Burst', -3, 1, 'kindling', 'fireball', 'node'],
+  ['rapid_fire', 'Rapid Fire', -3, 2, 'wide_burst', 'fireball', 'dim'],
+  ['long_dash', 'Long Dash', -1, 1, 'kindling', 'flame_dash', 'node'],
+  ['quick_dash', 'Quick Dash', -1, 2, 'long_dash', 'flame_dash', 'dim'],
+  ['ashwalker', 'Ashwalker', -1, 3, 'quick_dash', 'speed', 'dim'],
+  ['wide_ring', 'Wide Ring', 1, 1, 'kindling', 'inferno_ring', 'owned'],
+  ['searing_ring', 'Searing Ring', 1, 2, 'wide_ring', 'inferno_ring', 'owned'],
+  ['blaze_heart', 'Blaze Heart', 1, 3, 'searing_ring', 'damage_resistance', 'available'],
+  ['heavy_meteor', 'Heavy Meteor', 3, 1, 'kindling', 'meteor', 'owned'],
+  ['star_fall', 'Star Fall', 3, 2, 'heavy_meteor', 'meteor', 'gated']];
+const nx = n => 48 + (n[2] + 3) * 64, ny = n => 36 + n[3] * 70, byId = Object.fromEntries(NODES.map(n => [n[0], n]));
+const png = b => 'data:image/png;base64,' + b;
+const linkSvg = NODES.filter(n => n[4]).map(n => {
+  const p = byId[n[4]], mid = (ny(p) + ny(n)) / 2, d = `M${nx(p)} ${ny(p) + 24}V${mid}H${nx(n)}V${ny(n) - 24}`;
+  const c = p[6] === 'owned' && n[6] === 'owned' ? '#ffce5c' : '#2696d6';
+  return `<path d="${d}" fill="none" stroke="#030a16" stroke-opacity=".92" stroke-width="6"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`;
+}).join('');
+const nodeSvg = NODES.map(n => {
+  const x = nx(n) - 24, y = ny(n) - 24, s = n[6] === 'gated' ? 'node' : n[6];
+  return (n[6] === 'available' ? `<image class="px pulse" href="${png(SPR.glow)}" x="${x - 4}" y="${y - 4}" width="56" height="56"/>` : '')
+    + `<image class="px" href="${png(SPR[s])}" x="${x}" y="${y}" width="48" height="48"/>`
+    + `<image class="px" href="${ICON.ab[n[5]]}" x="${x + 8}" y="${y + 8}" width="32" height="32"${n[6] === 'dim' ? ' opacity=".45"' : ''}/>`
+    + (n[6] === 'gated' ? `<image class="px" href="${png(SPR.lock)}" x="${x + 30}" y="${y + 24}" width="14" height="18"/>` : '');
+}).join('');
+const card = [['Star Fall', '#ffffff', 15, 600], ['Meteor Radius 4 → 6', '#b5efff', 13, 400], ['Cost: 3 skill points', '#9dbfca', 13, 400], ['Needs mastery 10', '#ffb35c', 13, 400], ['Requires: Heavy Meteor', '#9dbfca', 13, 400]];
+const sf = byId.star_fall, cx = nx(sf) + 34, cy = ny(sf) - 50;
+$('stm-svg').innerHTML = linkSvg + nodeSvg
+  + `<g transform="translate(${cx} ${cy})"><rect width="168" height="104" rx="6" fill="#03141d" fill-opacity=".95" stroke="#6fdcff" stroke-opacity=".85"/>`
+  + card.map((l, i) => `<text x="10" y="${22 + i * 19}" fill="${l[1]}" font-family="${i ? 'Inter' : 'Chakra Petch'},sans-serif" font-size="${l[2]}" font-weight="${l[3]}">${l[0]}</text>`).join('') + '</g>'
+  + `<path d="M${nx(sf) - 14} ${ny(sf) - 10}l0 16 4.5-4 3 6.5 2.6-1.2-3-6.4 6-.4z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>`;
+document.querySelectorAll('img[data-pw]').forEach(i => { i.src = ICON.pw[i.dataset.pw]; });
+
+// ability reference
+const AB = [
+  ['fireball', 'active', 'damage 6 (0–100), radius 2.5 (0.5–8), burn 4 (0–60), speed 1.3 (0.1–3.9), range 48 (1–128), cooldown 40', 'Exploding fire orb from the hand that ignites what it hits.'],
+  ['flame_dash', 'active', 'distance 8 (1–32), trail 40 (0–200), burn 3 (0–60), cooldown 100', 'Dash forward leaving a burning trail.'],
+  ['inferno_ring', 'active', 'radius 6 (1–16), damage 5, burn 4, launch 0.9 (0–3), expand 10 (1–40), cooldown 240', 'Expanding ring of fire that damages and throws.'],
+  ['meteor', 'active', 'range 30 (1–64), radius 4 (1–12), damage 10, burn 5, delay 20 (1–100), cooldown 400', 'Marks a target spot; a meteor lands after <code>delay</code>.'],
+  ['ember_soul', 'passive', 'burn 3 (0–60)', 'Fire and lava immunity, burns melee attackers, sprint embers.'],
+  ['lightning_bolt', 'active', 'range 32 (1–64), damage 7, radius 1.5 (0.5–8), cooldown 60', 'Bolt from the sky onto the aimed spot or mob.'],
+  ['chain_lightning', 'active', 'range 12 (1–48), angle 35 (1–90), hops 4 (0–16), hop_range 6 (1–24), damage 5, cooldown 120', 'Arc to the nearest mob within <code>angle</code>° of the crosshair, then hops.'],
+  ['thunder_leap', 'active', 'power 1.2 (0–4), lift 0.95 (0–3), radius 4 (1–12), damage 6, knockback 1 (0–4), cooldown 160', 'Leap with no fall damage, shockwave on landing.'],
+  ['storm_shield', 'active', 'duration 120 (1–1200), hearts 6 (2–40), zap 3, knockback 0.6 (0–4), cooldown 300', 'Absorption hearts; melee attackers get zapped.'],
+  ['static_charge', 'passive', 'speed 0.2 (0–5), hits 6 (1–100), damage 4', 'Faster movement; every Nth melee hit deals bonus damage.'],
+  ['void_step', 'active', 'distance 12 (1–64), cooldown 60', 'Short teleport toward the crosshair with rift effects.'],
+  ['void_lance', 'active', 'length 24 (1–64), damage 8, cooldown 100', 'Piercing beam that hits every mob along it until a block.'],
+  ['gravity_well', 'active', 'range 20 (1–48), duration 60 (1–400), pull_radius 8 (1–24), radius 3 (1–12), damage 6, cooldown 280', 'Singularity that pulls mobs in, then collapses.'],
+  ['shadow_cloak', 'active', 'duration 100 (1–1200), speed 0.3 (0–5), cooldown 360', 'Invisible and faster; hunting mobs lose you; attacking ends it.'],
+  ['abyssal_sight', 'passive', 'radius 16 (1–64)', 'Night vision and outlines on mobs hunting you.'],
+  ['flight', 'passive', 'speed 1.0 (0.1–5)', 'Double-tap jump to fly, like creative.'],
+  ['strength', 'passive', 'amount 4 (0–100)', '+amount attack damage.'],
+  ['speed', 'passive', 'amount 0.3 (0–5)', '+amount × base movement speed.'],
+  ['damage_resistance', 'passive', 'amount 0.2 (0–0.8)', 'Incoming damage × (1 − amount). Several multiply.'],
+  ['night_vision', 'passive', 'none', 'Night vision while equipped.'],
+  ['leap', 'active', 'power 1.2 (0.1–5), cooldown 40, safe_fall 10 (0–64)', 'Launch along your look; extra safe fall distance.'],
+  ['energy_blast', 'active', 'damage 6, speed 1.5 (0.1–3.9), range 32 (1–128), cooldown 40, color "#3FA9FF"', 'Straight glowing projectile from your hand.'],
+  ['short_teleport', 'active', 'distance 8 (1–64), cooldown 60', 'Plain teleport along your look, stopping before blocks.']];
+const setHtml = s => s === 'none' ? '<span><em>none</em></span>' : s.split(', ').map(x => { const m = x.match(/^(\S+) (.*)$/); return `<span>${m[1]} <em>${esc(m[2])}</em></span>`; }).join('');
+$('t-ab').innerHTML = AB.map(a => `<tr data-k="${a[1]}" data-s="${(a[0].replace(/_/g, ' ') + ' ' + a[0] + ' ' + a[2] + ' ' + a[3]).toLowerCase().replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}"><td><span class="tcell"><img class="px" src="${ICON.ab[a[0]]}" alt=""><code>btm:${a[0]}</code></span></td><td><span class="kind ${a[1][0]}">${a[1]}</span></td><td><div class="sets">${setHtml(a[2])}</div></td><td>${a[3]}</td></tr>`).join('');
+let kind = '';
+const trs = [...$('t-ab').rows];
+const filter = () => {
+  const q = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  trs.forEach(r => { const ok = (!kind || r.dataset.k === kind) && q.every(w => r.dataset.s.includes(w)); r.hidden = !ok; n += ok; });
+  $('count').textContent = `Showing ${n} of ${trs.length} ability types`;
+  $('empty').hidden = n > 0;
+};
+$('q').addEventListener('input', filter);
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  kind = b.dataset.k;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  filter();
+}));
+filter();
+
+// stacked-table labels for phones
+document.querySelectorAll('table.stack').forEach(t => {
+  const h = [...t.tHead.rows[0].cells].map(c => c.textContent);
+  [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = h[i] || ''));
+});
+
+// code blocks: caption, copy button, highlighting
+const RX = {
+  json: [/("(?:\\.|[^"\\])*")(\s*:)?|(-?\b\d+(?:\.\d+)?\b)|\b(true|false|null)\b|([{}\[\],:])/g, m => m[1] ? (m[2] ? `<span class="t-k">${esc(m[1])}</span>${m[2]}` : `<span class="t-s">${esc(m[1])}</span>`) : m[3] ? `<span class="t-n">${m[3]}</span>` : m[4] ? `<span class="t-b">${m[4]}</span>` : `<span class="t-p">${m[5]}</span>`],
+  java: [/(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|(@\w+)|\b(public|interface|default|return|static|final|record|implements|new|void|boolean|int|float|extends|true|false)\b|\b([A-Z]\w*)\b|\b(\d+(?:\.\d+)?)\b/g, m => m[1] ? `<span class="t-c">${esc(m[1])}</span>` : m[2] ? `<span class="t-s">${esc(m[2])}</span>` : m[3] ? `<span class="t-a">${m[3]}</span>` : m[4] ? `<span class="t-kw">${m[4]}</span>` : m[5] ? `<span class="t-ty">${m[5]}</span>` : `<span class="t-n">${m[6]}</span>`],
+  tree: [/(<\w+>)|((?:[\w.-]+\/)+)|(\{.*\})|( {2,}[a-z][a-z ,(]*[a-z)]$)/gm, m => m[1] ? `<span class="t-ph">${esc(m[1])}</span>` : m[2] ? `<span class="t-d">${m[2]}</span>` : m[3] ? `<span class="t-s">${esc(m[3])}</span>` : `<span class="t-c">${esc(m[4])}</span>`],
+  cmd: [/(\/btm)\b|(<[^>]+>)|(\[|\])/g, m => m[1] ? `<span class="t-k">${m[1]}</span>` : m[2] ? `<span class="t-ph">${esc(m[2])}</span>` : `<span class="t-p">${m[3]}</span>`]
+};
+const hl = (src, [rx, f]) => { let out = '', last = 0; for (const m of src.matchAll(rx)) { out += esc(src.slice(last, m.index)) + f(m); last = m.index + m[0].length; } return out + esc(src.slice(last)); };
+const FILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+document.querySelectorAll('figure.code').forEach(f => {
+  const code = f.querySelector('code'), raw = code.textContent;
+  const hd = document.createElement('figcaption');
+  hd.className = 'hd';
+  hd.innerHTML = `<span class="file">${FILE}<span></span></span><button type="button" class="copy">${COPY}<span>Copy</span></button>`;
+  hd.querySelector('.file span').textContent = f.dataset.file;
+  f.prepend(hd);
+  const rx = RX[code.dataset.lang];
+  if (rx) code.innerHTML = hl(raw, rx);
+  const b = hd.querySelector('button'), label = b.querySelector('span');
+  b.setAttribute('aria-label', 'Copy ' + f.dataset.file);
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(raw); label.textContent = 'Copied'; }
+    catch (e) { label.textContent = 'Select and copy'; }
+    setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+  });
+});
+
+// drawer navigation below 1000px
+const nav = $('nav'), menu = $('menu'), scrim = $('scrim'), wide = matchMedia('(min-width:1000px)');
+const setDrawer = open => {
+  if (wide.matches) open = false;
+  nav.classList.toggle('open', open);
+  scrim.hidden = !open;
+  menu.setAttribute('aria-expanded', open);
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+  if (open) $('close').focus();
+};
+menu.addEventListener('click', () => setDrawer(true));
+$('close').addEventListener('click', () => { setDrawer(false); menu.focus(); });
+scrim.addEventListener('click', () => setDrawer(false));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setDrawer(false); menu.focus(); } });
+wide.addEventListener('change', () => setDrawer(false));
+
+// scroll spy
+const links = new Map([...nav.querySelectorAll('a.l')].map(a => [a.getAttribute('href').slice(1), a]));
+const secs = [...document.querySelectorAll('#top, section.sec')];
+const mark = id => {
+  links.forEach((a, k) => k === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  const s = $(id); if (s) $('cur').textContent = s.dataset.name;
+};
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), {rootMargin: '-25% 0px -70% 0px'});
+  secs.forEach(s => io.observe(s));
+}
+mark('top');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "type": "btm:ash_moon",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:basalt_deltas",
+      "features": false,
+      "lakes": false,
+      "structure_overrides": [],
+      "layers": [
+        { "block": "minecraft:bedrock", "height": 1 },
+        { "block": "minecraft:blackstone", "height": 3 },
+        { "block": "minecraft:basalt", "height": 1 }
+      ]
+    }
+  }
+}

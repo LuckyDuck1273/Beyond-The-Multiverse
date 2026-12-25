@@ -1,0 +1,13 @@
+{
+  "name": "power.btm.stormcaller",
+  "icon": "btm:textures/power/stormcaller.png",
+  "description": "power.btm.stormcaller.desc",
+  "unlock": "minecraft:adventure/kill_a_mob",
+  "abilities": [
+    { "type": "btm:lightning_bolt", "range": 32, "damage": 7, "radius": 1.5, "cooldown": 60 },
+    { "type": "btm:chain_lightning", "range": 12, "angle": 35, "hops": 4, "hop_range": 6, "damage": 5, "cooldown": 120 },
+    { "type": "btm:thunder_leap", "power": 1.2, "lift": 0.95, "radius": 4, "damage": 6, "knockback": 1.0, "cooldown": 160 },
+    { "type": "btm:storm_shield", "duration": 120, "hearts": 6, "zap": 3, "knockback": 0.6, "cooldown": 300 },
+    { "type": "btm:static_charge", "speed": 0.2, "hits": 6, "damage": 4 }
+  ]
+}

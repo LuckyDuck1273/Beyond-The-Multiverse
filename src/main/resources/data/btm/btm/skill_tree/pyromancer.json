@@ -1,0 +1,18 @@
+{
+  "currency": "skill_points",
+  "mastery": { "max_level": 20, "base_xp": 50, "growth": 1.25, "xp": { "use": 1, "hit": 2, "kill": 10 }, "points_per_level": 1 },
+  "points_from": [ { "advancement": "minecraft:nether/return_to_sender", "points": 2 } ],
+  "nodes": [
+    { "id": "kindling", "name": "skill.btm.pyromancer.kindling", "x": 0, "y": 0, "cost": 1, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "damage", "add": 2 } },
+    { "id": "wide_burst", "name": "skill.btm.pyromancer.wide_burst", "x": -3, "y": 1, "requires": [ "kindling" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "radius", "multiply": 1.4 } },
+    { "id": "rapid_fire", "name": "skill.btm.pyromancer.rapid_fire", "x": -3, "y": 2, "requires": [ "wide_burst" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "cooldown", "multiply": 0.8 } },
+    { "id": "long_dash", "name": "skill.btm.pyromancer.long_dash", "x": -1, "y": 1, "requires": [ "kindling" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 1, "setting": "distance", "add": 4 } },
+    { "id": "quick_dash", "name": "skill.btm.pyromancer.quick_dash", "x": -1, "y": 2, "requires": [ "long_dash" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 1, "setting": "cooldown", "multiply": 0.8 } },
+    { "id": "wide_ring", "name": "skill.btm.pyromancer.wide_ring", "x": 1, "y": 1, "requires": [ "kindling" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 2, "setting": "radius", "add": 2 } },
+    { "id": "searing_ring", "name": "skill.btm.pyromancer.searing_ring", "x": 1, "y": 2, "requires": [ "wide_ring" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 2, "setting": "damage", "add": 3 } },
+    { "id": "heavy_meteor", "name": "skill.btm.pyromancer.heavy_meteor", "x": 3, "y": 1, "requires": [ "kindling" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 3, "setting": "damage", "add": 5 } },
+    { "id": "star_fall", "name": "skill.btm.pyromancer.star_fall", "x": 3, "y": 2, "requires": [ "heavy_meteor" ], "cost": 3, "mastery": 10, "effect": { "type": "upgrade", "set": 0, "ability": 3, "setting": "radius", "multiply": 1.5 } },
+    { "id": "ashwalker", "name": "skill.btm.pyromancer.ashwalker", "x": -1, "y": 3, "requires": [ "quick_dash" ], "cost": 2, "condition": "btm:powers/pyromancer/firestarter", "effect": { "type": "passive", "ability": { "type": "btm:speed", "amount": 0.1 } } },
+    { "id": "blaze_heart", "name": "skill.btm.pyromancer.blaze_heart", "x": 1, "y": 3, "requires": [ "searing_ring" ], "cost": 1, "condition": "minecraft:nether/obtain_blaze_rod", "effect": { "type": "passive", "ability": { "type": "btm:damage_resistance", "amount": 0.1 } } }
+  ]
+}

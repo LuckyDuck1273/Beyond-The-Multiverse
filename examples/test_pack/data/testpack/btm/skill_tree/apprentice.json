@@ -1,0 +1,18 @@
+{
+  "mastery": { "max_level": 3, "base_xp": 10, "growth": 2.0, "xp": { "use": 5, "hit": 2, "kill": 10 }, "points_per_level": 1 },
+  "points_from": [ { "advancement": "testpack:skill/gift", "points": 3 } ],
+  "nodes": [
+    { "id": "power_shot", "x": 0, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "damage", "add": 2 } },
+    { "id": "focus", "requires": ["power_shot"], "x": 0, "y": 1, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "damage", "multiply": 1.5 } },
+    { "id": "quick_shot", "requires": ["power_shot"], "x": 1, "y": 1, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "cooldown", "multiply": 0.85 } },
+    { "id": "might", "x": -1, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 1, "setting": "amount", "add": 1 } },
+    { "id": "spring", "requires": ["might"], "x": -1, "y": 1, "cost": 2, "condition": "testpack:skill/gate",
+      "effect": { "type": "unlock", "ability": 2 } },
+    { "id": "swift", "requires": ["might"], "x": -2, "y": 1, "cost": 0, "mastery": 2,
+      "effect": { "type": "passive", "ability": { "type": "btm:speed", "amount": 0.1 } } }
+  ]
+}

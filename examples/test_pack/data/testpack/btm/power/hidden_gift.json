@@ -1,0 +1,7 @@
+{
+  "name": "power.testpack.hidden_gift",
+  "unlock": "testpack:hidden_gift",
+  "abilities": [
+    { "type": "btm:night_vision" }
+  ]
+}

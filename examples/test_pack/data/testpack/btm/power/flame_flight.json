@@ -1,0 +1,38 @@
+{
+  "name": "power.testpack.flame_flight",
+  "unlock": "minecraft:story/smelt_iron",
+  "ability_sets": [
+    {
+      "name": "power.testpack.flame_flight.set.flight",
+      "abilities": [
+        {
+          "type": "btm:flight",
+          "speed": 1.5
+        },
+        {
+          "type": "btm:energy_blast",
+          "damage": 6,
+          "cooldown": 40,
+          "color": "#FF7A1A"
+        }
+      ]
+    },
+    {
+      "name": "power.testpack.flame_flight.set.inferno",
+      "abilities": [
+        {
+          "type": "btm:energy_blast",
+          "damage": 10,
+          "speed": 1.0,
+          "cooldown": 100,
+          "color": "#FF3A00"
+        },
+        {
+          "type": "btm:leap",
+          "power": 1.0,
+          "cooldown": 60
+        }
+      ]
+    }
+  ]
+}

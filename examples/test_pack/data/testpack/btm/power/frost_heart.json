@@ -1,0 +1,9 @@
+{
+  "name": "power.testpack.frost_heart",
+  "description": "power.testpack.frost_heart.desc",
+  "hint": "power.testpack.frost_heart.hint",
+  "abilities": [
+    { "type": "btm:energy_blast", "damage": 5, "cooldown": 40, "color": "#BFEFFF" },
+    { "type": "btm:damage_resistance", "amount": 0.2 }
+  ]
+}

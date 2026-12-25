@@ -1,0 +1,8 @@
+{
+  "steps": [
+    { "text": "quest.mypack.my_power.arrive",
+      "criterion": { "trigger": "minecraft:location", "conditions": { "player": { "location": { "dimension": "mypack:my_planet" } } } } },
+    { "text": "quest.mypack.my_power.zombies", "count": 5,
+      "criterion": { "trigger": "minecraft:player_killed_entity", "conditions": { "entity": { "type": "minecraft:zombie" } } } }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "steps": [
+    { "text": "quest.testpack.frost_heart.arrive",
+      "criterion": { "trigger": "minecraft:location", "conditions": { "player": { "location": { "dimension": "testpack:frost_world" } } } } },
+    { "text": "quest.testpack.frost_heart.strays", "count": 10,
+      "criterion": { "trigger": "minecraft:player_killed_entity", "conditions": { "entity": { "type": "minecraft:stray" } } } }
+  ]
+}

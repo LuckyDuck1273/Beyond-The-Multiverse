@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "btm:power_core",
+          "functions": [
+            { "function": "minecraft:set_components", "components": { "btm:power": "testpack:frost_heart" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

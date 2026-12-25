@@ -1,0 +1,15 @@
+{
+  "name": "power.testpack.swift_stride",
+  "unlock": "minecraft:story/upgrade_tools",
+  "abilities": [
+    {
+      "type": "btm:speed",
+      "amount": 0.3
+    },
+    {
+      "type": "btm:leap",
+      "power": 1.2,
+      "cooldown": 40
+    }
+  ]
+}

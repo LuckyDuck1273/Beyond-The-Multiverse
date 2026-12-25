@@ -1,0 +1,18 @@
+{
+  "currency": "skill_points",
+  "mastery": { "max_level": 20, "base_xp": 50, "growth": 1.25, "xp": { "use": 1, "hit": 2, "kill": 10 }, "points_per_level": 1 },
+  "points_from": [ { "advancement": "minecraft:adventure/very_very_frightening", "points": 2 } ],
+  "nodes": [
+    { "id": "charged", "name": "skill.btm.stormcaller.charged", "x": 0, "y": 0, "cost": 1, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "damage", "add": 2 } },
+    { "id": "long_reach", "name": "skill.btm.stormcaller.long_reach", "x": -3, "y": 1, "requires": [ "charged" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "range", "add": 12 } },
+    { "id": "quick_strike", "name": "skill.btm.stormcaller.quick_strike", "x": -3, "y": 2, "requires": [ "long_reach" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "cooldown", "multiply": 0.8 } },
+    { "id": "forked", "name": "skill.btm.stormcaller.forked", "x": -1, "y": 1, "requires": [ "charged" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 1, "setting": "hops", "add": 2 } },
+    { "id": "arc_flash", "name": "skill.btm.stormcaller.arc_flash", "x": -1, "y": 2, "requires": [ "forked" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 1, "setting": "damage", "add": 2 } },
+    { "id": "shockwave", "name": "skill.btm.stormcaller.shockwave", "x": 1, "y": 1, "requires": [ "charged" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 2, "setting": "radius", "add": 2 } },
+    { "id": "skyfall", "name": "skill.btm.stormcaller.skyfall", "x": 1, "y": 2, "requires": [ "shockwave" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 2, "setting": "damage", "add": 3 } },
+    { "id": "thick_shield", "name": "skill.btm.stormcaller.thick_shield", "x": 3, "y": 1, "requires": [ "charged" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 3, "setting": "hearts", "add": 4 } },
+    { "id": "long_storm", "name": "skill.btm.stormcaller.long_storm", "x": 3, "y": 2, "requires": [ "thick_shield" ], "cost": 3, "mastery": 10, "effect": { "type": "upgrade", "set": 0, "ability": 3, "setting": "duration", "multiply": 1.5 } },
+    { "id": "tempest", "name": "skill.btm.stormcaller.tempest", "x": -1, "y": 3, "requires": [ "arc_flash" ], "cost": 2, "condition": "btm:powers/stormcaller/chain_reaction", "effect": { "type": "passive", "ability": { "type": "btm:speed", "amount": 0.1 } } },
+    { "id": "grounded", "name": "skill.btm.stormcaller.grounded", "x": 1, "y": 3, "requires": [ "skyfall" ], "cost": 1, "condition": "minecraft:adventure/throw_trident", "effect": { "type": "passive", "ability": { "type": "btm:damage_resistance", "amount": 0.1 } } }
+  ]
+}

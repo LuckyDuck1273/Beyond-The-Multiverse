@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "blasts": {
+      "trigger": "btm:ability_used",
+      "conditions": { "power": "testpack:apprentice", "ability": "btm:energy_blast", "count": { "min": 3 } }
+    }
+  }
+}

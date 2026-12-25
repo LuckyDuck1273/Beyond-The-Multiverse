@@ -1,0 +1,9 @@
+{
+  "name": "power.testpack.apprentice",
+  "unlock": "testpack:skill/apprentice",
+  "abilities": [
+    { "type": "btm:energy_blast", "damage": 4, "cooldown": 40 },
+    { "type": "btm:strength", "amount": 2 },
+    { "type": "btm:leap", "power": 1.0 }
+  ]
+}

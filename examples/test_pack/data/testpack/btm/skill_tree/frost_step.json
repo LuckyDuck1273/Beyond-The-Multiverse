@@ -1,0 +1,12 @@
+{
+  "currency": "xp_levels",
+  "mastery": { "max_level": 5, "base_xp": 20, "growth": 1.5, "xp": { "use": 2, "hit": 0, "kill": 0, "time": 5 } },
+  "nodes": [
+    { "id": "spring_step", "name": "skill.testpack.frost_step.spring_step", "x": 0, "y": 0, "cost": 3,
+      "effect": { "type": "upgrade", "ability": 1, "setting": "power", "add": 0.4 } },
+    { "id": "frost_armor", "name": "skill.testpack.frost_step.frost_armor", "requires": ["spring_step"], "x": 0, "y": 1, "cost": 5, "mastery": 2,
+      "effect": { "type": "unlock", "ability": 2 } },
+    { "id": "quick_feet", "name": "skill.testpack.frost_step.quick_feet", "requires": ["spring_step"], "x": 1, "y": 1, "cost": 2,
+      "effect": { "type": "passive", "ability": { "type": "btm:speed", "amount": 0.1 } } }
+  ]
+}

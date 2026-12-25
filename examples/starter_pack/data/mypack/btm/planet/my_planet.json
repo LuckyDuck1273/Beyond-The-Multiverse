@@ -1,0 +1,6 @@
+{
+  "name": "planet.mypack.my_planet",
+  "description": "planet.mypack.my_planet.desc",
+  "gravity": 1.0,
+  "breathable": true
+}

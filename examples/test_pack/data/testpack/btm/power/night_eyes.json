@@ -1,0 +1,9 @@
+{
+  "name": "power.testpack.night_eyes",
+  "unlock": "minecraft:story/mine_diamond",
+  "abilities": [
+    {
+      "type": "btm:night_vision"
+    }
+  ]
+}

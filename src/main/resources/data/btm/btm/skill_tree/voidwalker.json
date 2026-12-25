@@ -1,0 +1,18 @@
+{
+  "currency": "skill_points",
+  "mastery": { "max_level": 20, "base_xp": 50, "growth": 1.25, "xp": { "use": 1, "hit": 2, "kill": 10 }, "points_per_level": 1 },
+  "points_from": [ { "advancement": "minecraft:end/kill_dragon", "points": 2 } ],
+  "nodes": [
+    { "id": "rift", "name": "skill.btm.voidwalker.rift", "x": 0, "y": 0, "cost": 1, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "distance", "add": 4 } },
+    { "id": "blink_step", "name": "skill.btm.voidwalker.blink_step", "x": -3, "y": 1, "requires": [ "rift" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "cooldown", "multiply": 0.8 } },
+    { "id": "far_step", "name": "skill.btm.voidwalker.far_step", "x": -3, "y": 2, "requires": [ "blink_step" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 0, "setting": "distance", "add": 6 } },
+    { "id": "piercing_dark", "name": "skill.btm.voidwalker.piercing_dark", "x": -1, "y": 1, "requires": [ "rift" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 1, "setting": "damage", "add": 3 } },
+    { "id": "long_lance", "name": "skill.btm.voidwalker.long_lance", "x": -1, "y": 2, "requires": [ "piercing_dark" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 1, "setting": "length", "add": 8 } },
+    { "id": "deep_well", "name": "skill.btm.voidwalker.deep_well", "x": 1, "y": 1, "requires": [ "rift" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 2, "setting": "duration", "add": 40 } },
+    { "id": "crushing_well", "name": "skill.btm.voidwalker.crushing_well", "x": 1, "y": 2, "requires": [ "deep_well" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 2, "setting": "damage", "add": 3 } },
+    { "id": "long_shadow", "name": "skill.btm.voidwalker.long_shadow", "x": 3, "y": 1, "requires": [ "rift" ], "cost": 2, "effect": { "type": "upgrade", "set": 0, "ability": 3, "setting": "duration", "add": 60 } },
+    { "id": "fleet_shadow", "name": "skill.btm.voidwalker.fleet_shadow", "x": 3, "y": 2, "requires": [ "long_shadow" ], "cost": 3, "mastery": 10, "effect": { "type": "upgrade", "set": 0, "ability": 3, "setting": "cooldown", "multiply": 0.8 } },
+    { "id": "void_hunger", "name": "skill.btm.voidwalker.void_hunger", "x": -1, "y": 3, "requires": [ "long_lance" ], "cost": 2, "condition": "btm:powers/voidwalker/void_runner", "effect": { "type": "passive", "ability": { "type": "btm:strength", "amount": 2 } } },
+    { "id": "ender_skin", "name": "skill.btm.voidwalker.ender_skin", "x": 1, "y": 3, "requires": [ "crushing_well" ], "cost": 1, "condition": "minecraft:end/root", "effect": { "type": "passive", "ability": { "type": "btm:damage_resistance", "amount": 0.1 } } }
+  ]
+}

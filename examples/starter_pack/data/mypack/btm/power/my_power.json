@@ -1,0 +1,10 @@
+{
+  "name": "power.mypack.my_power",
+  "description": "power.mypack.my_power.desc",
+  "hint": "power.mypack.my_power.hint",
+  "abilities": [
+    { "type": "btm:energy_blast", "damage": 5, "cooldown": 40, "color": "#7AE07A" },
+    { "type": "btm:leap", "power": 1.0, "cooldown": 60 },
+    { "type": "btm:damage_resistance", "amount": 0.15 }
+  ]
+}

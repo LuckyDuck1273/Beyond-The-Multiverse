@@ -1,0 +1,15 @@
+{
+  "display": {
+    "icon": { "id": "minecraft:blaze_powder" },
+    "title": { "translate": "advancements.btm.ember.kindled.title" },
+    "description": { "translate": "advancements.btm.ember.kindled.description" },
+    "background": "minecraft:textures/block/magma.png",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kindled": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": { "to": "btm:ember_prime" }
+    }
+  }
+}

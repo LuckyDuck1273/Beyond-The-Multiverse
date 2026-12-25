@@ -1,0 +1,14 @@
+{
+  "name": "power.testpack.brawler",
+  "unlock": "minecraft:adventure/sleep_in_bed",
+  "abilities": [
+    {
+      "type": "btm:strength",
+      "amount": 3
+    },
+    {
+      "type": "btm:damage_resistance",
+      "amount": 0.15
+    }
+  ]
+}

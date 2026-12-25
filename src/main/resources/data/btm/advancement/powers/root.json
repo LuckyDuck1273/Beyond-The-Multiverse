@@ -1,0 +1,13 @@
+{
+  "display": {
+    "icon": { "id": "btm:portal_device" },
+    "title": { "translate": "advancements.btm.powers.root.title" },
+    "description": { "translate": "advancements.btm.powers.root.description" },
+    "background": "minecraft:textures/block/crying_obsidian.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": { "trigger": "minecraft:tick" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mastery": { "max_level": 10, "base_xp": 20, "growth": 1.25, "xp": { "use": 1, "hit": 2, "kill": 10 }, "points_per_level": 1 },
+  "nodes": [
+    { "id": "strong_blast", "name": "skill.mypack.my_power.strong_blast", "x": 0, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "damage", "add": 2 } },
+    { "id": "tough_skin", "name": "skill.mypack.my_power.tough_skin", "requires": ["strong_blast"], "x": -1, "y": 1, "cost": 1,
+      "effect": { "type": "unlock", "ability": 2 } },
+    { "id": "quick_feet", "name": "skill.mypack.my_power.quick_feet", "requires": ["strong_blast"], "x": 1, "y": 1, "cost": 1,
+      "effect": { "type": "passive", "ability": { "type": "btm:speed", "amount": 0.1 } } },
+    { "id": "quick_blast", "name": "skill.mypack.my_power.quick_blast", "requires": ["tough_skin", "quick_feet"], "x": 0, "y": 2, "cost": 2, "mastery": 5,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "cooldown", "multiply": 0.75 } }
+  ]
+}

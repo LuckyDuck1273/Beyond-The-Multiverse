@@ -1,0 +1,11 @@
+{
+  "name": "power.testpack.blink",
+  "unlock": "minecraft:end/root",
+  "abilities": [
+    {
+      "type": "btm:short_teleport",
+      "distance": 8,
+      "cooldown": 60
+    }
+  ]
+}

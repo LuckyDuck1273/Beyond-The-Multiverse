@@ -1,0 +1,1 @@
+{ "description": "planet.btm.the_end.desc", "lock": "minecraft:end/root", "landing": { "x": 100, "y": 49, "z": 0 }, "hologram": "btm:textures/hologram/planet/the_end.png" }

@@ -1,0 +1,6 @@
+{
+  "number": "616",
+  "name": "universe.testpack.frost",
+  "dimensions": ["testpack:frost_world"],
+  "powers": ["testpack:frost_step", "testpack:frost_heart"]
+}

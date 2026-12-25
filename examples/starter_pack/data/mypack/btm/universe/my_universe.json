@@ -1,0 +1,6 @@
+{
+  "number": "100",
+  "name": "universe.mypack.my_universe",
+  "dimensions": ["mypack:my_planet"],
+  "powers": ["mypack:my_power"]
+}

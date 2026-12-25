@@ -1,0 +1,17 @@
+{
+  "parent": "btm:powers/root",
+  "display": {
+    "icon": { "id": "minecraft:lightning_rod" },
+    "title": { "translate": "advancements.btm.powers.chain_reaction.title" },
+    "description": { "translate": "advancements.btm.powers.chain_reaction.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "chain_reaction": {
+      "trigger": "btm:ability_kill",
+      "conditions": { "ability": "btm:chain_lightning", "count": { "min": 25 } }
+    }
+  }
+}

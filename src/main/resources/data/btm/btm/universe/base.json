@@ -1,0 +1,6 @@
+{
+  "number": "001",
+  "name": "universe.btm.base",
+  "dimensions": ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"],
+  "powers": ["btm:pyromancer", "btm:stormcaller", "btm:voidwalker"]
+}

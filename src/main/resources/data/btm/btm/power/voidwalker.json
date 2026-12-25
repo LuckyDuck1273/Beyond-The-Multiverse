@@ -1,0 +1,13 @@
+{
+  "name": "power.btm.voidwalker",
+  "icon": "btm:textures/power/voidwalker.png",
+  "description": "power.btm.voidwalker.desc",
+  "unlock": "minecraft:story/enter_the_nether",
+  "abilities": [
+    { "type": "btm:void_step", "distance": 12, "cooldown": 60 },
+    { "type": "btm:void_lance", "length": 24, "damage": 8, "cooldown": 100 },
+    { "type": "btm:gravity_well", "range": 20, "duration": 60, "pull_radius": 8, "radius": 3, "damage": 6, "cooldown": 280 },
+    { "type": "btm:shadow_cloak", "duration": 100, "speed": 0.3, "cooldown": 360 },
+    { "type": "btm:abyssal_sight", "radius": 16 }
+  ]
+}

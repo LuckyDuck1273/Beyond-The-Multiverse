@@ -1,0 +1,10 @@
+{
+  "name": "power.testpack.frost_step",
+  "description": "power.testpack.frost_step.desc",
+  "unlock": "minecraft:story/mine_stone",
+  "abilities": [
+    { "type": "btm:speed", "amount": 0.2 },
+    { "type": "btm:leap", "power": 1.0 },
+    { "type": "btm:damage_resistance", "amount": 0.1 }
+  ]
+}

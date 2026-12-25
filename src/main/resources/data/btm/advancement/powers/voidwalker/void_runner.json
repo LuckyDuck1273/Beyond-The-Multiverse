@@ -1,0 +1,17 @@
+{
+  "parent": "btm:powers/root",
+  "display": {
+    "icon": { "id": "minecraft:ender_eye" },
+    "title": { "translate": "advancements.btm.powers.void_runner.title" },
+    "description": { "translate": "advancements.btm.powers.void_runner.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "void_runner": {
+      "trigger": "btm:ability_used",
+      "conditions": { "ability": "btm:void_step", "count": { "min": 100 } }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "btm:powers/root",
+  "display": {
+    "icon": { "id": "minecraft:fire_charge" },
+    "title": { "translate": "advancements.btm.powers.firestarter.title" },
+    "description": { "translate": "advancements.btm.powers.firestarter.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "firestarter": {
+      "trigger": "btm:ability_kill",
+      "conditions": { "ability": "btm:fireball", "count": { "min": 25 } }
+    }
+  }
+}
