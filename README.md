@@ -149,18 +149,27 @@ without a planet file gets all the defaults.
 | `name`        | `dimension.<namespace>.<path>` | Translation key. Untranslated, the device shows the dimension id. |
 | `description` | none    | Translation key. Untranslated, the device shows the raw key. |
 | `gravity`     | `1.0`   | Gravity multiplier; must be greater than 0. |
-| `breathable`  | `true`  | `false`: the device shows "No air", and players there run out of air without [breathing gear](#breathing-gear). |
+| `breathable`  | `true`  | `false`: the device shows "No air", and players there get [Oxygen Deprivation](#oxygen-deprivation-and-breathing-gear) and run out of air without breathing gear. |
 | `landing`     | server spawn x/z | Where travel arrives. `y` is the feet position; leave it out to search for ground. Travel always lands on safe ground, or builds a small obsidian platform. |
 | `lock`        | none    | Advancement id. Until the player has it, the planet is hidden. An advancement that does not exist keeps the planet locked (and logs a WARN). |
 | `hologram`    | `btm:textures/hologram/planet/default.png` | Texture id for the planet's cube on the device. The texture comes from a resource pack (see below). |
 
-### Breathing gear
+### Oxygen Deprivation and breathing gear
 
-On a planet with `"breathable": false`, survival and adventure players lose air as if under water: 15 seconds of bubbles, then
-damage. Mobs are not affected. A player can breathe there with Water Breathing, Conduit Power, or one item from the item tag
-`btm:breathing_gear` worn in any armour slot or, with Curios, any Curios slot. By default the tag holds the turtle shell.
+Whoever has the effect `btm:oxygen_deprivation` has no oxygen: they lose air as if under water, 15 seconds of bubbles, then
+damage. A planet with `"breathable": false` gives it to survival and adventure players, and takes it away when they leave or put
+on breathing gear. Planets do not give it to mobs.
 
-To make your own suit or mask count, add it to the tag in `data/btm/tags/item/breathing_gear.json` (the `btm` namespace, not yours):
+The effect works anywhere, so you can use it in commands, potions and your own abilities, on players and on mobs that can drown
+(not undead or fish). A planet never removes an effect you gave:
+
+```
+/effect give @p btm:oxygen_deprivation 30
+```
+
+Only breathing gear protects: one item from the item tag `btm:breathing_gear` worn in any armour slot or, with Curios, any Curios
+slot. Water Breathing, Conduit Power and the turtle shell are for water and do not help. The tag is empty by default. To make your
+own suit or mask count, add it in `data/btm/tags/item/breathing_gear.json` (the `btm` namespace, not yours):
 
 ```json
 {
@@ -168,7 +177,7 @@ To make your own suit or mask count, add it to the tag in `data/btm/tags/item/br
 }
 ```
 
-Arriving without protection shows a warning. The gamerule `drowningDamage` also turns this damage off.
+Arriving on such a planet without gear shows a warning. The gamerule `drowningDamage` also turns this damage off.
 
 ### Hologram textures
 

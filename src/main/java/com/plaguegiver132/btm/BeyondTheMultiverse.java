@@ -37,6 +37,8 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -84,6 +86,11 @@ public class BeyondTheMultiverse {
             () -> EntityType.Builder.<MeteorEntity>of(MeteorEntity::new, MobCategory.MISC).sized(1.2f, 1.2f).fireImmune().noSave()
                     .clientTrackingRange(10).updateInterval(1).build("meteor"));
 
+    public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, MODID);
+    /** Only a marker: {@link PlanetAir} stops whoever has it from breathing. */
+    public static final DeferredHolder<MobEffect, MobEffect> OXYGEN_DEPRIVATION =
+            MOB_EFFECTS.register("oxygen_deprivation", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x6B7FA8) {});
+
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PORTAL_SPARK =
             PARTICLE_TYPES.register("portal_spark", () -> new SimpleParticleType(false));
@@ -100,6 +107,7 @@ public class BeyondTheMultiverse {
         ITEMS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
+        MOB_EFFECTS.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
         TRIGGERS.register(modEventBus);
         BtmParticles.TYPES.register(modEventBus);
@@ -113,6 +121,8 @@ public class BeyondTheMultiverse {
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerChangedDimensionEvent.class, PlanetAir::onArrive);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, PlanetAir::onArrive);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerRespawnEvent.class, PlanetAir::onArrive);
+        NeoForge.EVENT_BUS.addListener(PlanetAir::onTick);
+        NeoForge.EVENT_BUS.addListener(PlanetAir::onEffectAdded);
         NeoForge.EVENT_BUS.addListener(PlanetAir::onBreathe);
         NeoForge.EVENT_BUS.addListener(PlanetAir::onDrown);
         NeoForge.EVENT_BUS.addListener(PowerService::onAdvancementProgress);

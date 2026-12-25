@@ -23,6 +23,7 @@
   "item.btm.portal_device": "Portal Device",
   "item.btm.power_core": "Power Core",
   "item.btm.power_core.owned": "Already unlocked",
+  "effect.btm.oxygen_deprivation": "Oxygen Deprivation",
   "entity.btm.portal": "Portal",
   "entity.btm.energy_blast": "Energy Blast",
   "curios.identifier.wrist": "Wrist",

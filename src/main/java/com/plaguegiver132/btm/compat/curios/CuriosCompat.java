@@ -5,6 +5,7 @@ import java.util.Optional;
 import com.plaguegiver132.btm.BeyondTheMultiverse;
 
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +23,7 @@ public final class CuriosCompat {
                 .filter(stack -> stack.is(BeyondTheMultiverse.PORTAL_DEVICE));
     }
 
-    public static boolean isWearing(Player player, TagKey<Item> tag) {
-        return CuriosApi.getCuriosInventory(player).map(inventory -> inventory.isEquipped(stack -> stack.is(tag))).orElse(false);
+    public static boolean isWearing(LivingEntity entity, TagKey<Item> tag) {
+        return CuriosApi.getCuriosInventory(entity).map(inventory -> inventory.isEquipped(stack -> stack.is(tag))).orElse(false);
     }
 }
