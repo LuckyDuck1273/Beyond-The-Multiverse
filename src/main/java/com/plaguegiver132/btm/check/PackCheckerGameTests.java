@@ -132,6 +132,8 @@ public class PackCheckerGameTests {
                 "✖btm/power/p.json: missing field \"name\"", "⚠btm/power/p.json: unknown field \"nmae\", did you mean \"name\"?");
         assertProblems(helper, Map.of("btm/power/p.json", "{\"name\":\"x\",\"abilities\":[{\"type\":\"btm:laep\"}]}"),
                 "✖btm/power/p.json: unknown btm:ability_type \"btm:laep\"");
+        assertProblems(helper, Map.of("btm/power/p.json", "{\"name\":\"x\",\"abilities\":[{\"type\":\"btm:summon\",\"entity\":\"minecraft:wofl\"}]}"),
+                "✖btm/power/p.json: unknown minecraft:entity_type \"minecraft:wofl\"");
         assertProblems(helper, Map.of("btm/planet/p.json", "{\"gravity\":0}"), "✖btm/planet/p.json: gravity must be greater than 0");
         assertProblems(helper, Map.of("btm/universe/u.json", "{\"number\":\"1\",\"name\":\"x\"}"), "✖btm/universe/u.json: missing field \"dimensions\"");
         assertProblems(helper, Map.of("btm/power/p.json", POWER, "btm/quest/p.json", "{\"steps\":[{\"text\":\"a\"}]}",
@@ -150,6 +152,8 @@ public class PackCheckerGameTests {
                 "⚠btm/quest/p.json: unknown field \"steps[0].criterion.conditions.entity.locatoin\", did you mean \"location\"?",
                 "⚠btm/quest/p.json: unknown field \"steps[0].criterion.conditions.kiling_blow\", did you mean \"killing_blow\"?",
                 "⚠btm/skill_tree/p.json: unknown field \"nodes[0].requries\", did you mean \"requires\"?");
+        assertProblems(helper, Map.of("btm/power/p.json", "{\"name\":\"x\",\"abilities\":[{\"type\":\"btm:summon\",\"entity\":\"minecraft:wolf\",\"cuont\":2}]}"),
+                "⚠btm/power/p.json: unknown field \"abilities[0].cuont\", did you mean \"count\"?");
         helper.succeed();
     }
 

@@ -23,6 +23,7 @@ import com.plaguegiver132.btm.power.Quests;
 import com.plaguegiver132.btm.power.SkillCommands;
 import com.plaguegiver132.btm.power.SkillService;
 import com.plaguegiver132.btm.power.SkillTrees;
+import com.plaguegiver132.btm.power.Summons;
 import com.plaguegiver132.btm.travel.PlanetAir;
 import com.plaguegiver132.btm.travel.PlanetGravity;
 import com.plaguegiver132.btm.universe.BtmRegistries;
@@ -131,6 +132,7 @@ public class BeyondTheMultiverse {
         NeoForge.EVENT_BUS.addListener(PassiveAbilities::onChangedDimension);
         NeoForge.EVENT_BUS.addListener(BtmNetwork::onStartTracking);
         NeoForge.EVENT_BUS.addListener(PowerCredit::onDeath);
+        Summons.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(Scheduler::onServerTick);
         NeoForge.EVENT_BUS.addListener(Scheduler::onServerStopped);
 

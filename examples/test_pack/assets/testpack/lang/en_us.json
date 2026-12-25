@@ -11,6 +11,9 @@
   "quest.testpack.frost_heart.strays": "Defeat strays",
   "power.testpack.hidden_gift": "Hidden Gift",
   "power.testpack.hidden_gift.desc": "Only given by command (its advancement cannot be earned)",
+  "power.testpack.guardian": "Guardian",
+  "power.testpack.guardian.desc": "Mends and shields friends, and calls wolves",
+  "power.testpack.guardian.hint": "Only given by command: /btm power grant",
   "power.testpack.brawler": "Brawler (test)",
   "power.testpack.swift_stride": "Swift Stride (test)",
   "power.testpack.night_eyes": "Night Eyes (test)",
@@ -21,5 +24,8 @@
   "power.testpack.apprentice": "Apprentice (test)",
   "skill.testpack.frost_step.spring_step": "Spring Step",
   "skill.testpack.frost_step.frost_armor": "Frost Armor",
-  "skill.testpack.frost_step.quick_feet": "Quick Feet"
+  "skill.testpack.frost_step.quick_feet": "Quick Feet",
+  "skill.testpack.guardian.mending": "Mending",
+  "skill.testpack.guardian.bulwark": "Bulwark",
+  "skill.testpack.guardian.pack": "Bigger Pack"
 }

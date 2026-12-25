@@ -1,0 +1,11 @@
+{
+  "mastery": { "max_level": 3, "base_xp": 20, "growth": 2.0, "points_per_level": 1 },
+  "nodes": [
+    { "id": "mending", "name": "skill.testpack.guardian.mending", "x": -1, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 0, "setting": "amount", "add": 4 } },
+    { "id": "bulwark", "name": "skill.testpack.guardian.bulwark", "x": 0, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 1, "setting": "hearts", "add": 2 } },
+    { "id": "pack", "name": "skill.testpack.guardian.pack", "x": 1, "y": 0, "cost": 1,
+      "effect": { "type": "upgrade", "ability": 2, "setting": "count", "add": 1 } }
+  ]
+}

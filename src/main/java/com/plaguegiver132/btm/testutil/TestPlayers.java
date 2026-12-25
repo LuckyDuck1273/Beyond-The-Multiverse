@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.scores.PlayerTeam;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /** Mock players for the GameTests. Public only because the tests live in several packages. */
@@ -25,6 +26,10 @@ public final class TestPlayers {
         /** Holds every packet the server sent this player, unencoded. */
         public EmbeddedChannel channel;
         public boolean spectator;
+        /** Off for a player other players and summons may hit. */
+        public boolean creative = true;
+        /** Its team: teams go by name, and every mock player has the same one. */
+        public PlayerTeam team;
 
         MockPlayer(GameTestHelper helper, CommonListenerCookie cookie) {
             super(helper.getLevel().getServer(), helper.getLevel(), cookie.gameProfile(), cookie.clientInformation());
@@ -36,8 +41,13 @@ public final class TestPlayers {
         }
 
         @Override
+        public PlayerTeam getTeam() {
+            return team;
+        }
+
+        @Override
         public boolean isCreative() {
-            return true;
+            return creative;
         }
 
         @Override

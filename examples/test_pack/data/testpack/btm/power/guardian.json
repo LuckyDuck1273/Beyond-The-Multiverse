@@ -1,0 +1,10 @@
+{
+  "name": "power.testpack.guardian",
+  "description": "power.testpack.guardian.desc",
+  "hint": "power.testpack.guardian.hint",
+  "abilities": [
+    { "type": "btm:heal", "amount": 6, "radius": 6 },
+    { "type": "btm:shield", "hearts": 4, "radius": 6 },
+    { "type": "btm:summon", "entity": "minecraft:wolf", "count": 2, "strength": 1.5 }
+  ]
+}

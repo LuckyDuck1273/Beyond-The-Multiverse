@@ -10,6 +10,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -28,8 +29,28 @@ public final class AreaDamage {
     public static boolean canHit(ServerPlayer caster, Entity target) {
         if (!(target instanceof LivingEntity living) || target == caster || !living.isAlive() || !living.isAttackable() || target.isSpectator()) return false;
         if (target.isAlliedTo(caster) || caster.isAlliedTo(target)) return false; // team mates, the caster's tamed pets
+        ServerPlayer summoner = Summons.caster(target);
+        if (summoner != null && isFriend(summoner, caster)) return false;
         if (target instanceof Player p) return !p.isCreative() && caster.canHarmPlayer(p);
         return true;
+    }
+
+    /**
+     * Whom {@code caster}'s helping abilities reach and their summons spare: the caster, every player who is not on another
+     * team (a player without a team is a friend, so without teams nearby rivals count too), the caster's own pets and summons.
+     */
+    public static boolean isFriend(ServerPlayer caster, Entity target) {
+        if (target == caster) return true;
+        if (target instanceof Player p) return !p.isSpectator() && (caster.getTeam() == null || p.getTeam() == null || caster.isAlliedTo(p));
+        return target instanceof OwnableEntity pet && caster.getUUID().equals(pet.getOwnerUUID()) || Summons.caster(target) == caster;
+    }
+
+    /** The living friends within {@code radius} the caster can see, the caster included; only the caster at radius 0. */
+    public static List<LivingEntity> friends(ServerPlayer caster, double radius) {
+        if (radius == 0) return List.of(caster);
+        Vec3 centre = caster.getBoundingBox().getCenter();
+        return caster.level().getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(radius), e -> e == caster || e.isAlive() && isFriend(caster, e)
+                && e.getBoundingBox().distanceToSqr(centre) <= radius * radius && visible(caster.serverLevel(), caster.getEyePosition(), e));
     }
 
     /** The attacker when {@code source} is a melee hit (a mob's or player's own attack, not a projectile or spell), else null. */
@@ -86,8 +107,12 @@ public final class AreaDamage {
     /** True when no block stands between {@code from} and the target's centre or eyes. */
     public static boolean visible(ServerLevel level, Vec3 from, Entity target) {
         for (Vec3 to : new Vec3[] {target.getBoundingBox().getCenter(), target.getEyePosition()}) {
-            if (level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, target)).getType() == HitResult.Type.MISS) return true;
+            if (visible(level, from, to, target)) return true;
         }
         return false;
+    }
+
+    static boolean visible(ServerLevel level, Vec3 from, Vec3 to, Entity viewer) {
+        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, viewer)).getType() == HitResult.Type.MISS;
     }
 }
