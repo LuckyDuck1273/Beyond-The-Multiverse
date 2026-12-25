@@ -134,17 +134,17 @@ public class SkillGameTests {
     public static void loaderNamesFileAndNode(GameTestHelper helper) {
         String node = "{\"id\":\"ok\",\"x\":0,\"y\":0,\"effect\":{\"type\":\"upgrade\",\"ability\":0,\"setting\":\"damage\",\"add\":1}}";
         ResourceLocation ghost = ResourceLocation.parse("testpack:ghost_power");
-        SkillTrees.Loaded missing = SkillTrees.load(Map.of(ghost, JsonParser.parseString("{\"nodes\":[" + node + "]}")), powers(helper));
+        SkillTrees.Loaded missing = SkillTrees.load(Map.of(ghost, JsonParser.parseString("{\"nodes\":[" + node + "]}")), powers(helper)::get, JsonOps.INSTANCE);
         helper.assertTrue(missing.trees().isEmpty() && missing.errors().isEmpty() && missing.warnings().size() == 1
                 && missing.warnings().get(0).contains("ghost_power"), "ghost: " + missing);
 
         String bad = "{\"id\":\"bad\",\"x\":0,\"y\":1,\"cost\":101,\"effect\":{\"type\":\"unlock\",\"ability\":2}}";
-        SkillTrees.Loaded broken = SkillTrees.load(Map.of(APPRENTICE, JsonParser.parseString("{\"nodes\":[" + node + "," + bad + "]}")), powers(helper));
+        SkillTrees.Loaded broken = SkillTrees.load(Map.of(APPRENTICE, JsonParser.parseString("{\"nodes\":[" + node + "," + bad + "]}")), powers(helper)::get, JsonOps.INSTANCE);
         helper.assertTrue(broken.trees().isEmpty() && broken.errors().stream().anyMatch(e -> e.contains(APPRENTICE.toString()) && e.contains("bad")),
                 "broken: " + broken);
 
         SkillTrees.Loaded levels = SkillTrees.load(Map.of(APPRENTICE, JsonParser.parseString("{\"currency\":\"xp_levels\","
-                + "\"points_from\":[{\"advancement\":\"testpack:skill/gift\",\"points\":1}],\"nodes\":[" + node + "]}")), powers(helper));
+                + "\"points_from\":[{\"advancement\":\"testpack:skill/gift\",\"points\":1}],\"nodes\":[" + node + "]}")), powers(helper)::get, JsonOps.INSTANCE);
         helper.assertTrue(levels.trees().containsKey(APPRENTICE) && levels.errors().isEmpty() && levels.warnings().size() == 1, "xp_levels: " + levels);
         helper.succeed();
     }

@@ -638,13 +638,15 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
 /btm skill reset &lt;targets&gt; &lt;power&gt;
 /btm skill info &lt;target&gt; &lt;power&gt;
 /btm mastery add &lt;targets&gt; &lt;power&gt; &lt;xp&gt;
-/btm mastery set &lt;targets&gt; &lt;power&gt; &lt;level&gt;</code></pre></figure>
+/btm mastery set &lt;targets&gt; &lt;power&gt; &lt;level&gt;
+/btm check [&lt;namespace&gt;]</code></pre></figure>
   <p>Revoke also takes back the unlock advancement, so the power can be earned again. Example: <code>/btm power grant @s btm:voidwalker</code>.</p>
   <ul class="ticks">
     <li><span><code>quest reset</code> goes back to a quest's first step; <code>quest skip</code> finishes the current step (the last one unlocks the power).</span></li>
     <li><span><code>skill points … add</code> gives (or, negative, takes) extra points; <code>set</code> makes the <em>available</em> points exactly that number. Command points stay between −1,000,000 and 1,000,000. Both refuse a tree paid in XP levels. Example: <code>/btm skill points @s btm:pyromancer add 20</code>.</span></li>
     <li><span><code>skill unlock</code> gives a node for free, ignoring what it needs and costs. A free node uses no points and a reset refunds nothing for it.</span></li>
     <li><span><code>skill reset</code> works like the Reset tree button (also in combat). <code>skill info</code> prints mastery, XP, available points and owned nodes.</span></li>
+    <li><span><code>check</code> lists the mistakes in packs' files: broken JSON, misspelled fields, ids that don't exist and, when a player runs it, missing names and textures. Run it after editing and before restarting: a broken file still stops the world loading. Just added the pack? <code>/reload</code> first.</span></li>
     <li><span><code>mastery set</code> is capped at the tree's highest level. Both mastery commands need a tree with <code>mastery</code>.</span></li>
   </ul>
 </section>
@@ -761,7 +763,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
   </div>
   <div class="tbl"><table class="stack"><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody id="t-power"></tbody></table></div>
   <p>Add the power's id to a universe's <code>powers</code> list to show it in "Powers found". Names and descriptions go in a resource pack lang file, like universes.</p>
-  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken power file (unknown type, a value out of range, an empty set or more than 5 abilities) stops the world loading, and the log names the file and setting. Unknown fields are silently ignored, so check spelling. Restart the world after changes; <code>/reload</code> isn't enough.</p></div>
+  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken power file (unknown type, a value out of range, an empty set or more than 5 abilities) stops the world loading, and the log names the file and setting. Unknown fields are ignored; <code>/btm check</code> lists them. Restart the world after changes; <code>/reload</code> isn't enough.</p></div>
 </section>
 
 <section class="sec" id="find-power" data-name="Cores & quests">
@@ -1053,7 +1055,7 @@ $('uni-rules').innerHTML = [
   'A dimension belongs to exactly one universe. If two list it, the universe whose id sorts first keeps it, and the log shows an ERROR.',
   'Dimensions no universe lists join Universe-001 (<code>btm:base</code>).',
   'A universe listing a dimension that doesn\'t exist logs a WARN and skips it. A universe with no planet the player can see is hidden.',
-  'A malformed universe or planet file stops the world loading, and the log names the file and its pack. Misspelled fields are ignored without a warning.',
+  'A malformed universe or planet file stops the world loading, and the log names the file and its pack. Misspelled fields are ignored; <code>/btm check</code> lists them.',
   'Changes need a world restart. <code>/reload</code> isn\'t enough, and a new dimension only exists after a restart.',
   'To start your own pack, copy <code>examples/starter_pack</code>: one universe, planet, power, skill tree and quest, with a README that says what to change.',
   'To try the example, copy <code>examples/test_pack</code> into <code>saves/&lt;world&gt;/datapacks/</code> (and into <code>resourcepacks/</code> for names) and restart the world.'

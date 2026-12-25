@@ -85,7 +85,7 @@ powers and equip up to 3; one of them is selected, and its abilities fill the 5 
 - **Commands** (permission level 2): `/btm power grant <targets> <power>`, `/btm power revoke <targets> <power>`
   (also revokes the unlock advancement, so it can be earned again), `/btm power list [<target>]`. Quest
   commands are under [Finding powers](#finding-powers-cores-and-quests), skill and mastery commands under
-  [Skill trees](#skill-trees).
+  [Skill trees](#skill-trees). `/btm check [<namespace>]` lists the mistakes in packs, see [Check your pack](#check-your-pack).
 - The Portal Device shows "Powers found X/Y" for each universe that lists powers.
 
 ### Known limits
@@ -199,7 +199,7 @@ Everything else is unused.
 - A universe with no planet the player can see is hidden.
 - A malformed universe or planet file (bad JSON, a missing required field, a wrong type, gravity of 0 or less) stops
   the world loading, and the log names the file and the pack it came from.
-- Unknown or misspelled fields are ignored without a warning, so check the spelling of every field name.
+- Unknown or misspelled fields are ignored when the world loads; [`/btm check`](#check-your-pack) lists them.
 - Universes, planets and dimensions are read when the world starts. After adding or changing them, restart the world
   (`/reload` is not enough, and a new dimension only exists after a restart).
 
@@ -216,6 +216,24 @@ Datapacks cannot carry translations. Put them in a resource pack at `assets/<nam
 ```
 
 Without one, the device shows the raw universe key and description key, and the dimension id as the planet name.
+
+### Check your pack
+
+`/btm check` (permission level 2, also from the console) lists the mistakes in every pack's `btm` files, `/btm check mypack` only those
+in `data/mypack`:
+
+```
+Checked 14 files: 1 error, 1 warning
+✖ data/mypack/btm/power/my_power.json: missing field "name"
+⚠ data/mypack/btm/power/my_power.json: unknown field "abilities[0].cooldwon", did you mean "cooldown"?
+```
+
+- It finds broken files, misspelled fields and folders, and powers, dimensions and advancements that don't exist. When a player runs
+  it, it also finds names without text and missing textures in that player's resource packs.
+- It reads the files as they are now, so **edit, check, then restart**: a broken universe, planet, power, quest or tree
+  still stops the world loading. It changes nothing itself.
+- Run `/reload` first if you just added the pack or a new namespace folder.
+- Chat shows the first 20 problems, the log all of them.
 
 ### Trying the example pack
 

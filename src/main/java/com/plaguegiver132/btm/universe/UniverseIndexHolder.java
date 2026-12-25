@@ -1,8 +1,11 @@
 package com.plaguegiver132.btm.universe;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import com.plaguegiver132.btm.BeyondTheMultiverse;
 import com.plaguegiver132.btm.power.Power;
@@ -34,29 +37,38 @@ public final class UniverseIndexHolder {
             else BeyondTheMultiverse.LOGGER.warn(problem.message());
         }
 
-        for (Map.Entry<ResourceKey<Planet>, Planet> e : server.registryAccess().registryOrThrow(BtmRegistries.PLANET).entrySet()) {
-            ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, e.getKey().location());
-            if (!existing.contains(dim)) {
-                BeyondTheMultiverse.LOGGER.warn("Planet {} describes a dimension that does not exist on this server", dim.location());
-            }
-            e.getValue().lock().filter(lock -> server.getAdvancements().get(lock) == null).ifPresent(lock ->
-                    BeyondTheMultiverse.LOGGER.warn("Planet {} is locked behind advancement {}, which does not exist; the planet stays locked", dim.location(), lock));
-        }
-
+        Predicate<ResourceLocation> advancements = a -> server.getAdvancements().get(a) != null;
         Registry<Power> powers = server.registryAccess().registryOrThrow(BtmRegistries.POWER);
-        for (Map.Entry<ResourceKey<Power>, Power> e : powers.entrySet()) {
-            e.getValue().unlock().filter(unlock -> server.getAdvancements().get(unlock) == null).ifPresent(unlock ->
-                    BeyondTheMultiverse.LOGGER.warn("Power {} is unlocked by advancement {}, which does not exist; the power can only come from a core, a quest or a command", e.getKey().location(), unlock));
-        }
-        for (Map.Entry<ResourceKey<Universe>, Universe> e : universes.entrySet()) {
-            for (ResourceLocation power : e.getValue().powers()) {
-                if (!powers.containsKey(power)) {
-                    BeyondTheMultiverse.LOGGER.warn("Universe {} lists power {}, which does not exist; it is not counted", e.getKey().location(), power);
-                }
-            }
-        }
+        List<String> warnings = new ArrayList<>();
+        server.registryAccess().registryOrThrow(BtmRegistries.PLANET).entrySet().forEach(e ->
+                warnings.addAll(problems(e.getKey().location(), e.getValue(), existing::contains, advancements)));
+        powers.entrySet().forEach(e -> warnings.addAll(problems(e.getKey().location(), e.getValue(), advancements)));
+        universes.forEach((id, universe) -> warnings.addAll(problems(id.location(), universe, powers::containsKey)));
+        warnings.forEach(BeyondTheMultiverse.LOGGER::warn);
 
         index = built;
+    }
+
+    /** What a planet file refers to that does not exist. */
+    public static List<String> problems(ResourceLocation id, Planet planet, Predicate<ResourceKey<Level>> dimensions, Predicate<ResourceLocation> advancements) {
+        List<String> problems = new ArrayList<>();
+        if (!dimensions.test(ResourceKey.create(Registries.DIMENSION, id)))
+            problems.add("Planet " + id + " describes a dimension that does not exist on this server");
+        planet.lock().filter(advancements.negate()).ifPresent(lock ->
+                problems.add("Planet " + id + " is locked behind advancement " + lock + ", which does not exist; the planet stays locked"));
+        return problems;
+    }
+
+    /** What a power file refers to that does not exist. */
+    public static List<String> problems(ResourceLocation id, Power power, Predicate<ResourceLocation> advancements) {
+        return power.unlock().filter(advancements.negate()).map(unlock -> "Power " + id + " is unlocked by advancement " + unlock
+                + ", which does not exist; the power can only come from a core, a quest or a command").stream().toList();
+    }
+
+    /** The powers a universe file lists that do not exist; {@link UniverseIndex} checks its dimensions. */
+    public static List<String> problems(ResourceLocation id, Universe universe, Predicate<ResourceLocation> powers) {
+        return universe.powers().stream().filter(powers.negate())
+                .map(power -> "Universe " + id + " lists power " + power + ", which does not exist; it is not counted").toList();
     }
 
     public static void onServerStopped(ServerStoppedEvent event) {

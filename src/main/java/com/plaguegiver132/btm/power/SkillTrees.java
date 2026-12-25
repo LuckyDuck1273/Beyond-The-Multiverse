@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import com.google.gson.Gson;
@@ -17,12 +19,12 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import com.plaguegiver132.btm.BeyondTheMultiverse;
 import com.plaguegiver132.btm.power.ability.Settings;
 import com.plaguegiver132.btm.universe.BtmRegistries;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -55,7 +57,7 @@ public final class SkillTrees {
         event.addListener(new SimpleJsonResourceReloadListener(new Gson(), "btm/skill_tree") {
             @Override
             protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager resources, ProfilerFiller profiler) {
-                Loaded loaded = load(files, registries.registryOrThrow(BtmRegistries.POWER));
+                Loaded loaded = load(files, registries.registryOrThrow(BtmRegistries.POWER)::get, JsonOps.INSTANCE);
                 loaded.warnings().forEach(BeyondTheMultiverse.LOGGER::warn);
                 if (!loaded.errors().isEmpty()) throw new IllegalStateException("Broken skill tree files:\n" + String.join("\n", loaded.errors()));
                 trees = loaded.trees();
@@ -64,19 +66,19 @@ public final class SkillTrees {
     }
 
     /** Decodes and checks every file; a file whose power does not exist is skipped with a warning. */
-    public static Loaded load(Map<ResourceLocation, JsonElement> files, Registry<Power> powers) {
+    public static Loaded load(Map<ResourceLocation, JsonElement> files, Function<ResourceLocation, Power> powers, DynamicOps<JsonElement> ops) {
         Map<ResourceLocation, SkillTree> loaded = new HashMap<>();
         List<String> warnings = new ArrayList<>();
         List<String> errors = new ArrayList<>();
         files.forEach((id, json) -> {
-            Power power = powers.get(id);
+            Power power = powers.apply(id);
             if (power == null) {
                 warnings.add("Skill tree " + id + " is for power " + id + ", which does not exist; the tree is ignored");
                 return;
             }
-            DataResult<SkillTree> result = SkillTree.CODEC.parse(JsonOps.INSTANCE, json).flatMap(tree -> check(tree, power));
+            DataResult<SkillTree> result = SkillTree.CODEC.parse(ops, json).flatMap(tree -> check(tree, power));
             if (result.error().isPresent()) {
-                List<String> nodes = nodeErrors(json);
+                List<String> nodes = nodeErrors(json, ops);
                 if (nodes.isEmpty()) errors.add("Skill tree " + id + ": " + result.error().get().message());
                 else nodes.forEach(e -> errors.add("Skill tree " + id + " " + e));
                 return;
@@ -92,12 +94,12 @@ public final class SkillTrees {
     }
 
     /** Each "nodes" entry that fails to decode on its own, as "node &lt;id or #index&gt;: message". */
-    private static List<String> nodeErrors(JsonElement json) {
+    private static List<String> nodeErrors(JsonElement json, DynamicOps<JsonElement> ops) {
         List<String> errors = new ArrayList<>();
         if (!(json instanceof JsonObject file && file.get("nodes") instanceof JsonArray nodes)) return errors;
         for (int i = 0; i < nodes.size(); i++) {
             JsonElement node = nodes.get(i);
-            Optional<String> error = SkillTree.Node.CODEC.parse(JsonOps.INSTANCE, node).error().map(DataResult.Error::message);
+            Optional<String> error = SkillTree.Node.CODEC.parse(ops, node).error().map(DataResult.Error::message);
             if (error.isEmpty()) continue;
             String name = node instanceof JsonObject o && o.get("id") instanceof JsonPrimitive p && p.isString() ? p.getAsString() : "#" + i;
             errors.add("node " + name + ": " + error.get());
@@ -253,16 +255,21 @@ public final class SkillTrees {
     /** Warns about condition and points_from advancements that do not exist. */
     public static void warnMissingAdvancements(MinecraftServer server) {
         ServerAdvancementManager advancements = server.getAdvancements();
-        trees.forEach((id, tree) -> {
-            for (SkillTree.Node node : tree.nodes()) {
-                node.condition().filter(a -> advancements.get(a) == null).ifPresent(a -> BeyondTheMultiverse.LOGGER.warn(
-                        "Skill tree {} node {} needs advancement {}, which does not exist; the node can never be bought", id, node.id(), a));
-            }
-            for (SkillTree.PointsFrom from : tree.pointsFrom()) {
-                if (advancements.get(from.advancement()) == null) BeyondTheMultiverse.LOGGER.warn(
-                        "Skill tree {} gives points for advancement {}, which does not exist; those points can never be earned", id, from.advancement());
-            }
-        });
+        trees.forEach((id, tree) -> missingAdvancements(id, tree, a -> advancements.get(a) != null).forEach(BeyondTheMultiverse.LOGGER::warn));
+    }
+
+    /** One warning per condition or points_from advancement that does not exist. */
+    public static List<String> missingAdvancements(ResourceLocation id, SkillTree tree, Predicate<ResourceLocation> exists) {
+        List<String> warnings = new ArrayList<>();
+        for (SkillTree.Node node : tree.nodes()) {
+            node.condition().filter(exists.negate()).ifPresent(a -> warnings.add(
+                    "Skill tree " + id + " node " + node.id() + " needs advancement " + a + ", which does not exist; the node can never be bought"));
+        }
+        for (SkillTree.PointsFrom from : tree.pointsFrom()) {
+            if (!exists.test(from.advancement())) warnings.add(
+                    "Skill tree " + id + " gives points for advancement " + from.advancement() + ", which does not exist; those points can never be earned");
+        }
+        return warnings;
     }
 
     private static Optional<String> badIndex(Power power, int set, int ability) {

@@ -2,6 +2,7 @@ package com.plaguegiver132.btm.network;
 
 import com.plaguegiver132.btm.BeyondTheMultiverse;
 import com.plaguegiver132.btm.Config;
+import com.plaguegiver132.btm.client.AssetCheck;
 import com.plaguegiver132.btm.client.DeviceAnimations;
 import com.plaguegiver132.btm.client.power.ClientPowers;
 import com.plaguegiver132.btm.client.vfx.BeamRenderer;
@@ -29,7 +30,7 @@ public final class BtmNetwork {
 
     // Handlers run on the main thread: that is the 1.21.1 registrar default.
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("7")
+        event.registrar("8")
                 // Lambdas, not method references, so DeviceAnimations only loads when a client runs them; a dedicated server never does.
                 .playToClient(OpenDevicePayload.TYPE, OpenDevicePayload.STREAM_CODEC, (payload, context) -> DeviceAnimations.onOpenDevice(payload))
                 .playToClient(PowerSyncPayload.TYPE, PowerSyncPayload.STREAM_CODEC, (payload, context) -> ClientPowers.onSync(payload))
@@ -38,6 +39,7 @@ public final class BtmNetwork {
                 .playToClient(ScreenEffectPayload.TYPE, ScreenEffectPayload.STREAM_CODEC, (payload, context) -> ScreenEffects.handle(payload))
                 .playToClient(ThreatsPayload.TYPE, ThreatsPayload.STREAM_CODEC, (payload, context) -> ThreatOutline.handle(payload))
                 .playToClient(PowerCooldownPayload.TYPE, PowerCooldownPayload.STREAM_CODEC, (payload, context) -> ClientPowers.onCooldown(payload))
+                .playToClient(CheckAssetsPayload.TYPE, CheckAssetsPayload.STREAM_CODEC, (payload, context) -> AssetCheck.handle(payload))
                 .playToServer(UsePowerPayload.TYPE, UsePowerPayload.STREAM_CODEC,
                         (payload, context) -> ActiveAbilities.use((ServerPlayer) context.player(), payload.slot()))
                 .playToServer(SwitchPowerPayload.TYPE, SwitchPowerPayload.STREAM_CODEC,

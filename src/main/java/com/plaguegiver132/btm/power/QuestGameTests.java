@@ -361,7 +361,7 @@ public class QuestGameTests {
     }
 
     private static Quests.Loaded load(GameTestHelper helper, ResourceLocation id, String json) {
-        return Quests.load(Map.of(id, JsonParser.parseString(json)), powers(helper), ops(helper));
+        return Quests.load(Map.of(id, JsonParser.parseString(json)), powers(helper)::containsKey, ops(helper));
     }
 
     private static void assertBroken(GameTestHelper helper, String json, String message) {

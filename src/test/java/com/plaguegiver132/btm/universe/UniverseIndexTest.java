@@ -139,6 +139,6 @@ class UniverseIndexTest {
 
         UniverseIndex index = new UniverseIndex(all, Set.of(EMBER_PRIME));
 
-        assertEquals(List.of(new UniverseIndex.Problem(false, "Universe btm:base is missing")), index.problems());
+        assertEquals(List.of(new UniverseIndex.Problem(false, BtmRegistries.BASE, "Universe btm:base is missing")), index.problems());
     }
 }

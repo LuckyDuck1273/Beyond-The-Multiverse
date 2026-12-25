@@ -16,7 +16,8 @@ import net.minecraft.world.level.Level;
  * A dimension belongs to exactly one universe; dimensions nobody claims go to {@link BtmRegistries#BASE}.
  */
 public final class UniverseIndex {
-    public record Problem(boolean error, String message) {}
+    /** {@code universe}: the one whose file has the mistake. */
+    public record Problem(boolean error, ResourceKey<Universe> universe, String message) {}
 
     // "Sorts first" means namespace:path string order (ResourceLocation's own compareTo puts the path first).
     private static final Comparator<ResourceKey<?>> BY_ID = Comparator.comparing(k -> k.location().toString());
@@ -34,13 +35,13 @@ public final class UniverseIndex {
             for (ResourceKey<Level> dim : all.get(id).dimensions()) {
                 ResourceKey<Universe> owner = owners.get(dim);
                 if (!existing.contains(dim)) {
-                    problems.add(new Problem(false, "Universe " + id.location() + " lists dimension " + dim.location()
+                    problems.add(new Problem(false, id, "Universe " + id.location() + " lists dimension " + dim.location()
                             + ", which does not exist on this server; skipped"));
                 } else if (owner == null) {
                     owners.put(dim, id);
                     owned.add(dim);
                 } else if (!owner.equals(id)) {
-                    problems.add(new Problem(true, "Dimension " + dim.location() + " is claimed by universes " + owner.location()
+                    problems.add(new Problem(true, id, "Dimension " + dim.location() + " is claimed by universes " + owner.location()
                             + " and " + id.location() + "; " + owner.location() + " keeps it"));
                 }
             }
@@ -53,7 +54,7 @@ public final class UniverseIndex {
             unclaimed.forEach(d -> owners.put(d, BtmRegistries.BASE));
             dimensions.get(BtmRegistries.BASE).addAll(unclaimed);
         } else {
-            problems.add(new Problem(false, "Universe " + BtmRegistries.BASE.location() + " is missing" + (unclaimed.isEmpty() ? ""
+            problems.add(new Problem(false, BtmRegistries.BASE, "Universe " + BtmRegistries.BASE.location() + " is missing" + (unclaimed.isEmpty() ? ""
                     : ", so these unclaimed dimensions belong to no universe: " + unclaimed.stream().map(ResourceKey::location).toList())));
         }
         dimensions.replaceAll((id, dims) -> List.copyOf(dims));

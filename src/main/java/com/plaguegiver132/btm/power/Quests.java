@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -15,7 +16,6 @@ import com.mojang.serialization.DynamicOps;
 import com.plaguegiver132.btm.BeyondTheMultiverse;
 import com.plaguegiver132.btm.universe.BtmRegistries;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -46,7 +46,7 @@ public final class Quests {
             @Override
             protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager resources, ProfilerFiller profiler) {
                 // The listener's own ops: the event's registries, plus tags that are still loading.
-                Loaded loaded = load(files, registries.registryOrThrow(BtmRegistries.POWER), makeConditionalOps());
+                Loaded loaded = load(files, registries.registryOrThrow(BtmRegistries.POWER)::containsKey, makeConditionalOps());
                 loaded.warnings().forEach(BeyondTheMultiverse.LOGGER::warn);
                 if (!loaded.errors().isEmpty()) throw new IllegalStateException("Broken quest files:\n" + String.join("\n", loaded.errors()));
                 quests = loaded.quests();
@@ -55,12 +55,12 @@ public final class Quests {
     }
 
     /** Decodes every file; a file whose power does not exist is skipped with a warning. */
-    public static Loaded load(Map<ResourceLocation, JsonElement> files, Registry<Power> powers, DynamicOps<JsonElement> ops) {
+    public static Loaded load(Map<ResourceLocation, JsonElement> files, Predicate<ResourceLocation> powers, DynamicOps<JsonElement> ops) {
         Map<ResourceLocation, Quest> loaded = new HashMap<>();
         List<String> warnings = new ArrayList<>();
         List<String> errors = new ArrayList<>();
         files.forEach((id, json) -> {
-            if (!powers.containsKey(id)) {
+            if (!powers.test(id)) {
                 warnings.add("Quest " + id + " is for power " + id + ", which does not exist; the quest is ignored");
                 return;
             }

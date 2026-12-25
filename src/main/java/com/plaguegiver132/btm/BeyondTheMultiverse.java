@@ -3,6 +3,7 @@ package com.plaguegiver132.btm;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.plaguegiver132.btm.check.CheckCommand;
 import com.plaguegiver132.btm.device.PortalDeviceItem;
 import com.plaguegiver132.btm.network.BtmNetwork;
 import com.plaguegiver132.btm.portal.PortalEntity;
@@ -117,6 +118,7 @@ public class BeyondTheMultiverse {
         NeoForge.EVENT_BUS.addListener(PowerService::onLogin);
         NeoForge.EVENT_BUS.addListener(PowerCommands::register);
         NeoForge.EVENT_BUS.addListener(SkillCommands::register);
+        NeoForge.EVENT_BUS.addListener(CheckCommand::register);
         NeoForge.EVENT_BUS.addListener(SkillTrees::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> SkillTrees.warnMissingAdvancements(event.getServer()));
         NeoForge.EVENT_BUS.addListener(SkillService::onAdvancementProgress);

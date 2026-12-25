@@ -80,6 +80,9 @@ You can also rename the `starter_pack` folder itself, in both places.
 
 Edit the copy in the world's `datapacks` folder for `data` files, and the copy in `resourcepacks` for names.
 
+Right after editing, before you reload or restart, run `/btm check mypack` in the game. It lists the mistakes in your files, such as a
+misspelled field, a missing name or a power that doesn't exist.
+
 | You changed | Do this |
 |-------------|---------|
 | Skill tree or quest | `/reload` |
@@ -87,4 +90,4 @@ Edit the copy in the world's `datapacks` folder for `data` files, and the copy i
 | Names in `en_us.json` | `F3` + `T` |
 
 If the world does not open after a change, a file has a mistake: `logs/latest.log` names the file. A misspelled field
-name gives no error, it is just ignored, so check spelling first when a change does nothing.
+name doesn't stop the world, it is just ignored: when a change does nothing, run `/btm check mypack`.
