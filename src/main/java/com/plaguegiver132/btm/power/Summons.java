@@ -31,6 +31,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.ICancellableEvent;
@@ -39,9 +41,11 @@ import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -73,7 +77,7 @@ public final class Summons {
         }
     }
 
-    /** What every saved summon loads as: it may not join a level again. */
+    /** What every saved summon loads as, also a live one edited by /data: it may not join a level again, hurts nobody and leaves. */
     static final Summon STALE = new Summon(null, null);
 
     private static final ResourceLocation STRENGTH = ResourceLocation.fromNamespaceAndPath(BeyondTheMultiverse.MODID, "summon_strength");
@@ -91,6 +95,8 @@ public final class Summons {
         bus.addListener(Summons::onChangeTarget);
         bus.addListener(EventPriority.HIGH, Summons::onIncomingDamage); // before passives react to a hit that is refused
         bus.addListener(Summons::onDamaged);
+        bus.addListener(EventPriority.HIGHEST, Summons::onDeath);
+        bus.addListener(Summons::onImpact);
         bus.addListener(Summons::onEffect);
         bus.addListener(Summons::onExplosion);
         bus.addListener(Summons::onServerTick);
@@ -117,10 +123,13 @@ public final class Summons {
         return entity == null ? null : entity.getExistingDataOrNull(PowerAttachments.SUMMON);
     }
 
-    /** From the shooter, or from the shot itself when the shooter is gone. */
+    /** From who is responsible, or from the shot itself when its shooter is gone: one a rival deflected is the rival's. */
+    private static Summon of(Entity responsible, Entity direct) {
+        return of(responsible != null ? responsible : direct);
+    }
+
     private static Summon of(DamageSource source) {
-        Summon summon = of(source.getEntity());
-        return summon != null ? summon : of(source.getDirectEntity());
+        return of(source.getEntity(), source.getDirectEntity());
     }
 
     /** Who summoned {@code entity}, or null. */
@@ -130,7 +139,7 @@ public final class Summons {
     }
 
     private static boolean mayHurt(Summon summon, Entity target) {
-        return !AreaDamage.isFriend(summon.caster, target) && AreaDamage.canHit(summon.caster, target);
+        return summon != STALE && !AreaDamage.isFriend(summon.caster, target) && AreaDamage.canHit(summon.caster, target);
     }
 
     // ---- Coming and going.
@@ -183,7 +192,7 @@ public final class Summons {
 
     private static void dismiss(Mob mob) {
         if (mob.isRemoved()) return;
-        puff((ServerLevel) mob.level(), mob, of(mob).ability.color());
+        if (of(mob) != STALE) puff((ServerLevel) mob.level(), mob, of(mob).ability.color());
         Vfx.sound((ServerLevel) mob.level(), mob.position(), SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.7f, 1.2f);
         mob.discard();
     }
@@ -228,6 +237,10 @@ public final class Summons {
         LIVE.removeIf(Entity::isRemoved);
         for (Mob mob : List.copyOf(LIVE)) {
             Summon summon = of(mob);
+            if (summon == STALE) {
+                dismiss(mob);
+                continue;
+            }
             ServerPlayer caster = summon.caster;
             boolean lost = now % 20 == 0 && summon.credit != null && !PowerService.get(caster).slots().contains(Optional.of(summon.credit.power()));
             if (now >= summon.until || !caster.isAlive() || caster.isRemoved() || caster.level() != mob.level() || lost) dismiss(mob);
@@ -300,6 +313,21 @@ public final class Summons {
         }
     }
 
+    /** Called off before anyone counts it, or a rival's summons would be free kills: no stats, advancements, mastery or sculk. A totem has had its turn by now. */
+    private static void onDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof Mob mob) || of(mob) == null) return;
+        event.setCanceled(true);
+        dismiss(mob);
+    }
+
+    /** Without its shooter a shot passes for one that may light fires (vanilla only asks mobs), so it ends at the block it hits. */
+    private static void onImpact(ProjectileImpactEvent event) {
+        Projectile shot = event.getProjectile();
+        if (of(shot) == null || shot.getOwner() != null || event.getRayTraceResult().getType() != HitResult.Type.BLOCK) return;
+        event.setCanceled(true);
+        shot.discard();
+    }
+
     /** Harmful effects that come without a hit: a witch's splash, a warden's darkness. */
     private static void onEffect(MobEffectEvent.Applicable event) {
         Summon summon = of(event.getEffectSource());
@@ -309,7 +337,7 @@ public final class Summons {
 
     /** No blocks, no items or decorations, and no knockback for friends. */
     private static void onExplosion(ExplosionEvent.Detonate event) {
-        Summon summon = of(event.getExplosion().getDirectSourceEntity());
+        Summon summon = of(event.getExplosion().getIndirectSourceEntity(), event.getExplosion().getDirectSourceEntity());
         if (summon == null) return;
         event.getAffectedBlocks().clear();
         event.getAffectedEntities().removeIf(e -> !mayHurt(summon, e));

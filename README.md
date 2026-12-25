@@ -336,16 +336,18 @@ them. Put players on teams (`/team`) for PvP.
 ```
 
 - `entity` can be any mob, also from other mods. An unknown id or something that is not alive (a boat) stops the world
-  loading. Types in the entity type tag `btm:not_summonable` (the ender dragon and the wither; add your own in
+  loading. Types in the entity type tag `btm:not_summonable` (add your own in
   `data/btm/tags/entity_type/not_summonable.json`) and living things that are not mobs (armor stands) load, but the key
-  does nothing and the log says why once.
+  does nothing and the log says why once. The tag holds the ender dragon and the wither (bosses), the bee (fills hives and
+  never attacks), the villager (keeps beds and job sites claimed) and the shulker (its copies are real).
 - They appear on safe, dry ground within 4 blocks that you can see. Nothing happens if there is none.
 - They attack what you hit and what hits you, within 32 blocks of you, and otherwise follow you. Mobs without an attack
   only follow. Wardens and piglins sometimes don't join in, because they also need a reason of their own.
 - They leave after `duration`, and when you die, log out, change dimension, or lose or unequip the power. Casting again
   replaces your earlier summons of the same power and entity type.
 - They drop no items or XP, can't be used, ridden, leashed, split or converted, and don't change blocks. Their kills are
-  yours: loot, XP, mastery and `btm:ability_kill`.
+  yours: loot, XP, mastery and `btm:ability_kill`. Killing a summon counts as no kill.
+- Friends take no damage, but a ravager's roar still knocks them back.
 - On Peaceful, hostile monsters still vanish at once, summoned or not. Undead ones don't burn in the sun.
 
 ### Rules

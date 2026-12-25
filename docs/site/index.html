@@ -920,7 +920,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
   <div class="tbl"><table class="stack"><thead><tr><th>Type</th><th>Kind</th><th>Settings</th><th>What it does</th></tr></thead><tbody id="t-ab"></tbody></table><div class="empty" id="empty" hidden>No ability matches. Try another word.</div></div>
   <h3 class="mt">Summoning</h3>
   <figure class="code" data-file="one entry of a power's &quot;abilities&quot;"><pre><code data-lang="json">{ "type": "btm:summon", "entity": "minecraft:wolf", "count": 2, "strength": 1.5, "duration": 900, "color": "#9FE8FF" }</code></pre></figure>
-  <p><code>entity</code> can be any mob, also from other mods, except types in the tag <code>btm:not_summonable</code> (the ender dragon and the wither). Summons attack what you hit and what hits you, follow you otherwise, drop nothing and break nothing; their kills count as yours. On Peaceful, hostile monsters still vanish.</p>
+  <p><code>entity</code> can be any mob, also from other mods, except types in the tag <code>btm:not_summonable</code>: the ender dragon and the wither (bosses), the bee (fills hives and never attacks), the villager (keeps beds and job sites claimed) and the shulker (its copies are real). Summons attack what you hit and what hits you, follow you otherwise, drop nothing and break nothing; their kills count as yours, and killing a summon counts as no kill. Friends take no damage, but a ravager's roar still knocks them back. On Peaceful, hostile monsters still vanish.</p>
   <p>Heals, shields and summons treat every player who is not on another team as a friend. Without teams that includes rivals nearby: use <code>/team</code> for PvP.</p>
 </section>
 

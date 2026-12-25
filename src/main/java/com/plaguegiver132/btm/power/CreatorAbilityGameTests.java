@@ -2,6 +2,7 @@ package com.plaguegiver132.btm.power;
 
 import static com.plaguegiver132.btm.power.PowerGameTests.aimedUp;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +27,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -41,6 +43,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.projectile.LargeFireball;
+import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -156,7 +160,7 @@ public class CreatorAbilityGameTests {
     @GameTest(template = "empty", batch = "summon_refused")
     public static void summonRefusals(GameTestHelper helper) {
         MockPlayer player = guardian(helper);
-        for (EntityType<?> type : List.of(EntityType.ENDER_DRAGON, EntityType.WITHER, EntityType.ARMOR_STAND)) // two by the tag, one that is no Mob
+        for (EntityType<?> type : List.of(EntityType.ENDER_DRAGON, EntityType.WITHER, EntityType.BEE, EntityType.VILLAGER, EntityType.SHULKER, EntityType.ARMOR_STAND)) // all by the tag but the last, which is no Mob
             helper.assertTrue(!cast(player, summon(type, 1, 1)), type + " summoned");
         player.teleportTo(player.getX(), player.getY() + 10, player.getZ());
         helper.assertTrue(!cast(player, summon(EntityType.WOLF, 1, 1)) && mine(player).isEmpty(), "summoned in mid air");
@@ -247,27 +251,39 @@ public class CreatorAbilityGameTests {
     /** Mobs with a Brain, that attack players or everything on their own: they spare a friend beside them, and still fight on command. */
     @GameTest(template = "empty", batch = "summon_brain", timeoutTicks = 500)
     public static void brainMobsObey(GameTestHelper helper) {
-        MockPlayer player = guardian(helper), friend = friend(helper, player, 2);
-        friend.creative = player.creative = false;
-        for (EntityType<?> type : List.of(EntityType.PIGLIN_BRUTE, EntityType.ZOGLIN, EntityType.PIGLIN, EntityType.WARDEN)) helper.assertTrue(cast(player, summon(type, 1, 1)), type + " refused");
+        // A caster and a foe each: hits on a shared foe would be lost to the hurt immunity the others' hits give it.
+        List<EntityType<? extends Mob>> types = List.of(EntityType.PIGLIN_BRUTE, EntityType.ZOGLIN, EntityType.PIGLIN, EntityType.WARDEN);
+        List<MockPlayer> casters = types.stream().map(t -> guardian(helper)).toList();
+        MockPlayer player = casters.getFirst(), friend = friend(helper, player, 2);
+        friend.creative = false;
+        List<Mob> foes = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            casters.get(i).creative = false;
+            helper.assertTrue(cast(casters.get(i), summon(types.get(i), 1, 1)), types.get(i) + " refused");
+            foes.add(add(player, EntityType.IRON_GOLEM.create(helper.getLevel()), i < 2 ? 4 : -4, i % 2 == 0 ? 4 : -4));
+            foes.get(i).setNoAi(true);
+        }
         Mob bystander = add(player, EntityType.COW.create(helper.getLevel()), 0, 3);
-        Mob foe = add(player, EntityType.IRON_GOLEM.create(helper.getLevel()), 4, 4);
-        foe.setNoAi(true);
         bystander.setNoAi(true);
-        Set<EntityType<?>> hitBy = new HashSet<>();
+        Set<EntityType<?>> fought = new HashSet<>();
         int[] ticks = {0};
         helper.onEachTick(() -> {
-            for (LivingEntity spared : List.of(player, friend)) helper.assertTrue(spared.getHealth() == spared.getMaxHealth(), "hurt: " + spared);
-            helper.assertTrue(!friend.hasEffect(MobEffects.DARKNESS), "darkened");
+            for (LivingEntity spared : casters) helper.assertTrue(spared.getHealth() == spared.getMaxHealth(), "hurt: " + spared);
+            helper.assertTrue(friend.getHealth() == friend.getMaxHealth() && !friend.hasEffect(MobEffects.DARKNESS), "friend hurt or darkened");
             if (++ticks[0] == 150) {
-                helper.assertTrue(foe.getHealth() == 100 && bystander.getHealth() == bystander.getMaxHealth(), "attacked unasked");
-                foe.hurt(player.damageSources().playerAttack(player), 1);
+                helper.assertTrue(foes.stream().allMatch(f -> f.getHealth() == 100) && bystander.getHealth() == bystander.getMaxHealth(), "attacked unasked");
+                for (int i = 0; i < 4; i++) foes.get(i).hurt(casters.get(i).damageSources().playerAttack(casters.get(i)), 1);
             }
-            if (ticks[0] > 150 && foe.getLastHurtByMob() instanceof Mob mob) hitBy.add(mob.getType());
-            foe.setHealth(100);
+            for (int i = 0; i < 4; i++) {
+                if (ticks[0] > 150 && foes.get(i).getLastHurtByMob() instanceof Mob mob) {
+                    helper.assertTrue(mob.getType() == types.get(i), mob + " hit another's foe");
+                    fought.add(mob.getType());
+                }
+                foes.get(i).setHealth(100);
+            }
         });
         helper.succeedWhen(() -> {
-            helper.assertTrue(hitBy.containsAll(List.of(EntityType.PIGLIN_BRUTE, EntityType.ZOGLIN)), "only these fought: " + hitBy);
+            helper.assertTrue(fought.containsAll(List.of(EntityType.PIGLIN_BRUTE, EntityType.ZOGLIN)), "only these fought: " + fought);
             cleanUp(player);
         });
     }
@@ -321,6 +337,74 @@ public class CreatorAbilityGameTests {
         end(helper, player);
     }
 
+    /** /data merge reloads a live summon or shot as a saved one: it leaves, and hurts nobody and lights nothing until then. */
+    @GameTest(template = "empty", batch = "summon_edited", timeoutTicks = 100)
+    public static void editedSummonsLeave(GameTestHelper helper) {
+        MockPlayer player = guardian(helper);
+        Mob cow = add(player, EntityType.COW.create(helper.getLevel()), 4, 0);
+        cow.setNoAi(true);
+        cast(player, summon(EntityType.BLAZE, 1, 1));
+        cast(player, summon(EntityType.WOLF, 1, 1));
+        Mob blaze = mine(player, EntityType.BLAZE).getFirst(), wolf = mine(player, EntityType.WOLF).getFirst();
+        List<SmallFireball> shots = List.of(shoot(blaze, player, 4, 0), shoot(blaze, player, -4, 0)); // at the cow and the floor
+        for (Entity e : List.of(wolf, shots.get(0), shots.get(1)))
+            player.server.getCommands().performPrefixedCommand(player.server.createCommandSourceStack().withSuppressedOutput(), "data merge entity " + e.getUUID() + " {Glowing:1b}");
+        helper.assertTrue(wolf.hasGlowingTag() && !cow.hurt(wolf.damageSources().mobAttack(wolf), 1), "not edited, or it still bites");
+        blaze.discard();
+        cow.hurt(player.damageSources().playerAttack(player), 1); // looks for a target for every summon
+        float health = cow.getHealth();
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(wolf.isRemoved() && shots.stream().allMatch(Entity::isRemoved), "still there");
+            helper.assertTrue(cow.getHealth() == health && !cow.isOnFire(), "the cow was hurt");
+            helper.assertTrue(helper.getLevel().getBlockState(player.blockPosition().offset(-4, 0, 0)).isAir(), "lit the floor");
+            end(helper, player);
+        });
+    }
+
+    /** A rival who kills a summon gets nothing a kill gives, and what saves a mob from death still saves a summon. */
+    @GameTest(template = "empty", batch = "summon_killed")
+    public static void killingASummonIsNoKill(GameTestHelper helper) {
+        MockPlayer player = guardian(helper), rival = guardian(helper);
+        cast(player, summon(EntityType.COW, 1, 1));
+        cast(player, summon(EntityType.ZOMBIE, 1, 1));
+        Mob cow = mine(player, EntityType.COW).getFirst(), zombie = mine(player, EntityType.ZOMBIE).getFirst();
+        PowerCredit.Credit credit = PowerCredit.of(rival, GUARDIAN, heal(1, 0, 0));
+        long xp = SkillService.progress(rival, GUARDIAN).masteryXp();
+        PowerCredit.run(credit, () -> cow.hurt(rival.damageSources().playerAttack(rival), 1000));
+        helper.assertTrue(cow.isRemoved() && rival.getStats().getValue(Stats.CUSTOM.get(Stats.MOB_KILLS)) == 0 && rival.getStats().getValue(Stats.ENTITY_KILLED.get(EntityType.COW)) == 0, "a kill, or not gone");
+        helper.assertTrue(SkillService.progress(rival, GUARDIAN).masteryXp() == xp, "mastery XP");
+        zombie.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+        zombie.hurt(rival.damageSources().playerAttack(rival), 1000);
+        helper.assertTrue(zombie.isAlive() && zombie.getOffhandItem().isEmpty(), "the totem did not save it");
+        // The same blow on a wild cow is a kill.
+        Mob wild = add(player, EntityType.COW.create(helper.getLevel()), 3, 0);
+        PowerCredit.run(credit, () -> wild.hurt(rival.damageSources().playerAttack(rival), 1000));
+        helper.assertTrue(rival.getStats().getValue(Stats.ENTITY_KILLED.get(EntityType.COW)) == 1 && SkillService.progress(rival, GUARDIAN).masteryXp() > xp, "the wild cow did not count");
+        end(helper, player);
+    }
+
+    /** A shot a rival punches back is the rival's: it hurts the caster, by itself and by its blast. */
+    @GameTest(template = "empty", batch = "summon_deflected", timeoutTicks = 100)
+    public static void deflectedShotsChangeSides(GameTestHelper helper) {
+        MockPlayer player = guardian(helper), rival = friend(helper, player, -5);
+        player.creative = rival.creative = false;
+        cast(player, summon(EntityType.BLAZE, 1, 1));
+        Mob blaze = mine(player).getFirst();
+        helper.runAfterDelay(65, () -> teams(helper, player, rival, () -> { // players can't be hurt for 60 ticks after joining
+            LargeFireball shot = new LargeFireball(helper.getLevel(), blaze, Vec3.ZERO, 1);
+            shot.moveTo(player.getX() + 1, player.getY() + 1, player.getZ());
+            helper.getLevel().addFreshEntity(shot);
+            helper.assertTrue(!player.hurt(player.damageSources().fireball(shot, shot.getOwner()), 1), "hurt by their own summon");
+            shot.deflect(ProjectileDeflection.AIM_DEFLECT, rival, rival, true);
+            helper.assertTrue(player.hurt(player.damageSources().fireball(shot, shot.getOwner()), 1) && player.getKillCredit() == rival, "spared by the rival's shot");
+            player.invulnerableTime = 0;
+            float health = player.getHealth();
+            helper.getLevel().explode(shot, shot.getX(), shot.getY(), shot.getZ(), 1, false, Level.ExplosionInteraction.NONE);
+            helper.assertTrue(player.getHealth() < health, "spared by its blast");
+            end(helper, player);
+        }));
+    }
+
     @GameTest(template = "empty", batch = "summon_abuse", timeoutTicks = 100)
     public static void summonsGiveNothing(GameTestHelper helper) {
         MockPlayer player = guardian(helper);
@@ -361,15 +445,17 @@ public class CreatorAbilityGameTests {
         cast(player, summon(EntityType.BLAZE, 1, 1));
         Mob shooter = mine(player, EntityType.BLAZE).getFirst();
         Creeper creeper = (Creeper) mine(player, EntityType.CREEPER).getFirst();
-        LargeFireball fireball = new LargeFireball(level, shooter, new Vec3(0, -1, 0), 3);
+        LargeFireball fireball = new LargeFireball(level, shooter, new Vec3(0, -1, 0), 3); // at the cow
+        SmallFireball[] small = {null}; // at the floor
         helper.runAfterDelay(65, () -> { // players can't be hurt for 60 ticks after joining
-            fireball.moveTo(player.getX() + 3, player.getY() + 4, player.getZ() + 3);
+            fireball.moveTo(cow.getX(), player.getY() + 4, cow.getZ());
             level.addFreshEntity(fireball);
-            shooter.discard(); // the shot outlives its shooter
+            small[0] = shoot(shooter, player, -4, -4);
+            shooter.discard(); // the shots outlive their shooter
             creeper.ignite();
         });
         helper.runAfterDelay(125, () -> {
-            helper.assertTrue(creeper.isRemoved() && fireball.isRemoved(), "nothing blew up");
+            helper.assertTrue(creeper.isRemoved() && fireball.isRemoved() && small[0].isRemoved(), "nothing blew up");
             helper.assertTrue(cow.getHealth() < cow.getMaxHealth(), "the blasts hurt nobody");
             helper.assertTrue(player.getHealth() == player.getMaxHealth(), "the caster was hurt");
             helper.assertTrue(item.isAlive() && item.getItem().is(Items.DIAMOND_SWORD), "item taken or destroyed");
@@ -439,6 +525,14 @@ public class CreatorAbilityGameTests {
         mob.setPersistenceRequired();
         player.serverLevel().addFreshEntity(mob);
         return mob;
+    }
+
+    /** A shot of {@code shooter}'s falling from 4 blocks above that place on the floor. */
+    private static SmallFireball shoot(Mob shooter, ServerPlayer player, double dx, double dz) {
+        SmallFireball shot = new SmallFireball(player.level(), shooter, new Vec3(0, -1, 0));
+        shot.moveTo(player.getX() + dx, player.getY() + 4, player.getZ() + dz);
+        player.level().addFreshEntity(shot);
+        return shot;
     }
 
     /** Runs {@code action} while the two players are on different teams. */
