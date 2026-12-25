@@ -53,5 +53,9 @@ public final class PowerAttachments {
     public static final Supplier<AttachmentType<Boolean>> SYNC_DUE = TYPES.register("sync_due",
             () -> AttachmentType.builder(() -> false).build());
 
+    /** True while the player holds the Portal Device up, for players who come into view later. Not saved. */
+    public static final Supplier<AttachmentType<Boolean>> DEVICE_RAISED = TYPES.register("device_raised",
+            () -> AttachmentType.builder(() -> false).build());
+
     private PowerAttachments() {}
 }

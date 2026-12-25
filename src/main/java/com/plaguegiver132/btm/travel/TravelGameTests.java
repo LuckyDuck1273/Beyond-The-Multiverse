@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import software.bernie.geckolib.animatable.GeoItem;
 
@@ -365,6 +366,24 @@ public class TravelGameTests {
         helper.assertTrue(deviceAnims(a).size() == 1, "spectator raised the device: " + deviceAnims(a));
         BtmNetwork.handleTravelRequest(a, home);
         helper.assertTrue(portalsNear(helper, a).isEmpty(), "spectator opened a portal");
+        helper.succeed();
+    }
+
+    /** Someone who comes into view later still sees a raised device, and nothing extra for a lowered one. */
+    @GameTest(template = "empty")
+    public static void lateViewerSeesRaisedDevice(GameTestHelper helper) {
+        MockPlayer a = mockPlayer(helper), b = mockPlayer(helper);
+        a.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BeyondTheMultiverse.PORTAL_DEVICE.get()));
+        BtmNetwork.broadcastDevice(a, true);
+        b.channel.flushOutbound();
+        b.channel.outboundMessages().clear();
+        EventHooks.onStartEntityTracking(a, b);
+        helper.assertTrue(deviceAnims(b).equals(List.of(new DeviceAnimPayload(a.getId(), true, DeviceAccess.arm(a)))), "raised: " + deviceAnims(b));
+        BtmNetwork.broadcastDevice(a, false);
+        b.channel.flushOutbound();
+        b.channel.outboundMessages().clear();
+        EventHooks.onStartEntityTracking(a, b);
+        helper.assertTrue(deviceAnims(b).isEmpty(), "lowered: " + deviceAnims(b));
         helper.succeed();
     }
 

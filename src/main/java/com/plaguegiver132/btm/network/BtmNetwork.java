@@ -10,6 +10,7 @@ import com.plaguegiver132.btm.client.vfx.ThreatOutline;
 import com.plaguegiver132.btm.device.DeviceAccess;
 import com.plaguegiver132.btm.portal.PortalEntity;
 import com.plaguegiver132.btm.power.ActiveAbilities;
+import com.plaguegiver132.btm.power.PowerAttachments;
 import com.plaguegiver132.btm.power.PowerService;
 import com.plaguegiver132.btm.power.SkillService;
 import com.plaguegiver132.btm.travel.TravelService;
@@ -19,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -91,8 +93,15 @@ public final class BtmNetwork {
 
     /** Shows {@code player}'s arm and device raised or lowered, to them and to everyone watching them. */
     public static void broadcastDevice(ServerPlayer player, boolean raised) {
+        player.setData(PowerAttachments.DEVICE_RAISED, raised);
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new DeviceAnimPayload(player.getId(), raised, DeviceAccess.arm(player)));
         DeviceAccess.find(player).ifPresent(stack -> BeyondTheMultiverse.PORTAL_DEVICE.get().animate(player, stack, raised));
+    }
+
+    /** A player who comes into view with the device already up: tells the one who now sees them. */
+    public static void onStartTracking(PlayerEvent.StartTracking event) {
+        if (event.getTarget() instanceof ServerPlayer seen && seen.getData(PowerAttachments.DEVICE_RAISED))
+            PacketDistributor.sendToPlayer((ServerPlayer) event.getEntity(), new DeviceAnimPayload(seen.getId(), true, DeviceAccess.arm(seen)));
     }
 
     public static void handleTravelRequest(ServerPlayer player, TravelRequestPayload payload) {

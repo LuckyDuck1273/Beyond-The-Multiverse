@@ -127,6 +127,7 @@ public class BeyondTheMultiverse {
         NeoForge.EVENT_BUS.addListener(PassiveAbilities::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(PassiveAbilities::onRespawn);
         NeoForge.EVENT_BUS.addListener(PassiveAbilities::onChangedDimension);
+        NeoForge.EVENT_BUS.addListener(BtmNetwork::onStartTracking);
         NeoForge.EVENT_BUS.addListener(PowerCredit::onDeath);
         NeoForge.EVENT_BUS.addListener(Scheduler::onServerTick);
         NeoForge.EVENT_BUS.addListener(Scheduler::onServerStopped);
