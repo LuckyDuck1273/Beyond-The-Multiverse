@@ -92,7 +92,11 @@ public record ShieldAbility(int hearts, int duration, float radius, int cooldown
         }
         for (int i = 0; i < SHELL_POINTS; i++) {
             double y = level.random.nextDouble() * 2 - 1, r = Math.sqrt(1 - y * y), a = level.random.nextDouble() * Math.PI * 2;
-            Vfx.moving(level, Vfx.tint(BtmParticles.VOID_MOTE.get(), color), c.add(Math.cos(a) * r * wide, y * high, Math.sin(a) * r * wide), Vec3.ZERO);
+            Vec3 at = c.add(Math.cos(a) * r * wide, y * high, Math.sin(a) * r * wide);
+            for (ServerPlayer seer : level.players()) { // the wearer gets none in front of their own eyes: that close they fill the screen
+                if (seer.distanceToSqr(at) < Vfx.RANGE * Vfx.RANGE && (seer != entity || at.y < seer.getEyeY() - 0.7))
+                    level.sendParticles(seer, Vfx.tint(BtmParticles.VOID_MOTE.get(), color), true, at.x, at.y, at.z, 0, 0, 0, 0, 1);
+            }
         }
         Scheduler.later((int) Math.min(SHELL_INTERVAL, left), () -> shell(entity, cast, until));
     }
