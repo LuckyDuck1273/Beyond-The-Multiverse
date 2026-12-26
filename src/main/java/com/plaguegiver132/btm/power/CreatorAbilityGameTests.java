@@ -386,7 +386,7 @@ public class CreatorAbilityGameTests {
         end(helper, player);
     }
 
-    /** A shot a rival punches back is the rival's: it hurts the caster, by itself and by its blast. */
+    /** A shot a rival punches back is the rival's: it hurts the caster, by itself and by its blast, but still breaks no blocks. */
     @GameTest(template = "empty", batch = "summon_deflected", timeoutTicks = 100)
     public static void deflectedShotsChangeSides(GameTestHelper helper) {
         MockPlayer player = guardian(helper), rival = friend(helper, player, -5);
@@ -402,7 +402,12 @@ public class CreatorAbilityGameTests {
             helper.assertTrue(player.hurt(player.damageSources().fireball(shot, shot.getOwner()), 1) && player.getKillCredit() == rival, "spared by the rival's shot");
             player.invulnerableTime = 0;
             float health = player.getHealth();
-            helper.getLevel().explode(shot, shot.getX(), shot.getY(), shot.getZ(), 1, false, Level.ExplosionInteraction.NONE);
+            BlockPos glass = shot.blockPosition().above();
+            helper.getLevel().setBlockAndUpdate(glass, Blocks.GLASS.defaultBlockState());
+            helper.getLevel().explode(shot, shot.getX(), shot.getY(), shot.getZ(), 1, false, Level.ExplosionInteraction.BLOCK);
+            boolean broken = helper.getLevel().getBlockState(glass).isAir();
+            helper.getLevel().removeBlock(glass, false);
+            helper.assertTrue(!broken, "broke a block");
             helper.assertTrue(player.getHealth() < health, "spared by its blast");
             end(helper, player);
         }));

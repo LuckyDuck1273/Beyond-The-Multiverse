@@ -337,9 +337,9 @@ public final class Summons {
 
     /** No blocks, no items or decorations, and no knockback for friends. */
     private static void onExplosion(ExplosionEvent.Detonate event) {
-        Summon summon = of(event.getExplosion().getIndirectSourceEntity(), event.getExplosion().getDirectSourceEntity());
-        if (summon == null) return;
-        event.getAffectedBlocks().clear();
-        event.getAffectedEntities().removeIf(e -> !mayHurt(summon, e));
+        Entity shot = event.getExplosion().getDirectSourceEntity();
+        Summon summon = of(event.getExplosion().getIndirectSourceEntity(), shot);
+        if (summon != null || of(shot) != null) event.getAffectedBlocks().clear(); // a deflected shot too
+        if (summon != null) event.getAffectedEntities().removeIf(e -> !mayHurt(summon, e));
     }
 }
