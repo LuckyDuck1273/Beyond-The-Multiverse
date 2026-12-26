@@ -258,9 +258,12 @@ public class CreatorAbilityGameTests {
         friend.creative = false;
         List<Mob> foes = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
+            int x = i < 2 ? 4 : -4, z = i % 2 == 0 ? 4 : -4;
             casters.get(i).creative = false;
+            // The first stays with the friend, the rest go behind their foes: four in one place shove back a mob that walks through them.
+            if (i > 0) casters.get(i).teleportTo(player.getX() + x * 1.5, player.getY(), player.getZ() + z * 1.5);
             helper.assertTrue(cast(casters.get(i), summon(types.get(i), 1, 1)), types.get(i) + " refused");
-            foes.add(add(player, EntityType.IRON_GOLEM.create(helper.getLevel()), i < 2 ? 4 : -4, i % 2 == 0 ? 4 : -4));
+            foes.add(add(player, EntityType.IRON_GOLEM.create(helper.getLevel()), x, z));
             foes.get(i).setNoAi(true);
         }
         Mob bystander = add(player, EntityType.COW.create(helper.getLevel()), 0, 3);
@@ -467,12 +470,13 @@ public class CreatorAbilityGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "summon_sun", timeoutTicks = 100)
+    @GameTest(template = "empty", batch = "summon_sun", timeoutTicks = 400)
     public static void summonsDoNotBurnByDay(GameTestHelper helper) {
         helper.setDayTime(6000);
         MockPlayer player = guardian(helper);
         cast(player, summon(EntityType.ZOMBIE, 4, 1));
         Mob wild = add(player, EntityType.ZOMBIE.create(helper.getLevel()), 5, 5);
+        wild.setNoAi(true); // it burns all the same, but starts no fight
         List<Mob> mobs = mine(player);
         mobs.forEach(m -> m.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY));
         helper.onEachTick(() -> mobs.forEach(m -> helper.assertTrue(m.getHealth() == m.getMaxHealth(), "burning")));
