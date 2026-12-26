@@ -16,13 +16,16 @@ import com.plaguegiver132.btm.power.ability.EmberSoulAbility;
 import com.plaguegiver132.btm.power.ability.EnergyBlastAbility;
 import com.plaguegiver132.btm.power.ability.FireballAbility;
 import com.plaguegiver132.btm.power.ability.FlameDashAbility;
+import com.plaguegiver132.btm.power.ability.HealAbility;
 import com.plaguegiver132.btm.power.ability.InfernoRingAbility;
 import com.plaguegiver132.btm.power.ability.MeteorAbility;
 import com.plaguegiver132.btm.power.ability.FlightAbility;
 import com.plaguegiver132.btm.power.ability.LeapAbility;
 import com.plaguegiver132.btm.power.ability.NightVisionAbility;
 import com.plaguegiver132.btm.power.ability.ShortTeleportAbility;
+import com.plaguegiver132.btm.power.ability.ShieldAbility;
 import com.plaguegiver132.btm.power.ability.SpeedAbility;
+import com.plaguegiver132.btm.power.ability.SummonAbility;
 import com.plaguegiver132.btm.power.ability.StrengthAbility;
 
 import net.minecraft.core.Registry;
@@ -49,6 +52,9 @@ public final class BtmAbilities {
     public static final DeferredHolder<AbilityType<?>, AbilityType<LeapAbility>> LEAP = TYPES.register("leap", () -> new AbilityType<>(LeapAbility.CODEC));
     public static final DeferredHolder<AbilityType<?>, AbilityType<EnergyBlastAbility>> ENERGY_BLAST = TYPES.register("energy_blast", () -> new AbilityType<>(EnergyBlastAbility.CODEC));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ShortTeleportAbility>> SHORT_TELEPORT = TYPES.register("short_teleport", () -> new AbilityType<>(ShortTeleportAbility.CODEC));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<HealAbility>> HEAL = TYPES.register("heal", () -> new AbilityType<>(HealAbility.CODEC));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ShieldAbility>> SHIELD = TYPES.register("shield", () -> new AbilityType<>(ShieldAbility.CODEC));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<SummonAbility>> SUMMON = TYPES.register("summon", () -> new AbilityType<>(SummonAbility.CODEC));
 
     // The Pyromancer's abilities.
     public static final DeferredHolder<AbilityType<?>, AbilityType<FireballAbility>> FIREBALL = TYPES.register("fireball", () -> new AbilityType<>(FireballAbility.CODEC));

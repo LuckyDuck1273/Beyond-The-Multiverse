@@ -1,4 +1,4 @@
-"""Draws the 16x16 ability icons into src/main/resources/assets/btm/textures/ability/.
+"""Draws the 16x16 ability icons into src/main/resources/assets/btm/textures/ability/ and the 18x18 effect icons into mob_effect/.
 
 Same style as textures/power/*.png: a hue's dark tint as a 1 px outline, 3-4 fill shades lit from the top left.
 Each grid letter is a palette entry; 'o' is the outline. Fill pixels with no neighbour get an outline added
@@ -11,9 +11,11 @@ from pathlib import Path
 from PIL import Image
 
 OUT = Path(__file__).resolve().parent.parent / "src/main/resources/assets/btm/textures/ability"
+EFFECT_OUT = OUT.parent / "mob_effect"
 NO_OUTLINE = set("s*")
 
 ICONS = {}
+EFFECT_ICONS = {}
 
 # Fist, front view: four knuckles, thumb across the fingers. Brawler's reds.
 ICONS["strength"] = ({"o": (43, 18, 10), "h": (255, 170, 120), "l": (217, 118, 79), "m": (168, 69, 43), "d": (122, 46, 28)}, """
@@ -136,6 +138,67 @@ ICONS["flight"] = ({"o": (24, 40, 64), "h": (255, 255, 255), "l": (214, 232, 255
 """)
 
 
+# Heart with a white cross: heal.
+ICONS["heal"] = ({"o": (10, 48, 26), "w": (255, 255, 255), "h": (190, 255, 205), "l": (120, 236, 150), "m": (64, 190, 102), "d": (30, 126, 66)}, """
+................
+................
+...ooo....ooo...
+..ohhlo..olllo..
+.ohhllloollllmo.
+.ohllllwwllllmo.
+.ohllllwwlllmmo.
+.olllwwwwwwmmmo.
+.olllwwwwwwmmdo.
+..olllmwwmmmdo..
+...ollmwwmmdo...
+....olmmmmdo....
+.....ommmdo.....
+......omdo......
+.......oo.......
+................
+""")
+
+# Glass dome over a small figure: shield. Rounder and emptier than damage resistance's crest.
+ICONS["shield"] = ({"o": (18, 48, 92), "h": (240, 250, 255), "l": (160, 216, 255), "m": (96, 170, 236), "g": (44, 92, 150), "f": (255, 232, 170), "b": (226, 176, 96)}, """
+................
+.....oooooo.....
+...oohhlllloo...
+..ohhggggggllo..
+..ohggggggggmo..
+.ohgghgffggggmo.
+.ohghggffggggmo.
+.olggggggggggmo.
+.olgggfbbfgggmo.
+.olgggfbbfgggmo.
+.olggggbbggggmo.
+..olgggbbgggmo..
+..ollggggggmmo..
+...oolmmmmmoo...
+.....oooooo.....
+................
+""")
+
+# Paw print rising from a summoning ring: summon.
+ICONS["summon"] = ({"o": (46, 22, 78), "h": (250, 238, 255), "l": (222, 190, 255), "m": (178, 128, 246), "d": (120, 72, 190), "s": (199, 155, 255), "*": (255, 255, 255)}, """
+................
+.....oo..oo.....
+....ohloohlo....
+.oo.ollollmo.oo.
+ohloolmoolmoohlo
+olmo.oo..oo.olmo
+olmo..oooo..olmo
+.oo..ohhllo..oo.
+....ohhlllmo....
+...ohhllllmmo...
+...ollllmmmdo...
+....olmoomdo....
+.....oo..oo.....
+.ss..........ss.
+...sss.**.sss...
+......ssss......
+""")
+
+
 def swirl():
     """Two-armed purple vortex, light at the centre: short teleport. Blink's purples."""
     pal = {"o": (42, 11, 69), "h": (240, 208, 255), "l": (230, 184, 255), "m": (181, 101, 255), "d": (138, 63, 209), "e": (78, 26, 128)}
@@ -179,14 +242,35 @@ def fireball():
     return pal, "\n".join("".join(r) for r in grid)
 
 
+def no_air():
+    """An air bubble struck out by a red bar: oxygen deprivation."""
+    pal = {"o": (16, 30, 58), "w": (255, 255, 255), "l": (176, 226, 255), "m": (104, 172, 232), "d": (64, 118, 188), "g": (40, 72, 124), "r": (255, 74, 62), "e": (190, 28, 34)}
+    grid = [["."] * 18 for _ in range(18)]
+    for y in range(18):
+        for x in range(18):
+            d = math.hypot(x - 8.5, y - 8.5)
+            if d < 8.1:
+                grid[y][x] = "o" if d > 7.2 else "g" if d < 5.2 else "l" if x + y < 14 else "m" if x + y < 21 else "d"
+    for x, y in ((6, 5), (5, 6), (5, 5), (7, 5), (5, 7)):
+        grid[y][x] = "w"
+    for x in range(1, 17):
+        y = 17 - x
+        for dy, shade in ((-2, "o"), (2, "o"), (-1, "r"), (0, "r"), (1, "e")):
+            if 0 <= y + dy < 18 and (shade != "o" or grid[y + dy][x] != "."):
+                grid[y + dy][x] = shade
+    return pal, "\n".join("".join(r) for r in grid)
+
+
 ICONS["short_teleport"] = swirl()
 ICONS["energy_blast"] = fireball()
+EFFECT_ICONS["oxygen_deprivation"] = no_air()
 
 
 def draw(palette, art):
     rows = [r for r in art.strip("\n").split("\n")]
-    assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    size = len(rows)
+    assert size in (16, 18) and all(len(r) == size for r in rows), [len(r) for r in rows]
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch != ".":
@@ -198,7 +282,7 @@ def draw(palette, art):
                 continue
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 nx, ny = x + dx, y + dy
-                if 0 <= nx < 16 and 0 <= ny < 16 and rows[ny][nx] not in ".o" and rows[ny][nx] not in NO_OUTLINE:
+                if 0 <= nx < size and 0 <= ny < size and rows[ny][nx] not in ".o" and rows[ny][nx] not in NO_OUTLINE:
                     img.putpixel((x, y), outline)
                     break
     return img
@@ -209,10 +293,14 @@ def main():
     images = {name: draw(*spec) for name, spec in ICONS.items()}
     for name, img in images.items():
         img.save(OUT / f"{name}.png")
+    EFFECT_OUT.mkdir(parents=True, exist_ok=True)
+    for name, spec in EFFECT_ICONS.items():
+        images[name] = draw(*spec)
+        images[name].save(EFFECT_OUT / f"{name}.png")
     if "--preview" in sys.argv:
-        sheet = Image.new("RGBA", (len(images) * 17 * 8, 16 * 8), (40, 44, 52, 255))
+        sheet = Image.new("RGBA", (len(images) * 19 * 8, 18 * 8), (40, 44, 52, 255))
         for i, img in enumerate(images.values()):
-            sheet.alpha_composite(img.resize((128, 128), Image.NEAREST), (i * 17 * 8, 0))
+            sheet.alpha_composite(img.resize((img.width * 8, img.height * 8), Image.NEAREST), (i * 19 * 8, 0))
         sheet.save(sys.argv[sys.argv.index("--preview") + 1])
 
 

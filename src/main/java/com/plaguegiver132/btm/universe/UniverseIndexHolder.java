@@ -83,9 +83,4 @@ public final class UniverseIndexHolder {
     public static Planet planet(MinecraftServer server, ResourceKey<Level> dim) {
         return server.registryAccess().registryOrThrow(BtmRegistries.PLANET).getOptional(dim.location()).orElse(Planet.DEFAULT);
     }
-
-    /** The planet of a level on either side; a client has no planets when its server lacks the mod. */
-    public static Planet planet(Level level) {
-        return level.registryAccess().registry(BtmRegistries.PLANET).flatMap(planets -> planets.getOptional(level.dimension().location())).orElse(Planet.DEFAULT);
-    }
 }

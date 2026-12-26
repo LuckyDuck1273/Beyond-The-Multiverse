@@ -45,6 +45,10 @@ public final class PowerAttachments {
     public static final Supplier<AttachmentType<PowerCredit.LastCredit>> LAST_CREDIT = TYPES.register("last_credit",
             () -> AttachmentType.<PowerCredit.LastCredit>builder(() -> null).build());
 
+    /** On a summoned mob and what it shoots. Saved only as a mark, without its caster, so that it is refused when it loads again; read it like LAST_CREDIT. */
+    public static final Supplier<AttachmentType<Summons.Summon>> SUMMON = TYPES.register("summon",
+            () -> AttachmentType.<Summons.Summon>builder(() -> null).serialize(Codec.BOOL.xmap(b -> Summons.STALE, s -> true)).build());
+
     /** Power id → seconds equipped towards the next minute of time XP. Not saved: a partial minute is lost on relog. */
     public static final Supplier<AttachmentType<Map<ResourceLocation, Integer>>> EQUIPPED_SECONDS = TYPES.register("equipped_seconds",
             () -> AttachmentType.<Map<ResourceLocation, Integer>>builder(() -> new HashMap<>()).build());

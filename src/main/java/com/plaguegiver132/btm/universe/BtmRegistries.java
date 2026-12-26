@@ -17,11 +17,10 @@ public final class BtmRegistries {
 
     private BtmRegistries() {}
 
-    // Clients get planets because both sides simulate breathing (see PlanetAir): a client that thinks there is air would keep
-    // refilling the bubbles. They never get the other two; the server sends display data in a payload instead.
+    // Clients never get these; the server sends display data in a payload instead.
     public static void register(DataPackRegistryEvent.NewRegistry event) {
         event.dataPackRegistry(UNIVERSE, Universe.CODEC);
-        event.dataPackRegistry(PLANET, Planet.CODEC, Planet.CODEC);
+        event.dataPackRegistry(PLANET, Planet.CODEC);
         event.dataPackRegistry(POWER, Power.CODEC);
     }
 

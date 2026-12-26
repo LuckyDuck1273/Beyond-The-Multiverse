@@ -21,6 +21,13 @@ The Portal Device (`btm:portal_device`) is crafted from quartz (Q), iron ingots 
   so friends can follow. Each player goes through a given portal once.
 - The device cooldown starts when the portal opens.
 
+Oxygen Mask
+-----------
+
+On a planet without air, such as Ash Moon, you need [breathing gear](#oxygen-deprivation-and-breathing-gear). The Oxygen Mask
+(`btm:oxygen_mask`) is crafted from leather (L), iron ingots (I), glass (G) and copper ingots (C): `L L` / `IGI` / `C C`.
+Wear it as a helmet. It gives no armour and never breaks or runs out.
+
 Powers
 ------
 
@@ -149,18 +156,28 @@ without a planet file gets all the defaults.
 | `name`        | `dimension.<namespace>.<path>` | Translation key. Untranslated, the device shows the dimension id. |
 | `description` | none    | Translation key. Untranslated, the device shows the raw key. |
 | `gravity`     | `1.0`   | Gravity multiplier; must be greater than 0. |
-| `breathable`  | `true`  | `false`: the device shows "No air", and players there run out of air without [breathing gear](#breathing-gear). |
+| `breathable`  | `true`  | `false`: the device shows "No air", and players there get [Oxygen Deprivation](#oxygen-deprivation-and-breathing-gear) and run out of air without breathing gear. |
 | `landing`     | server spawn x/z | Where travel arrives. `y` is the feet position; leave it out to search for ground. Travel always lands on safe ground, or builds a small obsidian platform. |
 | `lock`        | none    | Advancement id. Until the player has it, the planet is hidden. An advancement that does not exist keeps the planet locked (and logs a WARN). |
 | `hologram`    | `btm:textures/hologram/planet/default.png` | Texture id for the planet's cube on the device. The texture comes from a resource pack (see below). |
 
-### Breathing gear
+### Oxygen Deprivation and breathing gear
 
-On a planet with `"breathable": false`, survival and adventure players lose air as if under water: 15 seconds of bubbles, then
-damage. Mobs are not affected. A player can breathe there with Water Breathing, Conduit Power, or one item from the item tag
-`btm:breathing_gear` worn in any armour slot or, with Curios, any Curios slot. By default the tag holds the turtle shell.
+Whoever has the effect `btm:oxygen_deprivation` has no oxygen: they lose air as if under water, 15 seconds of bubbles, then
+damage. A planet with `"breathable": false` gives it to survival and adventure players, and takes it away when they leave or put
+on breathing gear. Planets do not give it to mobs.
 
-To make your own suit or mask count, add it to the tag in `data/btm/tags/item/breathing_gear.json` (the `btm` namespace, not yours):
+The effect works anywhere, so you can use it in commands, potions and your own abilities, on players and on mobs that can drown
+(not undead or fish). A planet never removes an effect you gave:
+
+```
+/effect give @p btm:oxygen_deprivation 30
+```
+
+Only breathing gear protects: one item from the item tag `btm:breathing_gear` worn in any armour slot or, with Curios, any Curios
+slot. Water Breathing, Respiration, Conduit Power and the turtle shell are for water and do not help. The tag holds the
+[Oxygen Mask](#oxygen-mask). To make your own suit or mask count too, add it in `data/btm/tags/item/breathing_gear.json` (the
+`btm` namespace, not yours); with `"replace": true` only yours count:
 
 ```json
 {
@@ -168,7 +185,8 @@ To make your own suit or mask count, add it to the tag in `data/btm/tags/item/br
 }
 ```
 
-Arriving without protection shows a warning. The gamerule `drowningDamage` also turns this damage off.
+Arriving on such a planet without gear shows a warning. The gamerule `drowningDamage` also turns this damage off for
+players.
 
 ### Hologram textures
 
@@ -243,7 +261,9 @@ Copy the `examples/test_pack` folder into `<world>/datapacks/` (singleplayer: `s
 the world. Universe 616 (Frost) appears on the Portal Device with one planet, `testpack:frost_world` (snowy plains,
 gravity 0.8). It also adds the power Frost Step (`testpack:frost_step`: speed and leap, unlocked by mining stone),
 Frost Heart (`testpack:frost_heart`: an ice blast and damage resistance, from a two-step quest or a Power Core that 2% of
-strays killed by a player drop), and Hidden Gift (`testpack:hidden_gift`), which only a command gives (it is used by the tests). Frost Step has a small
+strays killed by a player drop), and Hidden Gift (`testpack:hidden_gift`), which only a command gives (it is used by the tests).
+Guardian (`testpack:guardian`, `/btm power grant @s testpack:guardian`) shows heal, shield and summon, with a skill tree
+that upgrades one number of each. Frost Step has a small
 skill tree paid in XP levels (`data/testpack/btm/skill_tree/frost_step.json`): a leap upgrade, a speed passive, and a
 node that unlocks its damage resistance, which also needs Frost Step mastery 2 (its mastery XP comes from leaps and
 from every minute it is equipped). Apprentice (`testpack:apprentice`) and its tree are test fixtures: only a command
@@ -293,7 +313,7 @@ lang file, as for universes.
 
 ### Ability types
 
-Every setting is optional. `cooldown` is in ticks (20 = 1 second). A value outside its range stops the world loading,
+Every setting is optional unless marked required. `cooldown` is in ticks (20 = 1 second). A value outside its range stops the world loading,
 and the error names the setting.
 
 | Type | Kind | Settings (default, range) | What it does |
@@ -306,10 +326,38 @@ and the error names the setting.
 | `btm:leap` | active | `power` 1.2 (0.1–5), `cooldown` 40 (0–6000), `safe_fall` 10 (0–64) | Launches you along your look. While equipped, `safe_fall` more blocks of fall without damage. |
 | `btm:energy_blast` | active | `damage` 6.0 (0–100), `speed` 1.5 (0.1–3.9), `range` 32 (1–128), `cooldown` 40 (0–6000), `color` `"#3FA9FF"` | A straight projectile from your eyes. Hits the first living thing for `damage`, stops at blocks without breaking them, vanishes after `range` blocks. Follows the server's PvP setting. |
 | `btm:short_teleport` | active | `distance` 8 (1–64), `cooldown` 60 (0–6000) | Teleports you up to `distance` blocks along your look, stopping before blocks. Nothing happens (and no cooldown) if there is less than 1 block of room. |
+| `btm:heal` | active | `amount` 6.0 (0.5–100), `duration` 0 (0–1200), `radius` 0 (0–16), `cooldown` 200 (0–6000), `color` `"#5BE07A"` | Heals `amount` health (2 = one heart): at once, or with a `duration` in equal parts, one a second. Heals you, or with a `radius` every [friend](#friends-and-summons) in sight within it. Nothing happens (and no cooldown) if none of them is hurt. Healing over time ends for someone who dies, leaves or changes dimension; casting again restarts it. |
+| `btm:shield` | active | `hearts` 4 (2–40), `duration` 200 (1–6000), `radius` 0 (0–16), `cooldown` 300 (0–6000), `color` `"#7FC8FF"` | Absorption `hearts` (an odd number rounds up) for `duration` ticks, for you or every friend in sight within `radius`. Casting again refills it. A stronger absorption is left alone; if everyone has one, nothing happens. |
+| `btm:summon` | active | `entity` (required, entity type id), `count` 1 (1–8), `strength` 1.0 (0.1–10), `duration` 600 (20–12000), `cooldown` 600 (0–6000), `color` `"#C79BFF"` | Calls `count` mobs that fight for you for `duration` ticks. `strength` multiplies their health and the damage they deal, arrows and blasts included. See [below](#friends-and-summons). |
 
 An ability key fires that one ability of the selected power's selected set, if it is active and off cooldown; each
 ability has its own cooldown. Passives of every set of every equipped power are on. Two equipped powers with the same
 passive both apply.
+
+### Friends and summons
+
+A **friend** is you, any other player who is not on another team, and your own tamed pets and summons. A player without a
+team counts as a friend, so without teams your heals and shields also reach rivals nearby, and your summons never attack
+them. Put players on teams (`/team`) for PvP.
+
+```json
+{ "type": "btm:summon", "entity": "minecraft:wolf", "count": 2, "strength": 1.5, "duration": 900, "color": "#9FE8FF" }
+```
+
+- `entity` can be any mob, also from other mods. An unknown id or something that is not alive (a boat) stops the world
+  loading. Types in the entity type tag `btm:not_summonable` (add your own in
+  `data/btm/tags/entity_type/not_summonable.json`) and living things that are not mobs (armor stands) load, but the key
+  does nothing and the log says why once. The tag holds the ender dragon and the wither (bosses), the bee (fills hives and
+  never attacks), the villager (keeps beds and job sites claimed) and the shulker (its copies are real).
+- They appear on safe, dry ground within 4 blocks that you can see. Nothing happens if there is none.
+- They attack what you hit and what hits you, within 32 blocks of you, and otherwise follow you. Mobs without an attack
+  only follow. Wardens and piglins sometimes don't join in, because they also need a reason of their own.
+- They leave after `duration`, and when you die, log out, change dimension, or lose or unequip the power. Casting again
+  replaces your earlier summons of the same power and entity type.
+- They drop no items or XP, can't be used, ridden, leashed, split or converted, and don't change blocks. Their kills are
+  yours: loot, XP, mastery and `btm:ability_kill`. Killing a summon counts as no kill.
+- Friends take no damage, but a ravager's roar still knocks them back.
+- On Peaceful, hostile monsters still vanish at once, summoned or not. Undead ones don't burn in the sun.
 
 ### Rules
 

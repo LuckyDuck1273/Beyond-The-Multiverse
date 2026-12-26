@@ -68,7 +68,8 @@ public final class LandingFinder {
         return null;
     }
 
-    static boolean safe(ServerLevel level, BlockPos feet) {
+    /** Whether {@code feet} is dry, harmless, two blocks high and on solid ground. */
+    public static boolean safe(ServerLevel level, BlockPos feet) {
         BlockPos ground = feet.below();
         BlockState state = level.getBlockState(ground);
         return state.isFaceSturdy(level, ground, Direction.UP) && state.getFluidState().isEmpty() && !hazard(state)
