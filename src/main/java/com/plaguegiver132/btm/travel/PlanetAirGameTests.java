@@ -10,6 +10,10 @@ import com.plaguegiver132.btm.testutil.TestPlayers.MockPlayer;
 import com.plaguegiver132.btm.universe.Planet;
 import com.plaguegiver132.btm.universe.UniverseIndexHolder;
 
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -17,6 +21,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -25,11 +30,15 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.EffectCures;
@@ -44,8 +53,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 public class PlanetAirGameTests {
     /** Vanilla's 300 air, then 20 ticks to the first hit. */
     private static final int FIRST_HIT = 320;
-    /** Tagged by examples/test_pack; the mod itself tags nothing. */
-    private static final Item GEAR = Items.GOLDEN_HELMET;
+    private static final ItemLike GEAR = BeyondTheMultiverse.OXYGEN_MASK;
 
     @GameTest(template = "empty")
     public static void airlessPlanetDrainsAirThenHurts(GameTestHelper helper) {
@@ -80,6 +88,8 @@ public class PlanetAirGameTests {
         assertBreathes(helper, player, ashMoon, false, "turtle shell");
         player.getInventory().add(new ItemStack(GEAR));
         assertBreathes(helper, player, ashMoon, false, "gear only carried");
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(GEAR));
+        assertBreathes(helper, player, ashMoon, false, "gear in the hand");
 
         CuriosApi.getCuriosInventory(player).orElseThrow().setEquippedCurio("wrist", 0, new ItemStack(GEAR));
         assertBreathes(helper, player, ashMoon, true, "gear in a Curios slot");
@@ -212,6 +222,36 @@ public class PlanetAirGameTests {
         breathe(player, ashMoon, 30);
         assertDeprived(helper, player, ashMoon, true, "the given one ran out on the planet");
         assertDeprived(helper, player, Planet.DEFAULT, false, "the given one ran out, then left");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void maskIsCraftedAndWorn(GameTestHelper helper) {
+        MockPlayer player = survival(helper);
+        ItemStack l = new ItemStack(Items.LEATHER), i = new ItemStack(Items.IRON_INGOT), g = new ItemStack(Items.GLASS), c = new ItemStack(Items.COPPER_INGOT), o = ItemStack.EMPTY;
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(l, o, l, i, g, i, c, o, c));
+        ItemStack mask = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel()).orElseThrow().value().assemble(grid, helper.getLevel().registryAccess());
+        helper.assertTrue(mask.is(GEAR.asItem()) && mask.getCount() == 1, "crafted " + mask);
+        ResourceLocation recipe = BeyondTheMultiverse.OXYGEN_MASK.getId();
+        helper.assertTrue(!player.getRecipeBook().contains(recipe), "recipe known already");
+        CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), i);
+        helper.assertTrue(player.getRecipeBook().contains(recipe), "an iron ingot does not unlock the recipe");
+
+        helper.assertTrue(mask.getMaxStackSize() == 1 && !mask.isDamageableItem() && !mask.isEnchantable() && mask.getAttributeModifiers().modifiers().isEmpty(), "stacks, breaks, enchants or armours");
+        player.creative = false; // would keep the one in the hand
+        player.setItemInHand(InteractionHand.MAIN_HAND, mask);
+        player.gameMode.useItem(player, helper.getLevel(), mask, InteractionHand.MAIN_HAND);
+        helper.assertTrue(player.getItemBySlot(EquipmentSlot.HEAD).is(GEAR.asItem()) && player.getMainHandItem().isEmpty(), "not put on by use");
+
+        LivingEntity stand = helper.spawn(EntityType.ARMOR_STAND, 1, 4, 1);
+        BlockPos below = stand.blockPosition().below();
+        helper.getLevel().setBlockAndUpdate(below, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.UP));
+        BlockSource dispenser = new BlockSource(helper.getLevel(), below, helper.getLevel().getBlockState(below), (DispenserBlockEntity) helper.getLevel().getBlockEntity(below));
+        player.discard(); // or the dispenser dresses the player
+        ItemStack left = DispenserBlock.DISPENSER_REGISTRY.get(GEAR.asItem()).dispense(dispenser, new ItemStack(GEAR));
+        helper.assertTrue(left.isEmpty() && stand.getItemBySlot(EquipmentSlot.HEAD).is(GEAR.asItem()), "not put on by a dispenser");
+        stand.discard();
+        helper.getLevel().setBlockAndUpdate(below, Blocks.AIR.defaultBlockState());
         helper.succeed();
     }
 

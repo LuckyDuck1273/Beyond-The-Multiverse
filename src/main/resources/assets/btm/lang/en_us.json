@@ -21,6 +21,8 @@
   "planet.btm.ash_moon": "Ash Moon",
   "planet.btm.ash_moon.desc": "No air, very low gravity",
   "item.btm.portal_device": "Portal Device",
+  "item.btm.oxygen_mask": "Oxygen Mask",
+  "item.btm.oxygen_mask.tooltip": "Lets you breathe where there is no oxygen",
   "item.btm.power_core": "Power Core",
   "item.btm.power_core.owned": "Already unlocked",
   "effect.btm.oxygen_deprivation": "Oxygen Deprivation",

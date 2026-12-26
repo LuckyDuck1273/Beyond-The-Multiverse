@@ -517,7 +517,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
     <article class="uni">
       <header><span class="num">002</span><h3>Ember</h3></header>
       <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-ember_prime" x="-50" y="-50" width="100" height="100"/></svg><div><b>Ember Prime</b><p>Hot, low gravity. Badlands world. Setting foot here unlocks the Pyromancer.</p><div class="chips"><span class="chip">Gravity 0.6×</span><span class="chip">Unlocks Pyromancer</span></div></div></div>
-      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-ash_moon" x="-50" y="-50" width="100" height="100"/></svg><div><b>Ash Moon</b><p>No air, very low gravity. Wear breathing gear or leave before you run out; Water Breathing and Respiration do not help.</p><div class="chips"><span class="chip">Gravity 0.4×</span><span class="chip">No air</span></div></div></div>
+      <div class="planet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#cube-ash_moon" x="-50" y="-50" width="100" height="100"/></svg><div><b>Ash Moon</b><p>No air, very low gravity. Wear an <a href="#oxygen">Oxygen Mask</a> or leave before you run out; Water Breathing and Respiration do not help.</p><div class="chips"><span class="chip">Gravity 0.4×</span><span class="chip">No air</span></div></div></div>
     </article>
   </div>
 </section>
@@ -689,10 +689,11 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
   </div>
   <div class="tbl"><table class="stack"><thead><tr><th>Planet field</th><th>Default</th><th>Meaning</th></tr></thead><tbody id="t-planet"></tbody></table></div>
 
-  <h3 class="mt">Oxygen Deprivation and breathing gear</h3>
+  <h3 class="mt" id="oxygen">Oxygen Deprivation and breathing gear</h3>
   <p>Whoever has the effect <code>btm:oxygen_deprivation</code> has no oxygen: they lose air as if under water, 15 seconds of bubbles, then damage. A planet with <code>"breathable": false</code> gives it to survival and adventure players, and takes it away when they leave or put on breathing gear. Planets do not give it to mobs. Arriving on such a planet without gear shows a warning, and the gamerule <code>drowningDamage</code> also turns this damage off for players.</p>
   <p>The effect works anywhere, so you can use it in commands, potions and your own abilities, on players and on mobs that can drown (not undead or fish). A planet never removes an effect you gave: <code>/effect give @p btm:oxygen_deprivation 30</code></p>
-  <p>Only breathing gear protects: one item from the item tag <code>btm:breathing_gear</code> worn in any armour slot or, with Curios, any Curios slot. Water Breathing, Respiration, Conduit Power and the turtle shell are for water and do not help. The tag is empty by default. Add your own suit or mask to it; the file goes in the <code>btm</code> namespace, not yours.</p>
+  <p>Only breathing gear protects: one item from the item tag <code>btm:breathing_gear</code> worn in any armour slot or, with Curios, any Curios slot. Water Breathing, Respiration, Conduit Power and the turtle shell are for water and do not help. The tag holds the mod's Oxygen Mask. Add your own suit or mask to it; the file goes in the <code>btm</code> namespace, not yours. With <code>"replace": true</code> only yours count.</p>
+  <p>The <b>Oxygen Mask</b> (<code>btm:oxygen_mask</code>) is worn as a helmet, gives no armour and never breaks or runs out. Craft it from leather (L), iron ingots (I), glass (G) and copper ingots (C): <code>L L</code> / <code>IGI</code> / <code>C C</code>.</p>
   <figure class="code" data-file="data/btm/tags/item/breathing_gear.json"><pre><code data-lang="json">{
   "values": ["mypack:space_helmet"]
 }</code></pre></figure>

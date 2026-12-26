@@ -1,5 +1,8 @@
 package com.plaguegiver132.btm;
 
+import java.util.List;
+import java.util.Map;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -24,6 +27,7 @@ import com.plaguegiver132.btm.power.SkillCommands;
 import com.plaguegiver132.btm.power.SkillService;
 import com.plaguegiver132.btm.power.SkillTrees;
 import com.plaguegiver132.btm.power.Summons;
+import com.plaguegiver132.btm.travel.OxygenMaskItem;
 import com.plaguegiver132.btm.travel.PlanetAir;
 import com.plaguegiver132.btm.travel.PlanetGravity;
 import com.plaguegiver132.btm.universe.BtmRegistries;
@@ -37,12 +41,15 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -64,6 +71,12 @@ public class BeyondTheMultiverse {
     public static final DeferredItem<PortalDeviceItem> PORTAL_DEVICE =
             ITEMS.registerItem("portal_device", PortalDeviceItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<PowerCoreItem> POWER_CORE = ITEMS.registerItem("power_core", PowerCoreItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<OxygenMaskItem> OXYGEN_MASK = ITEMS.registerItem("oxygen_mask", OxygenMaskItem::new, new Item.Properties().stacksTo(1));
+
+    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, MODID);
+    /** No armour points, and no layers: GeckoLib draws the mask, so vanilla must not look for an armour texture. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MASK_MATERIAL = ARMOR_MATERIALS.register("oxygen_mask",
+            () -> new ArmorMaterial(Map.of(), 0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY, List.of(), 0, 0));
 
     public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
     /** {@code btm:power}: the id of the power a Power Core unlocks. */
@@ -105,6 +118,7 @@ public class BeyondTheMultiverse {
         BtmAbilities.TYPES.register(modEventBus);
         PowerAttachments.TYPES.register(modEventBus);
         ITEMS.register(modEventBus);
+        ARMOR_MATERIALS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
         MOB_EFFECTS.register(modEventBus);
@@ -150,6 +164,8 @@ public class BeyondTheMultiverse {
     }
 
     private static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(PORTAL_DEVICE);
+        if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+        event.accept(PORTAL_DEVICE);
+        event.accept(OXYGEN_MASK);
     }
 }

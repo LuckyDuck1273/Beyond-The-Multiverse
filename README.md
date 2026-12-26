@@ -21,6 +21,13 @@ The Portal Device (`btm:portal_device`) is crafted from quartz (Q), iron ingots 
   so friends can follow. Each player goes through a given portal once.
 - The device cooldown starts when the portal opens.
 
+Oxygen Mask
+-----------
+
+On a planet without air, such as Ash Moon, you need [breathing gear](#oxygen-deprivation-and-breathing-gear). The Oxygen Mask
+(`btm:oxygen_mask`) is crafted from leather (L), iron ingots (I), glass (G) and copper ingots (C): `L L` / `IGI` / `C C`.
+Wear it as a helmet. It gives no armour and never breaks or runs out.
+
 Powers
 ------
 
@@ -168,8 +175,9 @@ The effect works anywhere, so you can use it in commands, potions and your own a
 ```
 
 Only breathing gear protects: one item from the item tag `btm:breathing_gear` worn in any armour slot or, with Curios, any Curios
-slot. Water Breathing, Respiration, Conduit Power and the turtle shell are for water and do not help. The tag is empty by default. To make your
-own suit or mask count, add it in `data/btm/tags/item/breathing_gear.json` (the `btm` namespace, not yours):
+slot. Water Breathing, Respiration, Conduit Power and the turtle shell are for water and do not help. The tag holds the
+[Oxygen Mask](#oxygen-mask). To make your own suit or mask count too, add it in `data/btm/tags/item/breathing_gear.json` (the
+`btm` namespace, not yours); with `"replace": true` only yours count:
 
 ```json
 {
