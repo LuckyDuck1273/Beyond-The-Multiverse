@@ -58,7 +58,9 @@ public final class PlanetAir {
     }
 
     public static void onBreathe(LivingBreatheEvent event) {
-        if (isDeprived(event.getEntity())) event.setCanBreathe(false);
+        if (!isDeprived(event.getEntity())) return;
+        event.setCanBreathe(false);
+        if (event.getEntity() instanceof Player) event.setConsumeAirAmount(1); // Respiration is for water; not for mobs, some use no air
     }
 
     /** Swaps vanilla's drowning damage and water bubbles for btm's own damage. In a fluid it stays drowning. */

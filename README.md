@@ -168,7 +168,7 @@ The effect works anywhere, so you can use it in commands, potions and your own a
 ```
 
 Only breathing gear protects: one item from the item tag `btm:breathing_gear` worn in any armour slot or, with Curios, any Curios
-slot. Water Breathing, Conduit Power and the turtle shell are for water and do not help. The tag is empty by default. To make your
+slot. Water Breathing, Respiration, Conduit Power and the turtle shell are for water and do not help. The tag is empty by default. To make your
 own suit or mask count, add it in `data/btm/tags/item/breathing_gear.json` (the `btm` namespace, not yours):
 
 ```json
@@ -177,7 +177,8 @@ own suit or mask count, add it in `data/btm/tags/item/breathing_gear.json` (the 
 }
 ```
 
-Arriving on such a planet without gear shows a warning. The gamerule `drowningDamage` also turns this damage off.
+Arriving on such a planet without gear shows a warning. The gamerule `drowningDamage` also turns this damage off for
+players.
 
 ### Hologram textures
 

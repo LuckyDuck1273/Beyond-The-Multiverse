@@ -23,6 +23,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -89,6 +91,8 @@ public class PlanetAirGameTests {
         player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 200));
         assertBreathes(helper, player, ashMoon, false, "Conduit Power");
         player.removeAllEffects();
+        respiration(player);
+        assertBreathes(helper, player, ashMoon, false, "Respiration");
 
         player.setGameMode(GameType.CREATIVE);
         assertBreathes(helper, player, ashMoon, true, "creative");
@@ -107,10 +111,12 @@ public class PlanetAirGameTests {
             int inWater = player.getAirSupply();
             player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 1000));
             player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.TURTLE_HELMET));
+            respiration(player);
             int bubbles = breathe(player, ashMoon(helper), FIRST_HIT);
             helper.setBlock(1, 5, 1, Blocks.AIR);
             helper.assertTrue(inWater == player.getMaxAirSupply(), "Water Breathing without the effect: air " + inWater);
             helper.assertTrue(player.getLastDamageSource() != null && player.getLastDamageSource().is(DamageTypes.DROWN), "hurt by " + player.getLastDamageSource());
+            helper.assertTrue(player.getAirSupply() == 0 && player.getHealth() == player.getMaxHealth() - 2, "not the first hit: air " + player.getAirSupply() + ", health " + player.getHealth());
             helper.assertTrue(bubbles == 8, "water bubbles: " + bubbles);
             helper.succeed();
         });
@@ -207,6 +213,12 @@ public class PlanetAirGameTests {
         assertDeprived(helper, player, ashMoon, true, "the given one ran out on the planet");
         assertDeprived(helper, player, Planet.DEFAULT, false, "the given one ran out, then left");
         helper.succeed();
+    }
+
+    /** What the enchantment gives, at a level where vanilla would hardly ever use any air. */
+    private static void respiration(MockPlayer player) {
+        player.getAttribute(Attributes.OXYGEN_BONUS).addTransientModifier(
+                new AttributeModifier(ResourceLocation.withDefaultNamespace("enchantment.respiration"), 1000, AttributeModifier.Operation.ADD_VALUE));
     }
 
     private static MobEffectInstance effect(int ticks) {
