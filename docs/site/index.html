@@ -363,6 +363,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
     <li><a class="l" href="#make-power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Make a power</a></li>
     <li><a class="l" href="#find-power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Cores &amp; quests</a></li>
     <li><a class="l" href="#make-tree"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="16" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M6 16v-4h12v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Make a skill tree</a></li>
+    <li><a class="l" href="#share-pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z M12 11.5v5M9.5 14l2.5 2.5 2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Install &amp; share</a></li>
   </ul>
   <p class="grp">Reference</p>
   <ul>
@@ -472,6 +473,7 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
     <li><b>Travel</b><p>Click a planet, press Travel, and walk into the portal that opens in front of you.</p></li>
     <li><b>Unlock powers</b><p>Kill a mob, enter the Nether, or land on Ember Prime. Then press <kbd>K</kbd> to manage them.</p></li>
   </ol>
+  <p class="mt"><b>Adding someone's pack?</b> Put it in the <code>universes</code> folder, next to <code>mods</code>, and restart the game. See <a href="#share-pack">Install and share</a>.</p>
 </section>
 
 <section class="sec" id="device" data-name="Portal Device">
@@ -660,7 +662,9 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
   data/mypack/dimension/&lt;dimension&gt;.json   a normal vanilla dimension file, for a new dimension
   data/mypack/btm/power/&lt;name&gt;.json        powers (see below)
   data/mypack/btm/quest/&lt;power&gt;.json       quests (see below)
-  data/mypack/btm/skill_tree/&lt;power&gt;.json  skill trees (see below)</code></pre></figure>
+  data/mypack/btm/skill_tree/&lt;power&gt;.json  skill trees (see below)
+  assets/mypack/lang/en_us.json            names and texts</code></pre></figure>
+  <p>To try your pack, put the whole <code>mypack</code> folder in the <code>universes</code> folder and restart the game. <a href="#share-pack">Install and share</a> has the details.</p>
 
   <div class="grid2 mt">
     <div>
@@ -700,8 +704,8 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
 
   <div class="grid2 mt">
     <div>
-      <h3>Names (resource pack)</h3>
-      <p>Datapacks can't carry translations. Put them in a resource pack at <code>assets/mypack/lang/en_us.json</code>, or the device shows raw keys.</p>
+      <h3>Names</h3>
+      <p>Names and textures go in the <code>assets</code> folder of the same pack. A pack in <code>universes</code> has both <code>data</code> and <code>assets</code> turned on. Without <code>assets/mypack/lang/en_us.json</code> the device shows raw keys.</p>
       <figure class="code" data-file="assets/mypack/lang/en_us.json"><pre><code data-lang="json">{
   "universe.mypack.frost": "Frost",
   "planet.mypack.frost_world": "Frost World",
@@ -911,6 +915,46 @@ footer.foot b{color:var(--ink);font-family:var(--disp)}
   <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken tree stops the world loading, and the log names the file and node. Every upgrade node applied at once must still be in range, so a bad number is caught at load, not in play. Unlike powers, trees reload with <code>/reload</code>; a broken tree makes <code>/reload</code> fail and the old trees stay. A file that isn't valid JSON at all is skipped with an ERROR.</p></div>
 </section>
 
+<section class="sec" id="share-pack" data-name="Install & share">
+  <header><h2>Install and share a pack</h2><p>Starting the game or a server with the mod makes a <code>universes</code> folder next to <code>mods</code>. Every pack in it is on in every world, names and textures included. Nothing needs to go in <code>datapacks</code> or <code>resourcepacks</code>.</p></header>
+  <ol class="steps">
+    <li><b>Start once</b><p>Start Minecraft with the mod, so it makes the <code>universes</code> folder.</p></li>
+    <li><b>Add the pack</b><p>Put it in <code>universes</code> as a folder, a <code>.zip</code> or a <code>.jar</code>.</p></li>
+    <li><b>Restart</b><p>Restart the game and open a world.</p></li>
+  </ol>
+  <ul class="ticks" style="margin-top:28px">
+    <li><span><code>pack.mcmeta</code> must sit directly inside the folder or zip, not in a folder further in. The log names every pack it ignored for this.</span></li>
+    <li><span>On a server, put the pack in the server's <code>universes</code> folder, and in each player's too for the names and textures.</span></li>
+  </ul>
+  <div class="note warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>A broken universe, planet, power or dimension file in <code>universes</code> stops <b>every</b> world from opening until you fix it or take the pack out. <code>logs/latest.log</code> names the file.</p></div>
+  <div class="grid2 mt">
+    <div>
+      <h3>Share it as a zip</h3>
+      <p>Open your pack folder, select everything <b>inside</b> it and zip that, not the folder itself. Others put the zip in their <code>universes</code> folder.</p>
+      <h3 class="mt">Share it as a mod</h3>
+      <p>A pack can also be a <code>.jar</code> in the <code>mods</code> folder, next to Beyond The Multiverse. Add the file shown here to the pack, replace <code>mypack</code> with your pack's name in both places, zip the pack the same way and rename <code>.zip</code> to <code>.jar</code>. In Windows, turn on file name extensions first.</p>
+      <p>The pack then shows in the mod list, and players without Beyond The Multiverse are told they need it. Without this file the pack still loads, but NeoForge shows a warning about the jar on every start.</p>
+      <p>On a server, the jar goes in the server's <code>mods</code> folder and in each player's. Put a pack in <code>universes</code> or in <code>mods</code>, not both.</p>
+    </div>
+    <figure class="code" data-file="META-INF/neoforge.mods.toml"><pre><code data-lang="toml">modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="mypack"
+version="1.0.0"
+displayName="My Pack"
+description='''A universe for Beyond The Multiverse.'''
+
+[[dependencies.mypack]]
+modId="btm"
+type="required"
+versionRange="[1.0,)"
+ordering="AFTER"
+side="BOTH"</code></pre></figure>
+  </div>
+</section>
+
 <section class="sec" id="abilities" data-name="Ability reference">
   <header><h2>Ability reference</h2><p>All 26 ability types. Every setting is optional unless it says required. <code>cooldown</code>, <code>duration</code>, <code>delay</code>, <code>trail</code> and <code>expand</code> are in ticks (20 = 1 second); <code>burn</code> is in seconds; distances are in blocks. Each entry can also set <code>"icon"</code>. Values show as default (min–max).</p></header>
   <div class="filter">
@@ -1064,8 +1108,8 @@ $('uni-rules').innerHTML = [
   'A universe listing a dimension that doesn\'t exist logs a WARN and skips it. A universe with no planet the player can see is hidden.',
   'A malformed universe or planet file stops the world loading, and the log names the file and its pack. Misspelled fields are ignored; <code>/btm check</code> lists them.',
   'Changes need a world restart. <code>/reload</code> isn\'t enough, and a new dimension only exists after a restart.',
-  'To start your own pack, copy <code>examples/starter_pack</code>: one universe, planet, power, skill tree and quest, with a README that says what to change.',
-  'To try the example, copy <code>examples/test_pack</code> into <code>saves/&lt;world&gt;/datapacks/</code> (and into <code>resourcepacks/</code> for names) and restart the world.'
+  'To start your own pack, copy <code>examples/starter_pack</code> into the <code>universes</code> folder: one universe, planet, power, skill tree and quest, with a README that says what to change.',
+  'To try the example, copy <code>examples/test_pack</code> into the <code>universes</code> folder and restart the game.'
 ].map(t => '<li><span>' + t + '</span></li>').join('');
 rows('t-power', [
   ['<code>name</code>', 'yes', 'Translation key.'],
