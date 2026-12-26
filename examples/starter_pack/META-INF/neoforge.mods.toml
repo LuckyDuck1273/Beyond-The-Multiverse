@@ -1,0 +1,17 @@
+# Only needed when you turn this pack into a .jar for the mods folder. See README.md, "Share it".
+modLoader="lowcodefml" # a mod without code
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="mypack" # the same as your pack's name (the folder in data/)
+version="1.0.0"
+displayName="My Pack"
+description='''A universe for Beyond The Multiverse.'''
+
+[[dependencies.mypack]] # "mypack" here too
+modId="btm"
+type="required"
+versionRange="[1.0,)"
+ordering="AFTER"
+side="BOTH"

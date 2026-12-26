@@ -32,6 +32,7 @@ import com.plaguegiver132.btm.travel.PlanetAir;
 import com.plaguegiver132.btm.travel.PlanetGravity;
 import com.plaguegiver132.btm.universe.BtmRegistries;
 import com.plaguegiver132.btm.universe.UniverseIndexHolder;
+import com.plaguegiver132.btm.universe.UniversePacks;
 import com.plaguegiver132.btm.vfx.BtmParticles;
 import com.plaguegiver132.btm.vfx.Scheduler;
 
@@ -127,6 +128,7 @@ public class BeyondTheMultiverse {
         BtmParticles.TYPES.register(modEventBus);
         modEventBus.addListener(BeyondTheMultiverse::addCreative);
         modEventBus.addListener(BtmNetwork::register);
+        modEventBus.addListener(UniversePacks::onAddPackFinders);
         NeoForge.EVENT_BUS.addListener(UniverseIndexHolder::onServerStarted);
         NeoForge.EVENT_BUS.addListener(UniverseIndexHolder::onServerStopped);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerChangedDimensionEvent.class, PlanetGravity::apply);

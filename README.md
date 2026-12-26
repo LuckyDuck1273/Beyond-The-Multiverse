@@ -235,6 +235,24 @@ Datapacks cannot carry translations. Put them in a resource pack at `assets/<nam
 
 Without one, the device shows the raw universe key and description key, and the dimension id as the planet name.
 
+### Install and share a pack
+
+Starting the game (or a server) with BTM makes a `universes` folder next to `mods`. Put packs there, as a folder, a `.zip` or a
+`.jar`. Every pack in it is on in every world, and its names and textures are on too, so nothing goes in `datapacks` or
+`resourcepacks`.
+
+- `pack.mcmeta` must sit directly inside the folder or zip. Zip what is *inside* your pack folder, not the folder itself;
+  the log names every pack it ignored for this.
+- Restart the game after adding a pack. After editing one, reopen the world, `/reload` or press `F3` + `T` as usual.
+- On a server, put the pack in the server's `universes` folder, and in each player's too for the names and textures.
+- A broken universe, planet, power or dimension stops **every** world from opening until you fix it or take the pack out.
+  `logs/latest.log` names the file.
+
+**As a mod:** a pack can also be a `.jar` in the `mods` folder. Copy `META-INF/neoforge.mods.toml` from
+[`examples/starter_pack`](examples/starter_pack) into the pack, change `mypack` in it to your pack's name, zip the pack and rename
+`.zip` to `.jar`. It then shows in the mod list, and players without BTM are told they need it. Without that file the pack
+still loads, but NeoForge shows a warning about the `.jar` on every start.
+
 ### Check your pack
 
 `/btm check` (permission level 2, also from the console) lists the mistakes in every pack's `btm` files, `/btm check mypack` only those
@@ -257,8 +275,7 @@ Checked 14 files: 1 error, 1 warning
 
 ### Trying the example pack
 
-Copy the `examples/test_pack` folder into `<world>/datapacks/` (singleplayer: `saves/<world>/datapacks/`) and restart
-the world. Universe 616 (Frost) appears on the Portal Device with one planet, `testpack:frost_world` (snowy plains,
+Copy the `examples/test_pack` folder into the `universes` folder and restart the game. Universe 616 (Frost) appears on the Portal Device with one planet, `testpack:frost_world` (snowy plains,
 gravity 0.8). It also adds the power Frost Step (`testpack:frost_step`: speed and leap, unlocked by mining stone),
 Frost Heart (`testpack:frost_heart`: an ice blast and damage resistance, from a two-step quest or a Power Core that 2% of
 strays killed by a player drop), and Hidden Gift (`testpack:hidden_gift`), which only a command gives (it is used by the tests).
@@ -267,8 +284,7 @@ that upgrades one number of each. Frost Step has a small
 skill tree paid in XP levels (`data/testpack/btm/skill_tree/frost_step.json`): a leap upgrade, a speed passive, and a
 node that unlocks its damage resistance, which also needs Frost Step mastery 2 (its mastery XP comes from leaps and
 from every minute it is equipped). Apprentice (`testpack:apprentice`) and its tree are test fixtures: only a command
-gives the power. For names instead of raw keys, also copy the folder into `resourcepacks/` and turn it on: the same
-folder carries the lang file.
+gives the power.
 
 Adding a power
 --------------
